@@ -39,6 +39,20 @@ function watchErrors(page) {
   return errors;
 }
 
+function pointAndDraw(page, point) {
+  return page.evaluate(function (p) {
+    var hero = document.querySelector(".hero");
+    var rect = hero.getBoundingClientRect();
+    hero.dispatchEvent(new PointerEvent("pointermove", {
+      bubbles: true,
+      clientX: rect.left + p.x,
+      clientY: rect.top + p.y,
+      pointerType: "mouse"
+    }));
+    window.HERO.frame(0);
+  }, point);
+}
+
 async function inkDistance(page, x, y) {
   return page.evaluate(function (point) {
     var canvas = document.querySelector(".hero-gl");
@@ -92,29 +106,25 @@ test("mouse reveal follows and the name and blurb stay put", async function ({ p
   var nameBefore = await page.locator(".hero-name-ink").screenshot();
   var blurbBefore = await page.locator(".hero-blurb").screenshot();
   var hero = await page.locator(".hero").boundingBox();
-  var x = hero.x + hero.width - 180;
-  var y = hero.y + hero.height - 70;
+  var right = { x: hero.width - 220, y: hero.height - 140 };
+  var left = { x: hero.width * 0.55, y: hero.height - 140 };
   var boot = await page.evaluate(function () {
     window.HERO.frame(0);
     return { gl: !!window.HERO.gl(), reason: window.HERO.reason, status: window.HERO.status() };
   });
   expect(boot.gl, boot.reason + " " + boot.status).toBe(true);
-  var far = await inkDistance(page, hero.x + 80, hero.y + 50);
-  await page.mouse.move(x, y);
-  await page.evaluate(function () {
-    window.HERO.frame(0);
-  });
-  var near = await inkDistance(page, x, y);
+  var far = await inkDistance(page, hero.x + 80, hero.y + 40);
+  await page.locator(".hero").hover({ position: right });
+  await pointAndDraw(page, right);
+  var near = await inkDistance(page, hero.x + right.x, hero.y + right.y);
   expect(near).toBeGreaterThan(40);
   expect(far).toBeLessThan(35);
-  await page.mouse.move(hero.x + 80, y);
-  await page.evaluate(function () {
-    window.HERO.frame(0);
-  });
-  var moved = await inkDistance(page, hero.x + 80, y);
-  var left = await inkDistance(page, x, y);
+  await page.locator(".hero").hover({ position: left });
+  await pointAndDraw(page, left);
+  var moved = await inkDistance(page, hero.x + left.x, hero.y + left.y);
+  var leftInk = await inkDistance(page, hero.x + right.x, hero.y + right.y);
   expect(moved).toBeGreaterThan(40);
-  expect(left).toBeLessThan(35);
+  expect(leftInk).toBeLessThan(35);
   var nameAfter = await page.locator(".hero-name-ink").screenshot();
   var blurbAfter = await page.locator(".hero-blurb").screenshot();
   await page.addStyleTag({

@@ -676,6 +676,7 @@ function frame(t) {
   smooth.y = mouse.y;
   presence = inside ? 1 : 0;
   draw(t);
+  gl.finish();
   sampleProfile();
   return true;
 }
