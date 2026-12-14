@@ -315,7 +315,12 @@ body {
   letter-spacing: 0.06em;
 }
 
-#work-list,
+#work-list {
+  --work-list-min: 880px;
+  min-height: var(--work-list-min);
+  margin: 0;
+}
+
 #photo-grid {
   margin: 0;
 }
@@ -517,6 +522,10 @@ body {
 
   .section-head {
     font-size: 30px;
+  }
+
+  #work-list {
+    --work-list-min: 1010px;
   }
 
   .bar {

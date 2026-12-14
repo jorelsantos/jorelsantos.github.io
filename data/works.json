@@ -1,0 +1,214 @@
+{
+  "entries": [
+    {
+      "id": "research-discovery-knowledge-graph",
+      "title": "Research Discovery Knowledge Graph",
+      "tags": [
+        "work"
+      ],
+      "org": "Institute for Social Research",
+      "start": "2026",
+      "startMonth": "Example",
+      "end": null,
+      "teaser": "An AI-grounded search tool that helps social-science instructors find datasets by how researchers have used them.",
+      "stack": [
+        "Python",
+        "Neo4j",
+        "semantic search",
+        "Next.js",
+        "LLM grounding"
+      ],
+      "detail": {
+        "context": "Finding datasets across ICPSR, OpenAlex, and DataCite is hard: there's no shared discovery layer, and keyword search won't tell you how a dataset has been used. Built at the Institute for Social Research under Prof. Libby Hemphill.",
+        "did": "Sole builder. I engineered the full stack: a Neo4j knowledge graph (349K nodes, 2M+ relationships) linking datasets to the papers that cite them, semantic search, a graph API, and a Next.js app on Vercel. Mid-build, user testing showed the \"evidence-seeker\" audience was too broad, so I drove a pivot to a focused instructor segment and rewrote the product brief and 15-week roadmap around it.",
+        "results": "A deployed tool that ranks datasets by citation evidence and shows the citing papers as proof. The pivot narrowed the roadmap to a user we could serve well, after testing exposed where the team's assumptions outran the data."
+      },
+      "media": [],
+      "preview": {
+        "placeholder": "Example"
+      },
+      "links": [],
+      "hidden": false
+    },
+    {
+      "id": "vinland",
+      "title": "Vinland",
+      "tags": [
+        "project"
+      ],
+      "org": "Personal project",
+      "start": "2026",
+      "startMonth": "Example",
+      "end": null,
+      "teaser": "A hybrid-athlete dashboard that unifies lifting and running in one place, logged in plain language instead of forms.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "pandas",
+        "LLM parsing",
+        "PWA"
+      ],
+      "detail": {
+        "context": "Every fitness tool picks a side: Hevy for lifting, Strava for running. A hybrid athlete training for a half marathon without losing strength has no single view. I wanted one, built around how I log: messy notes, not rigid forms.",
+        "did": "Sole builder. I built a self-hosted app that parses my Obsidian workout logs into SQLite and serves progression, volume, frequency, and completeness analytics on a FastAPI and pandas backend. An LLM reads a typed or dictated workout, pulls out sets, reps, RPE, and notes (a tweaked shoulder), and writes it back to my notes, which stay the source of truth. Apple Health feeds the running and conditioning side.",
+        "results": "One screen for the whole training picture, lifts and runs together, that no off-the-shelf app offers, self-hosted at near-zero cost. Lifting analytics and natural-language logging work today; running and dual-progression views land next."
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/demos/vinland/web/01-home-hybrid.webp",
+          "width": 1170,
+          "height": 2532,
+          "frame": "phone",
+          "alt": "Vinland phone Home: Up Next pull day, At a Glance with 3 lifts and 2 runs for 6.0 run miles this week",
+          "caption": "One glance for the week",
+          "zoomLabel": "Enlarge Home screenshot",
+          "dotLabel": "Home"
+        },
+        {
+          "type": "image",
+          "src": "assets/demos/vinland/web/02-strength-progression.webp",
+          "width": 1170,
+          "height": 2532,
+          "frame": "phone",
+          "alt": "Vinland phone Strength: Deadlift top-set progression chart climbing over months plus weekly hard-set volume",
+          "caption": "Progression you can trust",
+          "zoomLabel": "Enlarge Strength screenshot",
+          "dotLabel": "Strength"
+        },
+        {
+          "type": "image",
+          "src": "assets/demos/vinland/web/03-run-truth.webp",
+          "width": 1170,
+          "height": 2532,
+          "frame": "phone",
+          "alt": "Vinland phone Run: recent outdoor runs with distance, pace, and heart rate",
+          "caption": "Running data alongside lifts",
+          "zoomLabel": "Enlarge Run screenshot",
+          "dotLabel": "Run"
+        }
+      ],
+      "carousel": {
+        "label": "Vinland product screenshots",
+        "positionLabel": "Screenshot position",
+        "prevLabel": "Previous screenshot",
+        "nextLabel": "Next screenshot"
+      },
+      "mediaHint": "Swipe or use arrows · Home · Strength · Run",
+      "preview": {
+        "src": "assets/demos/vinland/web/01-home-hybrid.webp",
+        "width": 1170,
+        "height": 2532,
+        "alt": "Vinland phone Home: Up Next pull day, At a Glance with 3 lifts and 2 runs for 6.0 run miles this week"
+      },
+      "links": [],
+      "hidden": false
+    },
+    {
+      "id": "michigan-online",
+      "title": "Center for Academic Innovation — Michigan Online",
+      "tags": [
+        "work"
+      ],
+      "org": "University of Michigan",
+      "start": "2026-01",
+      "startMonth": "01",
+      "end": "2026-04",
+      "teaser": "Rebuilt a capability the team lost when its vendor tool sunset: self-service Salesforce auditing across 350+ objects.",
+      "stack": [
+        "Salesforce (API/SOQL)",
+        "SQL",
+        "Python",
+        "Snowflake"
+      ],
+      "detail": {
+        "context": "When the vendor platform Cuneiform sunset, the Center for Academic Innovation lost the ability to audit how its Salesforce instance was used, right as it weighed a Snowflake migration. Revenue data was also scattered across Coursera, edX, and Salesforce with no shared view.",
+        "did": "I built a self-service tool that lets any non-technical CAI team audit Salesforce utilization across 350+ objects, turning a lost capability into a repeatable input for the migration decision. Then I unified the scattered revenue data into one standardized model.",
+        "results": "Finance and leadership got a course-level view of profitability across Michigan Online's 280+ courses and 12M+ learners, and the team could weigh the Snowflake migration on real utilization data, not guesswork."
+      },
+      "media": [],
+      "preview": {
+        "placeholder": "Example"
+      },
+      "links": [],
+      "hidden": false
+    },
+    {
+      "id": "rabbit-hole",
+      "title": "Rabbit Hole",
+      "tags": [
+        "project"
+      ],
+      "org": "Personal project",
+      "start": "2025",
+      "startMonth": "Example",
+      "end": null,
+      "teaser": "A music-discovery app that maps how artists connect through collaborations. First feature: Six Degrees of Kendrick Lamar, the shortest path from any artist to Kendrick, with a playable preview of the connecting song at every step.",
+      "stack": [
+        "Python",
+        "MusicBrainz",
+        "graph algorithms",
+        "Next.js",
+        "Cloudflare Workers/D1",
+        "Spotify API"
+      ],
+      "detail": {
+        "context": "Streaming platforms recommend by genre and popularity, not by how artists connect through who features on whose tracks. Rabbit Hole fills that gap. Kendrick is the first anchor, and the same engine works for any artist.",
+        "did": "Solo builder. I designed and built Rabbit Hole on a $0/month serverless stack (a Cloudflare Worker over D1, a Next.js front end for Vercel), engineering a 119,729-artist collaboration graph from a 30GB MusicBrainz dump to replace a rate-limited Spotify API and precomputing every shortest path to Kendrick with one offline BFS. Every hop shows the artist's photo and a 30-second Spotify preview of the connecting song, and clicking any artist mid-chain opens their own path to Kendrick.",
+        "results": "A working product built on an architecture I validated first: a 67-song preview test auto-resolved 79% and played back 100%, and I gated the 8x graph expansion (14,881 to 119,729 artists) on accuracy and size guardrails before promoting to production."
+      },
+      "media": [
+        {
+          "type": "video",
+          "poster": "assets/demos/rabbit-hole/web/demo-poster.webp",
+          "alt": "Rabbit Hole demo: scrolling the Ella Langley to Kendrick chain with Spotify previews playing",
+          "dotLabel": "Demo video",
+          "sources": [
+            {
+              "src": "assets/demos/rabbit-hole/web/demo.webm",
+              "type": "video/webm"
+            },
+            {
+              "src": "assets/demos/rabbit-hole/web/demo.mp4",
+              "type": "video/mp4"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/demos/rabbit-hole/web/katseye.webp",
+          "width": 1600,
+          "height": 1621,
+          "alt": "Rabbit Hole result: KATSEYE's (k)dot score is 3, connected to Kendrick Lamar via Ice Spice and Taylor Swift through the songs Gnarly, Karma, and Bad Blood, each a playable Spotify preview",
+          "zoomLabel": "Enlarge KATSEYE result",
+          "dotLabel": "KATSEYE"
+        },
+        {
+          "type": "image",
+          "src": "assets/demos/rabbit-hole/web/ella-langley.webp",
+          "width": 1600,
+          "height": 1621,
+          "alt": "Rabbit Hole result: Ella Langley's (k)dot score is 3, connected to Kendrick Lamar via Morgan Wallen and Rick Ross through the songs I Can't Love You Anymore, Miami, and I'm Ya Dogg, each a playable Spotify preview",
+          "zoomLabel": "Enlarge Ella Langley result",
+          "dotLabel": "Ella Langley"
+        }
+      ],
+      "carousel": {
+        "label": "Rabbit Hole demo video and result screenshots",
+        "positionLabel": "Slide position",
+        "prevLabel": "Previous screenshot",
+        "nextLabel": "Next screenshot"
+      },
+      "mediaHint": "Public demo coming soon",
+      "preview": {
+        "src": "assets/demos/rabbit-hole/web/demo-poster.webp",
+        "width": 720,
+        "height": 720,
+        "alt": "Rabbit Hole demo: scrolling the Ella Langley to Kendrick chain with Spotify previews playing"
+      },
+      "links": [],
+      "hidden": false
+    }
+  ]
+}
