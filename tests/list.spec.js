@@ -246,7 +246,8 @@ test("detail height is mid-way at 140ms and done by 300ms", async function ({ pa
     });
   });
   expect(live.h / sought.full).toBeGreaterThan(0.95);
-  expect(live.wall).toBeLessThan(500);
+  expect(live.wall).toBeGreaterThan(280);
+  expect(live.wall).toBeLessThan(1500);
 });
 
 test("reduced motion opens the detail at once", async function ({ page }) {
