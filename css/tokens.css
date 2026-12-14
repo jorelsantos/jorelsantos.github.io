@@ -1,0 +1,26 @@
+:root {
+  --foam: #e6fff6;
+  --ink-dark: #062f66;
+  --ink-mid: #0b5cb5;
+  --ink-body: #08397a;
+  --ink-soft: #2c5896;
+  --dot-ink: #4fb4f2;
+  --card: rgba(6, 47, 102, 0.35);
+  --radius: 12px;
+  --shadow: 0 10px 28px rgba(6, 47, 102, 0.1);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --s9: 96px;
+  --content: min(1200px, calc(100% - 120px));
+  --phone-margin: 22px;
+  --nav-h: 72px;
+  --hero-h: 86vh;
+  --bp: 700px;
+  color-scheme: light;
+}
