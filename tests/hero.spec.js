@@ -94,9 +94,11 @@ test("mouse reveal follows and the name and blurb stay put", async function ({ p
   var hero = await page.locator(".hero").boundingBox();
   var x = hero.x + hero.width - 180;
   var y = hero.y + hero.height - 70;
-  await page.evaluate(function () {
+  var boot = await page.evaluate(function () {
     window.HERO.frame(0);
+    return { gl: !!window.HERO.gl(), reason: window.HERO.reason, status: window.HERO.status() };
   });
+  expect(boot.gl, boot.reason + " " + boot.status).toBe(true);
   var far = await inkDistance(page, hero.x + 80, hero.y + 50);
   await page.mouse.move(x, y);
   await page.evaluate(function () {

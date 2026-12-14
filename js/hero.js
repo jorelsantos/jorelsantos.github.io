@@ -733,7 +733,7 @@ function boot() {
     stencil: false,
     premultipliedAlpha: false,
     preserveDrawingBuffer: true,
-    powerPreference: "high-performance"
+    powerPreference: "default"
   });
   if (!gl) {
     toPoster("nogl");
