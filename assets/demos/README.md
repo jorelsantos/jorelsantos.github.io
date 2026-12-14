@@ -1,15 +1,14 @@
 # assets/demos
 
-Screenshots and short demo clips for the portfolio's project entries. Each project has its own folder;
-media renders **inside the expanded `<details>` detail** of that project in `index.html`, after the
-Results line.
+Screenshots and short demo clips for the portfolio's project entries. Each project has its own folder.
+List each file in `data/works.json` on that project's `media` array.
 
 ## Folder model
 
 ```
 assets/demos/<slug>/
   raw/   # source recordings + screenshots — gitignored, kept local
-  web/   # optimized, reviewed copies — committed and referenced by index.html
+  web/   # optimized, reviewed copies. Committed, and listed in data/works.json
 ```
 
 Slugs: `sosbio` · `vinland` · `rabbit-hole` · `cai`. Drop full-quality source captures in `raw/`
@@ -86,13 +85,8 @@ Tune `-crf` up to shrink further; check the result is still under ~3MB and looks
 
 1. Capture into `raw/` (gitignored). Scrub per the checklist above.
 2. Optimize into `web/` using the specs above.
-3. In `index.html`, find that project's commented `DEMO MEDIA` block, **uncomment it**, and fill in the
-   real `alt` text and `<figcaption>` (remove the `TODO`s). Delete any media lines you're not using.
-4. Push to `main` — GitHub Pages redeploys in ~1 minute.
-
-The markup is already wired and pointed at these paths for all four projects — it just ships commented out
-so the live site never shows a broken image before an asset exists. Adding an asset is: drop the file,
-uncomment, push.
+3. Add the file to that project's `media` array in `data/works.json`. Set `src`, `width`, `height`, and `alt`. For a video, set `poster` plus both `webm` and `mp4` sources.
+4. Commit on `redesign`. `node tools/check_works.mjs` fails if a `media` or `preview` path is not a file in the repo.
 
 ## Status
 
@@ -103,8 +97,7 @@ uncomment, push.
 ## Future slot
 
 A narrated 30-second trailer hosted on YouTube/Vimeo is a possible later addition. It's not scaffolded
-here (the self-hosted muted-loop path is), but the `<figure class="demo demo--video">` block could be
-swapped for an embed if you decide a narrated trailer is worth it for a flagship project.
+here (the self-hosted muted-loop path is). A later entry can point `data/works.json` at that file set.
 
 **HyperFrames later:** free HTML→MP4 agent path for a muted 12–18s Vinland teaser;
 do not block stills on that work.
