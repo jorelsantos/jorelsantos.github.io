@@ -1,0 +1,347 @@
+<!doctype html>
+<!-- LEGACY pre-redesign page. Kept so later units can port work entries and the photo gallery word for word. Not linked from the live page. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="dark" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jor-El Santos — Portfolio</title>
+<meta name="description" content="Jor-El Santos — Product, data, and applied AI projects." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="nav">
+    <a href="#" class="brand">Jor-El Santos</a>
+    <nav class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#photography">Photography</a>
+      <a href="mailto:jorsanto@umich.edu">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <h1>Building fun &amp; useful tools in Research, Ed-Tech, and Health.</h1>
+      <p>Hi! I'm a Master's student at the UM School of Information, working in research, ed-tech, and health, with a BBA from UM Ross. I'm currently recruiting for intern roles (Fall 2026, Winter &amp; Spring 2027) and full-time roles for Summer 2027. I'm always looking to chat and connect! Email me at <a href="mailto:jorsanto@umich.edu">jorsanto@umich.edu</a> or send a message on LinkedIn. Cheers!</p>
+      <div class="links">
+        <a href="https://github.com/jorelsantos" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jorelsantos/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/supermansdad" target="_blank" rel="noopener">X</a>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2 class="section-head">Selected Work</h2>
+
+      <div class="worklist">
+
+        <details class="entry">
+          <summary>
+            <span class="chev"></span>
+            <p class="year">2026–Present</p>
+            <h3 class="etitle">Research Discovery Knowledge Graph</h3>
+            <p class="teaser">An AI-grounded search tool that helps social-science instructors find datasets by how researchers have used them.</p>
+            <p class="tags">Python · Neo4j · semantic search · Next.js · LLM grounding</p>
+            <span class="node" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p><span class="lead">Context</span>Finding datasets across ICPSR, OpenAlex, and DataCite is hard: there's no shared discovery layer, and keyword search won't tell you how a dataset has been used. Built at the Institute for Social Research under Prof. Libby Hemphill.</p>
+            <p><span class="lead">What I did</span>Sole builder. I engineered the full stack: a Neo4j knowledge graph (349K nodes, 2M+ relationships) linking datasets to the papers that cite them, semantic search, a graph API, and a Next.js app on Vercel. Mid-build, user testing showed the "evidence-seeker" audience was too broad, so I drove a pivot to a focused instructor segment and rewrote the product brief and 15-week roadmap around it.</p>
+            <p><span class="lead">Results</span>A deployed tool that ranks datasets by citation evidence and shows the citing papers as proof. The pivot narrowed the roadmap to a user we could serve well, after testing exposed where the team's assumptions outran the data.</p>
+            <!-- DEMO MEDIA — add files to assets/demos/sosbio/web/, then uncomment & fill alt + caption. Delete unused lines. See assets/demos/README.md. -->
+            <!--
+            <figure class="demo demo--shot">
+              <img src="assets/demos/sosbio/web/01-hero.webp" width="1600" height="1000" loading="lazy" alt="TODO describe the screenshot" />
+              <figcaption>TODO one-line caption</figcaption>
+            </figure>
+            <figure class="demo demo--video">
+              <video muted loop playsinline autoplay preload="none" poster="assets/demos/sosbio/web/demo-poster.webp">
+                <source src="assets/demos/sosbio/web/demo.webm" type="video/webm" />
+                <source src="assets/demos/sosbio/web/demo.mp4" type="video/mp4" />
+              </video>
+              <figcaption>TODO 15–20s walkthrough caption</figcaption>
+            </figure>
+            -->
+          </div>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="chev"></span>
+            <p class="year">2026–Present</p>
+            <h3 class="etitle">Vinland</h3>
+            <p class="teaser">A hybrid-athlete dashboard that unifies lifting and running in one place, logged in plain language instead of forms.</p>
+            <p class="tags">Python · FastAPI · SQLite · pandas · LLM parsing · PWA</p>
+            <span class="node" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p><span class="lead">Context</span>Every fitness tool picks a side: Hevy for lifting, Strava for running. A hybrid athlete training for a half marathon without losing strength has no single view. I wanted one, built around how I log: messy notes, not rigid forms.</p>
+            <p><span class="lead">What I did</span>Sole builder. I built a self-hosted app that parses my Obsidian workout logs into SQLite and serves progression, volume, frequency, and completeness analytics on a FastAPI and pandas backend. An LLM reads a typed or dictated workout, pulls out sets, reps, RPE, and notes (a tweaked shoulder), and writes it back to my notes, which stay the source of truth. Apple Health feeds the running and conditioning side.</p>
+            <p><span class="lead">Results</span>One screen for the whole training picture, lifts and runs together, that no off-the-shelf app offers, self-hosted at near-zero cost. Lifting analytics and natural-language logging work today; running and dual-progression views land next.</p>
+            <div class="demo-strip" role="region" aria-roledescription="carousel" aria-label="Vinland product screenshots">
+              <div class="demo-stack">
+                <figure class="demo demo--shot">
+                  <button type="button" class="demo-zoom" aria-label="Enlarge Home screenshot">
+                    <img src="assets/demos/vinland/web/01-home-hybrid.webp" width="1170" height="2532" loading="lazy" alt="Vinland phone Home: Up Next pull day, At a Glance with 3 lifts and 2 runs for 6.0 run miles this week" />
+                  </button>
+                  <figcaption>One glance for the week</figcaption>
+                </figure>
+                <figure class="demo demo--shot">
+                  <button type="button" class="demo-zoom" aria-label="Enlarge Strength screenshot">
+                    <img src="assets/demos/vinland/web/02-strength-progression.webp" width="1170" height="2532" loading="lazy" alt="Vinland phone Strength: Deadlift top-set progression chart climbing over months plus weekly hard-set volume" />
+                  </button>
+                  <figcaption>Progression you can trust</figcaption>
+                </figure>
+                <figure class="demo demo--shot">
+                  <button type="button" class="demo-zoom" aria-label="Enlarge Run screenshot">
+                    <img src="assets/demos/vinland/web/03-run-truth.webp" width="1170" height="2532" loading="lazy" alt="Vinland phone Run: recent outdoor runs with distance, pace, and heart rate" />
+                  </button>
+                  <figcaption>Running data alongside lifts</figcaption>
+                </figure>
+              </div>
+              <div class="demo-strip-controls">
+                <button type="button" class="demo-strip-btn" data-demo-dir="-1" aria-label="Previous screenshot">‹</button>
+                <div class="demo-strip-dots" role="tablist" aria-label="Screenshot position">
+                  <button type="button" class="demo-strip-dot is-active" role="tab" aria-selected="true" aria-label="Home" data-demo-i="0"></button>
+                  <button type="button" class="demo-strip-dot" role="tab" aria-selected="false" aria-label="Strength" data-demo-i="1"></button>
+                  <button type="button" class="demo-strip-dot" role="tab" aria-selected="false" aria-label="Run" data-demo-i="2"></button>
+                </div>
+                <button type="button" class="demo-strip-btn" data-demo-dir="1" aria-label="Next screenshot">›</button>
+              </div>
+              <p class="demo-strip-hint">Swipe or use arrows · Home · Strength · Run</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="chev"></span>
+            <p class="year">2025–Present</p>
+            <h3 class="etitle">Rabbit Hole</h3>
+            <p class="teaser">A music-discovery app that maps how artists connect through collaborations. First feature: Six Degrees of Kendrick Lamar, the shortest path from any artist to Kendrick, with a playable preview of the connecting song at every step.</p>
+            <p class="tags">Python · MusicBrainz · graph algorithms · Next.js · Cloudflare Workers/D1 · Spotify API</p>
+            <span class="node" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p><span class="lead">Context</span>Streaming platforms recommend by genre and popularity, not by how artists connect through who features on whose tracks. Rabbit Hole fills that gap. Kendrick is the first anchor, and the same engine works for any artist.</p>
+            <p><span class="lead">What I did</span>Solo builder. I designed and built Rabbit Hole on a $0/month serverless stack (a Cloudflare Worker over D1, a Next.js front end for Vercel), engineering a 119,729-artist collaboration graph from a 30GB MusicBrainz dump to replace a rate-limited Spotify API and precomputing every shortest path to Kendrick with one offline BFS. Every hop shows the artist's photo and a 30-second Spotify preview of the connecting song, and clicking any artist mid-chain opens their own path to Kendrick.</p>
+            <p><span class="lead">Results</span>A working product built on an architecture I validated first: a 67-song preview test auto-resolved 79% and played back 100%, and I gated the 8x graph expansion (14,881 to 119,729 artists) on accuracy and size guardrails before promoting to production.</p>
+            <!-- DEMO MEDIA — a demo video + degree-3 result chains as a full-width swipe carousel (.demo-strip--wide).
+                 Video + desktop stills captured 2026-07-09 from the local app. See assets/demos/README.md. -->
+            <div class="demo-strip demo-strip--wide" role="region" aria-roledescription="carousel" aria-label="Rabbit Hole demo video and result screenshots">
+              <div class="demo-stack">
+                <figure class="demo demo--video">
+                  <video muted loop playsinline autoplay preload="none" poster="assets/demos/rabbit-hole/web/demo-poster.webp" aria-label="Rabbit Hole demo: scrolling the Ella Langley to Kendrick chain with Spotify previews playing">
+                    <source src="assets/demos/rabbit-hole/web/demo.webm" type="video/webm" />
+                    <source src="assets/demos/rabbit-hole/web/demo.mp4" type="video/mp4" />
+                  </video>
+                </figure>
+                <figure class="demo demo--shot">
+                  <button type="button" class="demo-zoom" aria-label="Enlarge KATSEYE result">
+                    <img src="assets/demos/rabbit-hole/web/katseye.webp" width="1600" height="1621" loading="lazy" alt="Rabbit Hole result: KATSEYE's (k)dot score is 3, connected to Kendrick Lamar via Ice Spice and Taylor Swift through the songs Gnarly, Karma, and Bad Blood, each a playable Spotify preview" />
+                  </button>
+                </figure>
+                <figure class="demo demo--shot">
+                  <button type="button" class="demo-zoom" aria-label="Enlarge Ella Langley result">
+                    <img src="assets/demos/rabbit-hole/web/ella-langley.webp" width="1600" height="1621" loading="lazy" alt="Rabbit Hole result: Ella Langley's (k)dot score is 3, connected to Kendrick Lamar via Morgan Wallen and Rick Ross through the songs I Can't Love You Anymore, Miami, and I'm Ya Dogg, each a playable Spotify preview" />
+                  </button>
+                </figure>
+              </div>
+              <div class="demo-strip-controls">
+                <button type="button" class="demo-strip-btn" data-demo-dir="-1" aria-label="Previous screenshot">‹</button>
+                <div class="demo-strip-dots" role="tablist" aria-label="Slide position">
+                  <button type="button" class="demo-strip-dot is-active" role="tab" aria-selected="true" aria-label="Demo video" data-demo-i="0"></button>
+                  <button type="button" class="demo-strip-dot" role="tab" aria-selected="false" aria-label="KATSEYE" data-demo-i="1"></button>
+                  <button type="button" class="demo-strip-dot" role="tab" aria-selected="false" aria-label="Ella Langley" data-demo-i="2"></button>
+                </div>
+                <button type="button" class="demo-strip-btn" data-demo-dir="1" aria-label="Next screenshot">›</button>
+              </div>
+              <p class="demo-strip-hint">Public demo coming soon</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="chev"></span>
+            <p class="year">Jan–Apr 2026</p>
+            <h3 class="etitle">Center for Academic Innovation — Michigan Online</h3>
+            <p class="teaser">Rebuilt a capability the team lost when its vendor tool sunset: self-service Salesforce auditing across 350+ objects.</p>
+            <p class="tags">Salesforce (API/SOQL) · SQL · Python · Snowflake</p>
+            <span class="node" aria-hidden="true"></span>
+          </summary>
+          <div class="detail">
+            <p><span class="lead">Context</span>When the vendor platform Cuneiform sunset, the Center for Academic Innovation lost the ability to audit how its Salesforce instance was used, right as it weighed a Snowflake migration. Revenue data was also scattered across Coursera, edX, and Salesforce with no shared view.</p>
+            <p><span class="lead">What I did</span>I built a self-service tool that lets any non-technical CAI team audit Salesforce utilization across 350+ objects, turning a lost capability into a repeatable input for the migration decision. Then I unified the scattered revenue data into one standardized model.</p>
+            <p><span class="lead">Results</span>Finance and leadership got a course-level view of profitability across Michigan Online's 280+ courses and 12M+ learners, and the team could weigh the Snowflake migration on real utilization data, not guesswork.</p>
+            <!-- DEMO MEDIA — add files to assets/demos/cai/web/, then uncomment & fill alt + caption. Delete unused lines. See assets/demos/README.md. -->
+            <!--
+            <figure class="demo demo--shot">
+              <img src="assets/demos/cai/web/01-hero.webp" width="1600" height="1000" loading="lazy" alt="TODO describe the screenshot" />
+              <figcaption>TODO one-line caption</figcaption>
+            </figure>
+            <figure class="demo demo--video">
+              <video muted loop playsinline autoplay preload="none" poster="assets/demos/cai/web/demo-poster.webp">
+                <source src="assets/demos/cai/web/demo.webm" type="video/webm" />
+                <source src="assets/demos/cai/web/demo.mp4" type="video/mp4" />
+              </video>
+              <figcaption>TODO 15–20s walkthrough caption</figcaption>
+            </figure>
+            -->
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <section id="photography">
+      <h2 class="section-head">Photography</h2>
+      <p class="cat-label">Metro Manila</p>
+      <div class="gallery">
+        <a class="shot" href="assets/photos/web/01.jpg"><img src="assets/photos/web/01.jpg" width="2400" height="1354" loading="lazy" alt="A motorcyclist rides past a wall of colorful street-art murals in Metro Manila" /></a>
+        <a class="shot" href="assets/photos/web/02.jpg"><img src="assets/photos/web/02.jpg" width="2400" height="1350" loading="lazy" alt="A jeepney and traffic at a lit-up city intersection at night, Metro Manila" /></a>
+        <a class="shot" href="assets/photos/web/03.jpg"><img src="assets/photos/web/03.jpg" width="2400" height="1349" loading="lazy" alt="A motorcyclist with a sticker-covered top box waits at a sunny intersection, Metro Manila" /></a>
+        <a class="shot" href="assets/photos/web/04.jpg"><img src="assets/photos/web/04.jpg" width="2400" height="1351" loading="lazy" alt="Cars and pedestrians under a mall's geometric metal canopy in dappled light, Metro Manila" /></a>
+        <a class="shot" href="assets/photos/web/05.jpg"><img src="assets/photos/web/05.jpg" width="2400" height="1352" loading="lazy" alt="A lush indoor garden atrium with pergolas and greenery in a Metro Manila mall" /></a>
+        <a class="shot" href="assets/photos/web/06.jpg"><img src="assets/photos/web/06.jpg" width="2400" height="1352" loading="lazy" alt="Butterfly and hot-air-balloon decorations under the glass roof of a Metro Manila mall" /></a>
+        <a class="shot" href="assets/photos/web/07.jpg"><img src="assets/photos/web/07.jpg" width="2400" height="1353" loading="lazy" alt="A red sports car parked beside a Max's Restaurant sign in Metro Manila" /></a>
+        <a class="shot" href="assets/photos/web/08.jpg"><img src="assets/photos/web/08.jpg" width="2400" height="1353" loading="lazy" alt="Woven bags and embroidered handicrafts stacked at a Metro Manila market stall" /></a>
+        <a class="shot" href="assets/photos/web/09.jpg"><img src="assets/photos/web/09.jpg" width="2400" height="1348" loading="lazy" alt="The Metro Manila skyline of lit high-rises over a dark park at night" /></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>© 2026 Jor-El Santos</span>
+    <a href="mailto:jorsanto@umich.edu">jorsanto@umich.edu</a>
+  </footer>
+
+</div>
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <img src="" alt="" />
+</dialog>
+
+<script>
+(function () {
+  var lb = document.querySelector('.lightbox');
+  if (!lb || typeof lb.showModal !== 'function') return; // no <dialog> support: links open the full image
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('.gallery .shot').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var full = a.getAttribute('href');
+      var inner = a.querySelector('img');
+      lbImg.src = full;
+      lbImg.alt = inner ? inner.alt : '';
+      lb.showModal();
+    });
+  });
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target === lbImg) lb.close(); // backdrop or image click closes
+  });
+  lb.addEventListener('close', function () { lbImg.removeAttribute('src'); });
+})();
+
+(function () {
+  // Respect prefers-reduced-motion: stop demo clips from autoplaying so the
+  // poster frame shows instead. Inert until a DEMO MEDIA block is uncommented.
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.demo--video video[autoplay]').forEach(function (v) {
+    v.removeAttribute('autoplay');
+    v.pause();
+  });
+})();
+
+(function () {
+  // Demo strip: mobile snap carousel (arrows + dots). Desktop is a static 3-up row.
+  // Click/tap a phone to open the shared lightbox for a larger view.
+  var strips = document.querySelectorAll('.demo-strip');
+  if (!strips.length) return;
+
+  var lb = document.querySelector('.lightbox');
+  var lbImg = lb && lb.querySelector('img');
+  var canLb = lb && typeof lb.showModal === 'function';
+
+  strips.forEach(function (strip) {
+    var track = strip.querySelector('.demo-stack');
+    var slides = track ? track.querySelectorAll('.demo') : [];
+    var dots = strip.querySelectorAll('.demo-strip-dot');
+    var btns = strip.querySelectorAll('.demo-strip-btn');
+    if (!track || !slides.length) return;
+
+    function indexFromScroll() {
+      var mid = track.scrollLeft + track.clientWidth / 2;
+      var best = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < slides.length; i++) {
+        var el = slides[i];
+        var c = el.offsetLeft + el.offsetWidth / 2;
+        var d = Math.abs(c - mid);
+        if (d < bestDist) { bestDist = d; best = i; }
+      }
+      return best;
+    }
+
+    function setActive(i) {
+      dots.forEach(function (dot, j) {
+        var on = j === i;
+        dot.classList.toggle('is-active', on);
+        dot.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    function goTo(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var el = slides[i];
+      var left = el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2;
+      track.scrollTo({ left: left, behavior: 'smooth' });
+      setActive(i);
+    }
+
+    var scrollTick = null;
+    track.addEventListener('scroll', function () {
+      if (scrollTick) return;
+      scrollTick = requestAnimationFrame(function () {
+        scrollTick = null;
+        setActive(indexFromScroll());
+      });
+    }, { passive: true });
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = parseInt(btn.getAttribute('data-demo-dir'), 10) || 0;
+        goTo(indexFromScroll() + dir);
+      });
+    });
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        goTo(parseInt(dot.getAttribute('data-demo-i'), 10) || 0);
+      });
+    });
+
+    // Enlarge: reuse photo lightbox
+    strip.querySelectorAll('.demo-zoom').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var img = btn.querySelector('img');
+        if (!img || !canLb) return;
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || '';
+        lb.showModal();
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

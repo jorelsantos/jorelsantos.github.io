@@ -1,0 +1,19 @@
+name: checks
+
+on:
+  pull_request:
+
+jobs:
+  checks:
+    # ubuntu-latest is 26.04. Playwright 1.57 cannot install browsers there.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test tests/smoke.spec.js
+      - run: npx html-validate index.html

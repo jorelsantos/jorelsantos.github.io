@@ -11,3 +11,9 @@ assets/demos/*/raw/*
 
 .DS_Store
 .gstack/
+
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.audit/
