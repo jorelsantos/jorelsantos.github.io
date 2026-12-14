@@ -64,8 +64,8 @@ var jobs = [
   {
     out: "assets/hero/poster.webp",
     viewport: { width: 1440, height: 900 },
-    levels: 4,
-    alevels: 8,
+    levels: 3,
+    alevels: 6,
     limit: 150 * 1024
   },
   {

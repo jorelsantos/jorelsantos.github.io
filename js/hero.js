@@ -49,6 +49,7 @@ var FS = [
   "uniform vec3 uInkM, uInkD;",
   "uniform vec2 uRes, uOff, uSize, uMouse;",
   "uniform float uPitch, uPhase, uSkyH, uSolid, uLo, uHi, uR, uMix;",
+  "uniform float uFade0, uFade1, uFadeMode;",
   "uniform float uGamma, uToneS, uDarkCut, uRSat, uRVib, uBlackP, uWhiteP;",
   "out vec4 fragColor;",
   "const float C45 = 0.70710678;",
@@ -127,13 +128,21 @@ var FS = [
   "    if (fr > 0.001) col = mix(col, revealColor(sceneC(uv)), fr);",
   "  }",
   "  float fade = 1.0;",
-  "  if (p.y >= 0.55 * uRes.y){",
-  "    float m = 1.0 - smoothstep(0.55 * uRes.y, uRes.y, p.y);",
-  "    int ix = int(g0.x);",
-  "    int iy = int(g0.y);",
-  "    float bv = (bayerOf(ix, iy) + 0.5) / 64.0;",
-  "    float T = 0.03 + 0.94 * (0.5 * bv + 0.5 * cellHash(ix, iy));",
-  "    fade = clamp((m - T) / 0.06 + 0.5, 0.0, 1.0);",
+  "  if (p.y > uFade0){",
+  "    float t = clamp((p.y - uFade0) / max(uFade1 - uFade0, 1.0), 0.0, 1.0);",
+  "    if (uFadeMode < 0.5){",
+  "      float m = mix(1.04, -0.04, t);",
+  "      int ix = int(g0.x);",
+  "      int iy = int(g0.y);",
+  "      float bv = (bayerOf(ix, iy) + 0.5) / 64.0;",
+  "      float nse = 0.85 * bv + 0.15 * cellHash(ix, iy);",
+  "      float Th = 0.20 + 0.60 * nse;",
+  "      fade = clamp((m - Th) / 0.36 + 0.5, 0.0, 1.0);",
+  "    } else if (t < 0.45) {",
+  "      fade = mix(1.0, 0.65, t / 0.45);",
+  "    } else {",
+  "      fade = mix(0.65, 0.0, (t - 0.45) / 0.55);",
+  "    }",
   "  }",
   "  fragColor = vec4(col, fade);",
   "}"
@@ -180,10 +189,12 @@ var SKY_FS = [
 var hero = document.querySelector(".hero");
 var canvas = hero ? hero.querySelector(".hero-gl") : null;
 var q = new URLSearchParams(location.search);
+var fadeMode = (q.get("fade") || "a").toLowerCase() === "b" ? "b" : "a";
 var flags = {
   nogl: q.get("nogl") === "1",
   manual: q.get("manual") === "1",
-  slow: q.get("slow") === "1"
+  slow: q.get("slow") === "1",
+  fade: fadeMode
 };
 var reduceQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 var reduced = reduceQ.matches;
@@ -222,6 +233,7 @@ var smooth = { x: -1e4, y: -1e4 };
 var lastProfile = null;
 var shownT = 0;
 var sawLive = false;
+var lastFade = -1;
 
 var api = {
   ready: false,
@@ -233,7 +245,8 @@ var api = {
   profile: function () { return lastProfile; },
   frame: frame,
   move: move,
-  pixels: pixels
+  pixels: pixels,
+  fade: fadeMode
 };
 window.HERO = api;
 
@@ -310,6 +323,7 @@ function buildProgram() {
     "tLand", "tLandL", "tSky", "tSkyL", "tMask", "tBayer",
     "uInkM", "uInkD", "uRes", "uOff", "uSize", "uMouse",
     "uPitch", "uPhase", "uSkyH", "uSolid", "uLo", "uHi", "uR", "uMix",
+    "uFade0", "uFade1", "uFadeMode",
     "uGamma", "uToneS", "uDarkCut", "uRSat", "uRVib", "uBlackP", "uWhiteP"
   ];
   names.forEach(function (name) {
@@ -411,8 +425,33 @@ function resize() {
   }
 }
 
+function fadeLine() {
+  var cue = hero.querySelector(".cue");
+  var hr = hero.getBoundingClientRect();
+  if (!cue || !hr.height) return canvas.height * 0.8;
+  var cr = cue.getBoundingClientRect();
+  var y0 = (cr.bottom - hr.top) * (canvas.height / hr.height);
+  if (y0 < 1) y0 = 1;
+  if (y0 > canvas.height - 1) y0 = canvas.height - 1;
+  return y0;
+}
+
+function applyFade() {
+  var y0 = fadeLine();
+  gl.uniform1f(U.uFade0, y0);
+  gl.uniform1f(U.uFade1, canvas.height);
+  gl.uniform1f(U.uFadeMode, flags.fade === "b" ? 1 : 0);
+  if (Math.abs(y0 - lastFade) > 0.5) {
+    lastFade = y0;
+    forceFull = true;
+  }
+}
+
 function draw(t, partial) {
   shownT = t;
+  gl.useProgram(prog);
+  applyFade();
+  if (forceFull) partial = false;
   var phase = t / CFG.pace;
   phase = phase - Math.floor(phase);
   var rect = canvas.getBoundingClientRect();
@@ -723,6 +762,7 @@ function pixels() {
 
 function boot() {
   if (!hero || !canvas) return;
+  hero.setAttribute("data-fade", flags.fade);
   if (reduced || flags.nogl) {
     toPoster(reduced ? "reduced" : "nogl");
     return;

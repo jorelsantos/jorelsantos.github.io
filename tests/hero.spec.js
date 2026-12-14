@@ -358,28 +358,70 @@ test("the name sweep runs once for about 1.2 seconds", async function ({ page })
   expect(later.time).toBe(done.time);
 });
 
-test("the hero dissolves into navy without a hard edge", async function ({ page }) {
+function fadeReport(page) {
+  return page.evaluate(function () {
+    window.HERO.frame(0);
+    var hero = document.querySelector(".hero").getBoundingClientRect();
+    var cue = document.querySelector(".cue").getBoundingClientRect();
+    var profile = window.HERO.profile();
+    var bandPx = hero.height / profile.bands.length;
+    var cueBand = Math.floor((cue.bottom - hero.top) / bandPx);
+    var above = Math.max(0, cueBand - 1);
+    var first = 0;
+    while (first < profile.bands.length && profile.bands[first] > 0.9) first += 1;
+    return {
+      fade: window.HERO.fade,
+      attr: document.querySelector(".hero").getAttribute("data-fade"),
+      top: profile.top,
+      bottom: profile.bottom,
+      maxStep: profile.maxStep,
+      mid: profile.bands[Math.floor(profile.bands.length * 0.5)],
+      above: profile.bands[above],
+      cueBand: cueBand,
+      first: first
+    };
+  });
+}
+
+test("the hero stays solid down to the cue, then dissolves", async function ({ page }) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?manual=1");
   await ready(page);
-  var desk = await page.evaluate(function () {
-    window.HERO.frame(0);
-    return window.HERO.profile();
-  });
-  expect(desk.top).toBeGreaterThan(0.9);
-  expect(desk.bottom).toBeLessThan(0.15);
+  var desk = await fadeReport(page);
+  expect(desk.fade).toBe("a");
+  expect(desk.attr).toBe("a");
+  expect(desk.top).toBeGreaterThan(0.95);
+  expect(desk.mid).toBeGreaterThan(0.95);
+  expect(desk.above).toBeGreaterThan(0.95);
+  expect(desk.bottom).toBeLessThan(0.08);
   expect(desk.maxStep).toBeLessThan(0.4);
-  expect(desk.bands[Math.floor(desk.bands.length * 0.5)]).toBeGreaterThan(0.75);
+  expect(desk.first).toBeGreaterThanOrEqual(desk.cueBand - 1);
+  expect(desk.first).toBeLessThan(desk.cueBand + 6);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/?manual=1");
   await ready(page);
-  var phone = await page.evaluate(function () {
-    window.HERO.frame(0);
-    return window.HERO.profile();
-  });
-  expect(phone.top).toBeGreaterThan(0.9);
-  expect(phone.bottom).toBeLessThan(0.15);
+  var phone = await fadeReport(page);
+  expect(phone.above).toBeGreaterThan(0.95);
+  expect(phone.bottom).toBeLessThan(0.08);
   expect(phone.maxStep).toBeLessThan(0.4);
+  expect(phone.first).toBeGreaterThanOrEqual(phone.cueBand - 1);
+  expect(phone.first).toBeLessThan(phone.cueBand + 6);
+});
+
+test("fade b is a smooth gradient under the cue", async function ({ page }) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/?manual=1&fade=b");
+  await ready(page);
+  var desk = await fadeReport(page);
+  expect(desk.fade).toBe("b");
+  expect(desk.attr).toBe("b");
+  expect(desk.top).toBeGreaterThan(0.95);
+  expect(desk.mid).toBeGreaterThan(0.95);
+  expect(desk.above).toBeGreaterThan(0.95);
+  expect(desk.bottom).toBeLessThan(0.08);
+  expect(desk.maxStep).toBeLessThan(0.25);
+  expect(desk.first).toBeGreaterThanOrEqual(desk.cueBand - 1);
+  expect(desk.first).toBeLessThan(desk.cueBand + 6);
 });
 
 test("a slow device keeps the poster", async function ({ page }) {

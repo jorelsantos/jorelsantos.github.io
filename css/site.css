@@ -125,6 +125,7 @@ body {
 }
 
 .hero {
+  --fade-h: 160px;
   position: relative;
   height: var(--hero-h);
   min-height: 520px;
@@ -284,7 +285,7 @@ body {
   z-index: 5;
   touch-action: manipulation;
   left: 50%;
-  bottom: 18px;
+  bottom: var(--fade-h);
   transform: translateX(-50%);
   color: var(--foam);
   background: rgba(6, 47, 102, 0.94);
