@@ -78,6 +78,22 @@ body {
   outline-offset: 3px;
 }
 
+@property --n1 {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -40%;
+}
+
+@keyframes hero-n1 {
+  0% { --n1: -20%; }
+  20% { --n1: -5.4%; }
+  40% { --n1: 29.3%; }
+  50% { --n1: 50%; }
+  60% { --n1: 70.7%; }
+  80% { --n1: 105.4%; }
+  100% { --n1: 120%; }
+}
+
 .hero-nav {
   position: fixed;
   z-index: 20;
@@ -109,15 +125,24 @@ body {
 }
 
 .hero {
+  --fade-h: 160px;
   position: relative;
   height: var(--hero-h);
   min-height: 520px;
   overflow: hidden;
   background: var(--ink-dark);
+  touch-action: none;
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-dark);
 }
 
 .hero-still,
-.hero-still img {
+.hero-still img,
+.hero-gl {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -126,6 +151,7 @@ body {
 
 .hero-still {
   display: block;
+  margin: 0;
 }
 
 .hero-still img {
@@ -133,15 +159,17 @@ body {
   object-position: center center;
 }
 
-.hero-fade {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 22%;
-  background: linear-gradient(to bottom, rgba(6, 47, 102, 0), var(--ink-dark));
+.hero-gl {
+  opacity: 0;
   pointer-events: none;
+}
+
+.hero.is-live .hero-still {
+  visibility: hidden;
+}
+
+.hero.is-live .hero-gl {
+  opacity: 1;
 }
 
 .hero-copy {
@@ -201,11 +229,21 @@ body {
 
 .hero-name-ink {
   position: relative;
-  background: linear-gradient(180deg, #031a3d 0%, #062f66 45%, #0b5cb5 100%);
+  --n1: -40%;
+  background-image:
+    linear-gradient(
+      105deg,
+      rgba(75, 155, 235, 0) calc(var(--n1) - 14%),
+      rgba(75, 155, 235, 0.5) var(--n1),
+      rgba(75, 155, 235, 0) calc(var(--n1) + 14%)
+    ),
+    linear-gradient(180deg, #031a3d 0%, #062f66 45%, #0b5cb5 100%);
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  animation: hero-n1 1.2s linear 1 both;
 }
 
 @supports not (background-clip: text) {
@@ -245,8 +283,9 @@ body {
 .cue {
   position: absolute;
   z-index: 5;
+  touch-action: manipulation;
   left: 50%;
-  bottom: 18px;
+  bottom: var(--fade-h);
   transform: translateX(-50%);
   color: var(--foam);
   background: rgba(6, 47, 102, 0.94);
@@ -536,5 +575,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .js .bar {
     transition: none;
+  }
+
+  .hero-name-ink {
+    animation: none;
   }
 }

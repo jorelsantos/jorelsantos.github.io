@@ -16,7 +16,30 @@ export default defineConfig({
   },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+        headless: !process.env.CI,
+        launchOptions: {
+          firefoxUserPrefs: {
+            "webgl.disabled": false,
+            "webgl.force-enabled": true,
+            "webgl.enable-webgl2": true,
+            "webgl.disable-fail-if-major-performance-caveat": true,
+            "gfx.webrender.all": true,
+            "gfx.webrender.software": true,
+            "security.sandbox.content.level": 0
+          },
+          env: Object.assign({}, process.env, {
+            LIBGL_ALWAYS_SOFTWARE: "1",
+            GALLIUM_DRIVER: "llvmpipe",
+            MOZ_DISABLE_CONTENT_SANDBOX: "1",
+            MOZ_WEBRENDER: "1"
+          })
+        }
+      }
+    },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
 });

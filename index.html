@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jorelsantos.github.io/">
 <meta property="og:image" content="https://jorelsantos.github.io/assets/og/og.jpg">
-<meta property="og:image:alt" content="Cliffs, sea, and a stone house, the temporary hero poster.">
+<meta property="og:image:alt" content="Cliffs, sea, and a stone house.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jor-El Santos — Portfolio">
 <meta name="twitter:description" content="Jor-El Santos — Product, data, and applied AI projects.">
@@ -33,11 +33,13 @@
 </nav>
 <main>
   <section class="hero" id="top">
-    <picture class="hero-still">
-      <source media="(max-width: 700px)" srcset="assets/hero/poster-phone.webp" type="image/webp">
-      <img src="assets/hero/poster.webp" alt="" width="1920" height="1200" fetchpriority="high">
-    </picture>
-    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="hero-stage" data-hero-under>
+      <picture class="hero-still">
+        <source media="(max-width: 700px)" srcset="assets/hero/poster-phone.webp" type="image/webp">
+        <img src="assets/hero/poster.webp" alt="" width="1440" height="774" fetchpriority="high">
+      </picture>
+      <canvas class="hero-gl" aria-hidden="true"></canvas>
+    </div>
     <div class="hero-copy">
       <h1 class="hero-name">
         <span class="hero-name-halo" aria-hidden="true">Jor-El Santos</span>
@@ -84,6 +86,7 @@
     </nav>
   </details>
 </header>
+<script type="module" src="js/hero.js"></script>
 <script type="module" src="js/bar.js"></script>
 </body>
 </html>
