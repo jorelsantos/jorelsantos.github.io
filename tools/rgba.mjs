@@ -82,6 +82,9 @@ export function readRgba(path) {
     "-v", "error", "-select_streams", "v:0",
     "-show_entries", "stream=width,height", "-of", "csv=p=0", path
   ], { encoding: "utf8" });
+  if (!probe.stdout) {
+    throw new Error("ffprobe " + path + " " + (probe.error ? probe.error.message : probe.stderr));
+  }
   var parts = probe.stdout.trim().split(",");
   var w = Number(parts[0]);
   var h = Number(parts[1]);
