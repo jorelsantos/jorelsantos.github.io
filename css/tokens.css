@@ -17,7 +17,8 @@
   --s7: 48px;
   --s8: 72px;
   --s9: 96px;
-  --content: min(1200px, calc(100% - 120px));
+  --content: min(1240px, calc(100% - 200px));
+  --rail: 280px;
   --phone-margin: 22px;
   --nav-h: 72px;
   --hero-h: 86vh;
