@@ -24,17 +24,6 @@ var CFG = {
   inkDark: [6 / 255, 47 / 255, 102 / 255]
 };
 
-var BAYER = [
-  0, 32, 8, 40, 2, 34, 10, 42,
-  48, 16, 56, 24, 50, 18, 58, 26,
-  12, 44, 4, 36, 14, 46, 6, 38,
-  60, 28, 52, 20, 62, 30, 54, 22,
-  3, 35, 11, 43, 1, 33, 9, 41,
-  51, 19, 59, 27, 49, 17, 57, 25,
-  15, 47, 7, 39, 13, 45, 5, 37,
-  63, 31, 55, 23, 61, 29, 53, 21
-];
-
 var VS = [
   "#version 300 es",
   "in vec2 a;",
@@ -44,32 +33,15 @@ var VS = [
 var FS = [
   "#version 300 es",
   "precision highp float;",
-  "precision highp int;",
-  "uniform sampler2D tLand, tLandL, tSky, tSkyL, tMask, tBayer;",
+  "uniform sampler2D tLand, tLandL, tSky, tSkyL, tMask;",
   "uniform vec3 uInkM, uInkD;",
   "uniform vec2 uRes, uOff, uSize, uMouse;",
   "uniform float uPitch, uPhase, uSkyH, uSolid, uLo, uHi, uR, uMix;",
-  "uniform float uFade0, uFade1, uFadeMode;",
+  "uniform float uFade0, uFade1;",
   "uniform float uGamma, uToneS, uDarkCut, uRSat, uRVib, uBlackP, uWhiteP;",
   "out vec4 fragColor;",
   "const float C45 = 0.70710678;",
   "const float PI = 3.14159265;",
-  "uint asUint(int v){",
-  "  uint u = uint(v & 2147483647);",
-  "  if (v < 0) u += 2147483648u;",
-  "  return u;",
-  "}",
-  "float cellHash(int ix, int iy){",
-  "  uint h = asUint(ix) * 374761393u + asUint(iy) * 668265263u;",
-  "  h = (h ^ (h >> 13u)) * 1274126177u;",
-  "  h = h ^ (h >> 16u);",
-  "  return float(h & 16777215u) / 16777216.0;",
-  "}",
-  "float bayerOf(int ix, int iy){",
-  "  int x = ix & 7;",
-  "  int y = iy & 7;",
-  "  return texelFetch(tBayer, ivec2(x, y), 0).r * 255.0;",
-  "}",
   "float tone(float Ln){",
   "  Ln = pow(clamp((Ln - uBlackP) / (uWhiteP - uBlackP), 0.0, 1.0), uGamma / 1.35);",
   "  float sm = Ln * Ln * (3.0 - 2.0 * Ln);",
@@ -130,19 +102,8 @@ var FS = [
   "  float fade = 1.0;",
   "  if (p.y > uFade0){",
   "    float t = clamp((p.y - uFade0) / max(uFade1 - uFade0, 1.0), 0.0, 1.0);",
-  "    if (uFadeMode < 0.5){",
-  "      float m = mix(1.04, -0.04, t);",
-  "      int ix = int(g0.x);",
-  "      int iy = int(g0.y);",
-  "      float bv = (bayerOf(ix, iy) + 0.5) / 64.0;",
-  "      float nse = 0.85 * bv + 0.15 * cellHash(ix, iy);",
-  "      float Th = 0.20 + 0.60 * nse;",
-  "      fade = clamp((m - Th) / 0.36 + 0.5, 0.0, 1.0);",
-  "    } else if (t < 0.45) {",
-  "      fade = mix(1.0, 0.65, t / 0.45);",
-  "    } else {",
-  "      fade = mix(0.65, 0.0, (t - 0.45) / 0.55);",
-  "    }",
+  "    if (t < 0.45) fade = mix(1.0, 0.65, t / 0.45);",
+  "    else fade = mix(0.65, 0.0, (t - 0.45) / 0.55);",
   "  }",
   "  fragColor = vec4(col, fade);",
   "}"
@@ -189,12 +150,10 @@ var SKY_FS = [
 var hero = document.querySelector(".hero");
 var canvas = hero ? hero.querySelector(".hero-gl") : null;
 var q = new URLSearchParams(location.search);
-var fadeMode = (q.get("fade") || "a").toLowerCase() === "b" ? "b" : "a";
 var flags = {
   nogl: q.get("nogl") === "1",
   manual: q.get("manual") === "1",
-  slow: q.get("slow") === "1",
-  fade: fadeMode
+  slow: q.get("slow") === "1"
 };
 var reduceQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 var reduced = reduceQ.matches;
@@ -245,8 +204,7 @@ var api = {
   profile: function () { return lastProfile; },
   frame: frame,
   move: move,
-  pixels: pixels,
-  fade: fadeMode
+  pixels: pixels
 };
 window.HERO = api;
 
@@ -320,10 +278,10 @@ function buildProgram() {
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   var names = [
-    "tLand", "tLandL", "tSky", "tSkyL", "tMask", "tBayer",
+    "tLand", "tLandL", "tSky", "tSkyL", "tMask",
     "uInkM", "uInkD", "uRes", "uOff", "uSize", "uMouse",
     "uPitch", "uPhase", "uSkyH", "uSolid", "uLo", "uHi", "uR", "uMix",
-    "uFade0", "uFade1", "uFadeMode",
+    "uFade0", "uFade1",
     "uGamma", "uToneS", "uDarkCut", "uRSat", "uRVib", "uBlackP", "uWhiteP"
   ];
   names.forEach(function (name) {
@@ -371,21 +329,6 @@ function buildProgram() {
   gl.uniform1f(Su.uHi, CFG.hi);
   gl.useProgram(prog);
   return true;
-}
-
-function uploadBayer() {
-  var data = new Uint8Array(64 * 4);
-  for (var i = 0; i < 64; i++) data[i * 4] = BAYER[i];
-  gl.activeTexture(gl.TEXTURE5);
-  var tex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 8, 8, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.uniform1i(U.tBayer, 5);
 }
 
 function resize() {
@@ -440,7 +383,6 @@ function applyFade() {
   var y0 = fadeLine();
   gl.uniform1f(U.uFade0, y0);
   gl.uniform1f(U.uFade1, canvas.height);
-  gl.uniform1f(U.uFadeMode, flags.fade === "b" ? 1 : 0);
   if (Math.abs(y0 - lastFade) > 0.5) {
     lastFade = y0;
     forceFull = true;
@@ -762,7 +704,6 @@ function pixels() {
 
 function boot() {
   if (!hero || !canvas) return;
-  hero.setAttribute("data-fade", flags.fade);
   if (reduced || flags.nogl) {
     toPoster(reduced ? "reduced" : "nogl");
     return;
@@ -784,7 +725,6 @@ function boot() {
     toPoster(reason || "shader");
     return;
   }
-  uploadBayer();
   resize();
   canvas.addEventListener("webglcontextlost", function (ev) {
     ev.preventDefault();

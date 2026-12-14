@@ -370,8 +370,6 @@ function fadeReport(page) {
     var first = 0;
     while (first < profile.bands.length && profile.bands[first] > 0.9) first += 1;
     return {
-      fade: window.HERO.fade,
-      attr: document.querySelector(".hero").getAttribute("data-fade"),
       top: profile.top,
       bottom: profile.bottom,
       maxStep: profile.maxStep,
@@ -383,18 +381,16 @@ function fadeReport(page) {
   });
 }
 
-test("the hero stays solid down to the cue, then dissolves", async function ({ page }) {
+test("the hero stays solid down to the cue, then fades smoothly", async function ({ page }) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/?manual=1");
   await ready(page);
   var desk = await fadeReport(page);
-  expect(desk.fade).toBe("a");
-  expect(desk.attr).toBe("a");
   expect(desk.top).toBeGreaterThan(0.95);
   expect(desk.mid).toBeGreaterThan(0.95);
   expect(desk.above).toBeGreaterThan(0.95);
   expect(desk.bottom).toBeLessThan(0.08);
-  expect(desk.maxStep).toBeLessThan(0.4);
+  expect(desk.maxStep).toBeLessThan(0.2);
   expect(desk.first).toBeGreaterThanOrEqual(desk.cueBand - 1);
   expect(desk.first).toBeLessThan(desk.cueBand + 6);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -403,25 +399,9 @@ test("the hero stays solid down to the cue, then dissolves", async function ({ p
   var phone = await fadeReport(page);
   expect(phone.above).toBeGreaterThan(0.95);
   expect(phone.bottom).toBeLessThan(0.08);
-  expect(phone.maxStep).toBeLessThan(0.4);
+  expect(phone.maxStep).toBeLessThan(0.2);
   expect(phone.first).toBeGreaterThanOrEqual(phone.cueBand - 1);
   expect(phone.first).toBeLessThan(phone.cueBand + 6);
-});
-
-test("fade b is a smooth gradient under the cue", async function ({ page }) {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/?manual=1&fade=b");
-  await ready(page);
-  var desk = await fadeReport(page);
-  expect(desk.fade).toBe("b");
-  expect(desk.attr).toBe("b");
-  expect(desk.top).toBeGreaterThan(0.95);
-  expect(desk.mid).toBeGreaterThan(0.95);
-  expect(desk.above).toBeGreaterThan(0.95);
-  expect(desk.bottom).toBeLessThan(0.08);
-  expect(desk.maxStep).toBeLessThan(0.25);
-  expect(desk.first).toBeGreaterThanOrEqual(desk.cueBand - 1);
-  expect(desk.first).toBeLessThan(desk.cueBand + 6);
 });
 
 test("a slow device keeps the poster", async function ({ page }) {
