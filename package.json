@@ -1,0 +1,14 @@
+{
+  "name": "jorelsantos-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test tests/smoke.spec.js",
+    "validate": "html-validate index.html",
+    "budget": "node tools/budget.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "html-validate": "^10.1.2"
+  }
+}
