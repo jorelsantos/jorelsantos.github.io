@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jorelsantos.github.io/data/works.schema.json",
+  "title": "Work list",
+  "description": "One object whose entries array is the whole list. File order is the order the page renders. tools/check_works.mjs rejects a file whose order differs from the sort rule in README.md. A new tag is a change to the tags enum in this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "yearMonth": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{4}|[0-9]{4}-(?:0[1-9]|1[0-2]))$",
+      "description": "A year, or a year and month. Month 01 is January."
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "tags",
+        "org",
+        "start",
+        "startMonth",
+        "end",
+        "teaser",
+        "stack",
+        "detail",
+        "media",
+        "links",
+        "hidden"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["work", "school", "tool", "project"]
+          }
+        },
+        "org": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "#/$defs/yearMonth" },
+        "startMonth": {
+          "type": "string",
+          "pattern": "^(?:0[1-9]|1[0-2]|Example)$",
+          "description": "01 through 12, or Example when the month is unknown."
+        },
+        "end": {
+          "description": "Same form as start, or null when the entry is still current.",
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/yearMonth" }
+          ]
+        },
+        "teaser": { "type": "string", "minLength": 1 },
+        "stack": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "detail": { "$ref": "#/$defs/detail" },
+        "media": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/media" }
+        },
+        "mediaHint": { "type": "string", "minLength": 1 },
+        "carousel": { "$ref": "#/$defs/carousel" },
+        "preview": { "$ref": "#/$defs/preview" },
+        "links": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/link" }
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "true keeps the entry in the file and off the page."
+        }
+      }
+    },
+    "detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "did", "results"],
+      "properties": {
+        "context": { "type": "string", "minLength": 1 },
+        "did": { "type": "string", "minLength": 1 },
+        "results": { "type": "string", "minLength": 1 }
+      }
+    },
+    "carousel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "positionLabel", "prevLabel", "nextLabel"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "positionLabel": { "type": "string", "minLength": 1 },
+        "prevLabel": { "type": "string", "minLength": 1 },
+        "nextLabel": { "type": "string", "minLength": 1 }
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["href", "label"],
+      "properties": {
+        "href": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "media": {
+      "oneOf": [
+        { "$ref": "#/$defs/image" },
+        { "$ref": "#/$defs/video" }
+      ]
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "src", "width", "height", "alt"],
+      "properties": {
+        "type": { "const": "image" },
+        "src": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "frame": { "type": "string", "minLength": 1 },
+        "alt": { "type": "string", "minLength": 1 },
+        "caption": { "type": "string", "minLength": 1 },
+        "zoomLabel": { "type": "string", "minLength": 1 },
+        "dotLabel": { "type": "string", "minLength": 1 }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "poster", "alt", "sources"],
+      "properties": {
+        "type": { "const": "video" },
+        "poster": { "type": "string", "minLength": 1 },
+        "alt": { "type": "string", "minLength": 1 },
+        "dotLabel": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "type"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "enum": ["video/webm", "video/mp4"] }
+      }
+    },
+    "preview": {
+      "description": "A product image, or a placeholder tile. The placeholder value Example fails tools/check_works.mjs --release.",
+      "oneOf": [
+        { "$ref": "#/$defs/previewImage" },
+        { "$ref": "#/$defs/previewPlaceholder" }
+      ]
+    },
+    "previewImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "width", "height", "alt"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "alt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "previewPlaceholder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["placeholder"],
+      "properties": {
+        "placeholder": { "const": "Example" }
+      }
+    }
+  }
+}
