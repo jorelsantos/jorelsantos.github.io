@@ -20,7 +20,7 @@ jobs:
       - run: node tools/verbatim_check.mjs
       - run: node tests/sort_order.mjs
       - run: node tests/check_works_cases.mjs
-      - run: npx playwright test
+      - run: xvfb-run -a npx playwright test
       - run: node tests/hero_halftone_check.mjs
       - run: node tools/contrast.mjs
       - run: node tools/budget.mjs

@@ -20,6 +20,7 @@ export default defineConfig({
       name: "firefox",
       use: {
         ...devices["Desktop Firefox"],
+        headless: !process.env.CI,
         launchOptions: {
           firefoxUserPrefs: {
             "webgl.disabled": false,
