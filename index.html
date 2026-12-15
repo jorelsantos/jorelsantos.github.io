@@ -52,8 +52,14 @@
   <section class="panel" id="work" tabindex="-1">
     <div class="panel-inner">
       <p class="intro">Hi! I'm a Master's student at the UM School of Information, working in research, ed-tech, and health, with a BBA from UM Ross. I'm currently recruiting for intern roles (Fall 2026, Winter &amp; Spring 2027) and full-time roles for Summer 2027. I'm always looking to chat and connect! Email me at <a href="mailto:jorsanto@umich.edu">jorsanto@umich.edu</a> or send a message on LinkedIn. Cheers!</p>
-      <h2 class="section-head">Selected Work</h2>
-      <div id="work-list" data-mount="work-list"></div>
+      <div class="work-block">
+        <h2 class="section-head">Selected Work</h2>
+        <div id="work-list" data-mount="work-list">
+          <noscript>
+            <p>The work list needs JavaScript. <a href="https://github.com/jorelsantos/jorelsantos.github.io/blob/redesign/data/works.json">Read the data file on GitHub</a>.</p>
+          </noscript>
+        </div>
+      </div>
     </div>
   </section>
   <section class="panel panel-follow" id="photography" tabindex="-1">
@@ -86,7 +92,9 @@
     </nav>
   </details>
 </header>
+<dialog class="lightbox" aria-label="Photo viewer"></dialog>
 <script type="module" src="js/hero.js"></script>
 <script type="module" src="js/bar.js"></script>
+<script type="module" src="js/list.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ var cssNames = ["css/tokens.css", "css/site.css"];
 var css = cssNames.map(function (name) {
   return readFileSync(name);
 });
-var jsNames = ["js/bar.js", "js/hero.js"];
+var jsNames = ["js/bar.js", "js/hero.js", "js/works-model.js", "js/list.js", "js/media.js"];
 var jsFiles = jsNames.map(function (name) {
   return readFileSync(name);
 });
