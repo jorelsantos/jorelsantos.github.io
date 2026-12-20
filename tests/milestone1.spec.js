@@ -100,13 +100,18 @@ for (const viewport of viewports) {
       await expect(page.locator('img[src="assets/cards/know-ball/mobile.webp"]')).toHaveCount(1);
       await expect(page.locator('img[src="assets/cards/friends/end-group-shot.webp"]')).toHaveCount(1);
 
-      await expect(page.locator("#work")).not.toContainText("Example");
-      await expect(page.getByText("Ann Arbor cleanup service with customer intake, live tracker, ops board, and webhook dispatch. Built in 48 hours.")).toBeVisible();
-      await expect(page.getByText("Turns Instagram recipe reels into recipe cards, macros, protein portions, and priced store buy lists.")).toBeVisible();
+      await expect(page.getByText("Ann Arbor cleanup service with customer intake, live tracker, ops board, and Grok webhook dispatch. Built in 48 hours.")).toBeVisible();
+      await expect(page.getByText("A hybrid-athlete dashboard that unifies lifting and running in one place, logged in plain language instead of forms.")).toBeVisible();
       await expect(page.getByText("Next-day electricity demand model using 7 airport weather stations. 2.64% MAPE vs. MISO's 2.38%.")).toBeVisible();
-      await expect(page.getByText("One frame, name the anime. A free 10-round guessing game with search-as-you-type answers.")).toBeVisible();
-      await expect(page.getByText("Narrated making-of video and workflow write-up from a 1,648-file Fall Break edit.")).toBeVisible();
-      await expect(page.getByText("Nine street photographs from Metro Manila, shown in full color.")).toBeVisible();
+      await expect(page.getByText("Music GeoGuessr on the Every Noise at Once genre map.")).toBeVisible();
+      await expect(page.locator('.grid .card:has(h3:text("Reel 2 Meal")) .caption > p').first()).toHaveText("Example");
+      await expect(page.locator('.grid .card:has(h3:text("Know Ball")) .caption > p').first()).toHaveText("Example");
+      await expect(page.locator('.grid .card:has(h3:text("FRIENDS Fall Break")) .caption > p').first()).toHaveText("Example");
+      await expect(page.locator('.grid .card:has(h3:text("Metro Manila Photography")) .caption > p').first()).toHaveText("Example");
+      await expect(page.locator("#work")).not.toContainText("Turns Instagram recipe reels");
+      await expect(page.locator("#work")).not.toContainText("One frame, name the anime");
+      await expect(page.locator("#work")).not.toContainText("Narrated making-of video");
+      await expect(page.locator("#work")).not.toContainText("Nine street photographs from Metro Manila");
       await expect(page.getByText("Capture pending", { exact: true })).toHaveCount(1);
       await expect(page.getByText("Polish & capture pending", { exact: true })).toHaveCount(1);
       await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) .badge')).toHaveCount(1);
