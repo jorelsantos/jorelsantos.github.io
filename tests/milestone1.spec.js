@@ -100,8 +100,19 @@ for (const viewport of viewports) {
       await expect(page.locator('img[src="assets/cards/know-ball/mobile.webp"]')).toHaveCount(1);
       await expect(page.locator('img[src="assets/cards/friends/end-group-shot.webp"]')).toHaveCount(1);
 
-      await expect(page.getByText("Capture pending").first()).toBeVisible();
-      await expect(page.getByText("Polish & capture pending").first()).toBeVisible();
+      await expect(page.locator("#work")).not.toContainText("Example");
+      await expect(page.getByText("Ann Arbor cleanup service with customer intake, live tracker, ops board, and webhook dispatch. Built in 48 hours.")).toBeVisible();
+      await expect(page.getByText("Turns Instagram recipe reels into recipe cards, macros, protein portions, and priced store buy lists.")).toBeVisible();
+      await expect(page.getByText("Next-day electricity demand model using 7 airport weather stations. 2.64% MAPE vs. MISO's 2.38%.")).toBeVisible();
+      await expect(page.getByText("One frame, name the anime. A free 10-round guessing game with search-as-you-type answers.")).toBeVisible();
+      await expect(page.getByText("Narrated making-of video and workflow write-up from a 1,648-file Fall Break edit.")).toBeVisible();
+      await expect(page.getByText("Nine street photographs from Metro Manila, shown in full color.")).toBeVisible();
+      await expect(page.getByText("Capture pending", { exact: true })).toHaveCount(1);
+      await expect(page.getByText("Polish & capture pending", { exact: true })).toHaveCount(1);
+      await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) .badge')).toHaveCount(1);
+      await expect(page.locator('.grid .card:has(h3:text("Noiseful")) .badge')).toHaveCount(1);
+      await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) .slot')).toHaveCount(0);
+      await expect(page.locator('.grid .card:has(h3:text("Noiseful")) .slot')).toHaveCount(0);
       await expect(page.getByText("VIDEO · making-of voiceover cut pending")).toBeVisible();
       await expect(page.getByText("Research discovery knowledge graph. Instructors find datasets through the papers that cite them.")).toBeVisible();
       await expect(page.getByText("Private beta. Opening design later.")).toBeVisible();
@@ -109,31 +120,55 @@ for (const viewport of viewports) {
       await expect(page.locator('.grid .card:has(h3:text("Noiseful")) img')).toHaveCount(0);
       await expect(page.locator('.grid .card:has(h3:text("Vinland")) a')).toHaveCount(0);
 
+      const phones = await page.locator(".iphone").evaluateAll((frames) =>
+        frames.map((frame) => {
+          const box = frame.getBoundingClientRect();
+          const style = getComputedStyle(frame);
+          const img = frame.querySelector("img");
+          const imgStyle = getComputedStyle(img);
+          return {
+            ratio: box.width / box.height,
+            overflow: style.overflow,
+            objectFit: imgStyle.objectFit,
+            objectPosition: imgStyle.objectPosition,
+          };
+        })
+      );
+      expect(phones).toHaveLength(4);
+      for (const phone of phones) {
+        expect(phone.ratio).toBeGreaterThan(0.45);
+        expect(phone.ratio).toBeLessThan(0.475);
+        expect(phone.overflow).toBe("hidden");
+        expect(phone.objectFit).toBe("cover");
+        expect(phone.objectPosition.startsWith("50%") || phone.objectPosition.includes("top")).toBeTruthy();
+      }
+
       const knowBall = await page.locator(".stage-card.knowball").evaluate((stage) => {
         const desktop = stage.querySelector(".kb-desktop").getBoundingClientRect();
         const phone = stage.querySelector(".kb-phone").getBoundingClientRect();
         const overlap = !(desktop.right <= phone.left + 1 || phone.right <= desktop.left + 1);
-        return { overlap, gap: phone.left - desktop.right };
-      });
-      expect(knowBall.overlap).toBeFalsy();
-      expect(knowBall.gap).toBeGreaterThan(4);
-
-      const reel = await page.locator(".stage-card.reel").evaluate((stage) => {
-        const boxes = [".reel-recipe", ".reel-totals", ".reel-buylist"].map((sel) =>
-          stage.querySelector(sel).getBoundingClientRect()
-        );
-        const overlaps = (a, b) => !(a.bottom <= b.top + 1 || b.bottom <= a.top + 1);
         return {
-          recipeTotals: overlaps(boxes[0], boxes[1]),
-          totalsBuylist: overlaps(boxes[1], boxes[2]),
-          gap1: boxes[1].top - boxes[0].bottom,
-          gap2: boxes[2].top - boxes[1].bottom,
+          overlap,
+          gap: phone.left - desktop.right,
+          desktopRatio: desktop.width / desktop.height,
         };
       });
-      expect(reel.recipeTotals).toBeFalsy();
-      expect(reel.totalsBuylist).toBeFalsy();
-      expect(reel.gap1).toBeGreaterThan(2);
-      expect(reel.gap2).toBeGreaterThan(2);
+      expect(knowBall.overlap).toBeFalsy();
+      expect(knowBall.gap).toBeGreaterThan(12);
+      expect(knowBall.desktopRatio).toBeGreaterThan(1.55);
+      expect(knowBall.desktopRatio).toBeLessThan(1.65);
+
+      const reel = await page.locator(".stage-card.reel").evaluate((stage) => {
+        const recipe = stage.querySelector(".reel-recipe").getBoundingClientRect();
+        const totals = stage.querySelector(".reel-totals").getBoundingClientRect();
+        const buylist = stage.querySelector(".reel-buylist").getBoundingClientRect();
+        return {
+          recipeLeftOfTotals: recipe.left < totals.left,
+          totalsAboveBuylist: totals.bottom <= buylist.top + 2,
+        };
+      });
+      expect(reel.recipeLeftOfTotals).toBeTruthy();
+      expect(reel.totalsAboveBuylist).toBeTruthy();
 
       const friendsBadge = await page.locator(".friends").evaluate((frame) => {
         const badge = frame.querySelector(".badge-photo").getBoundingClientRect();
