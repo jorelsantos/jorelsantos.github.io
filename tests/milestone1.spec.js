@@ -133,19 +133,39 @@ for (const viewport of viewports) {
           const style = getComputedStyle(frame);
           const safe = frame.querySelector(".iphone-safe");
           const island = frame.querySelector(".iphone-island");
+          const time = frame.querySelector(".iphone-time");
+          const status = frame.querySelector(".iphone-status");
+          const home = frame.querySelector(".iphone-home");
           const img = frame.querySelector("img");
           const imgStyle = getComputedStyle(img);
+          const safeStyle = getComputedStyle(safe);
+          const homeStyle = getComputedStyle(home);
           const safeBox = safe.getBoundingClientRect();
           const islandBox = island.getBoundingClientRect();
+          const timeBox = time.getBoundingClientRect();
+          const statusBox = status.getBoundingClientRect();
           const imgBox = img.getBoundingClientRect();
+          const homeBox = home.getBoundingClientRect();
+          const innerLeft = box.left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth);
+          const innerRight = box.right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
           return {
             ratio: box.width / box.height,
             overflow: style.overflow,
             objectFit: imgStyle.objectFit,
             objectPosition: imgStyle.objectPosition,
+            time: time.textContent.trim(),
+            icons: status.querySelectorAll("svg").length,
             imgBelowSafe: imgBox.top >= safeBox.bottom - 0.5,
             islandInSafe: islandBox.top >= safeBox.top - 0.5 && islandBox.bottom <= safeBox.bottom + 0.5,
+            timeInSafe: timeBox.top >= safeBox.top - 0.5 && timeBox.bottom <= safeBox.bottom + 0.5,
+            iconsInSafe: statusBox.top >= safeBox.top - 0.5 && statusBox.bottom <= safeBox.bottom + 0.5,
             safeBeforeImg: Boolean(safe.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING),
+            homeAfterImg: Boolean(img.compareDocumentPosition(home) & Node.DOCUMENT_POSITION_FOLLOWING),
+            homeBelowImg: homeBox.top >= imgBox.bottom - 0.5,
+            imgFillsWidth: imgBox.left <= innerLeft + 1 && imgBox.right >= innerRight - 1,
+            safeBg: safeStyle.backgroundColor,
+            homeBg: homeStyle.backgroundColor,
+            isKnowBall: frame.classList.contains("kb-phone"),
           };
         })
       );
@@ -156,9 +176,23 @@ for (const viewport of viewports) {
         expect(phone.overflow).toBe("hidden");
         expect(phone.objectFit).toBe("cover");
         expect(phone.objectPosition.startsWith("50%") || phone.objectPosition.includes("top")).toBeTruthy();
+        expect(phone.time).toBe("9:41");
+        expect(phone.icons).toBe(3);
         expect(phone.imgBelowSafe).toBeTruthy();
         expect(phone.islandInSafe).toBeTruthy();
+        expect(phone.timeInSafe).toBeTruthy();
+        expect(phone.iconsInSafe).toBeTruthy();
         expect(phone.safeBeforeImg).toBeTruthy();
+        expect(phone.homeAfterImg).toBeTruthy();
+        expect(phone.homeBelowImg).toBeTruthy();
+        expect(phone.imgFillsWidth).toBeTruthy();
+        if (phone.isKnowBall) {
+          expect(phone.safeBg).toBe("rgb(15, 23, 29)");
+          expect(phone.homeBg).toBe("rgb(12, 11, 14)");
+        } else {
+          expect(phone.safeBg).toBe("rgb(27, 27, 27)");
+          expect(phone.homeBg).toBe("rgb(27, 27, 27)");
+        }
       }
 
       const knowBall = await page.locator(".stage-card.knowball").evaluate((stage) => {
