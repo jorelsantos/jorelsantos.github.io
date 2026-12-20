@@ -242,41 +242,15 @@ article.card {
   text-align: center;
   padding: 12px;
 }
-.device-iphone {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 393 / 852;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 13.5% / 6.23%;
-  background: #111;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+.card.phone .screen {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.23);
 }
-.device-iphone img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.lifts { left: 5%; top: 14%; width: 33%; height: 72%; }
+.recovery { right: 5%; top: 14%; width: 29%; height: 72%; }
+.home { inset: 5% 33%; }
 .spiffy-ops { left: 6%; top: 10%; width: 68%; height: 70%; }
 .spiffy-tracker { right: 6%; bottom: 8%; width: 58%; height: 58%; }
-.stage-card.vinland {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 12px;
-}
-.stage-card.vinland .device-iphone {
-  position: relative;
-  flex: 0 0 auto;
-  height: 88%;
-  width: auto;
-}
-.stage-card.vinland .vinland-home {
-  height: 98%;
-  z-index: 1;
-}
 .stage-card.reel .screen {
   border: 1px solid #2a2a2e;
   border-radius: 8px;
@@ -430,11 +404,25 @@ article.card {
   background: #0b0c0e;
 }
 .kb-phone {
+  position: relative;
   flex: 0 0 auto;
   align-self: center;
+  overflow: hidden;
   height: 92%;
   width: auto;
   max-width: 30%;
+  aspect-ratio: 393 / 852;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 12px;
+  background: #111;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42), 0 2px 5px rgba(0, 0, 0, 0.26);
+}
+.kb-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .caption { padding: 21px 23px 24px; }
 .tag {
@@ -554,7 +542,6 @@ h3 {
   h2 { font-size: min(8.4vw, 46px); }
   h3 { font-size: 22px; }
   .caption { padding: 22px; }
-  .stage-card.vinland { gap: 6px; padding: 10px 8px; }
   .filters { gap: 6px; }
   .filters button { padding: 0 10px; letter-spacing: .06em; }
   .stage-card.knowball { gap: 14px; padding: 12px 10px; }
