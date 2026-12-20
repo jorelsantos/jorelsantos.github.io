@@ -244,6 +244,8 @@ article.card {
 }
 .iphone {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   aspect-ratio: 9 / 19.5;
   padding: 4px;
@@ -252,28 +254,34 @@ article.card {
   background: #0b0b0d;
   box-shadow: 0 10px 22px rgba(0,0,0,.42), 0 2px 5px rgba(0,0,0,.26);
 }
-.iphone img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 16px;
-  background: #0b0c0e;
+.iphone-safe {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: max(18px, 8%);
+  border-radius: 16px 16px 0 0;
+  background: #100F0F;
 }
-.iphone::before {
-  content: "";
-  position: absolute;
-  top: 9px;
-  left: 50%;
-  z-index: 2;
+.iphone-island {
   width: 28%;
   height: 6px;
   border-radius: 99px;
   background: #000;
-  transform: translateX(-50%);
-  pointer-events: none;
 }
+.iphone img {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0 0 16px 16px;
+  background: #100F0F;
+}
+.kb-phone .iphone-safe,
+.kb-phone img { background: #0b0c10; }
 .iphone::after {
   content: "";
   position: absolute;
@@ -340,6 +348,42 @@ article.card {
 .miso-forecast { left: 6%; top: 9%; width: 74%; height: 72%; }
 .miso-mape { right: 5%; bottom: 8%; width: 52%; height: 56%; }
 .miso-forecast img, .miso-mape img { object-fit: contain; object-position: center; background: #fff; }
+.stage-card.sosbio,
+.stage-card.noiseful { background: #141414; }
+.stage-card.sosbio .screen,
+.stage-card.noiseful .screen {
+  border: 1px solid #2a2a2e;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0,0,0,.48), 0 2px 6px rgba(0,0,0,.3);
+}
+.sos-search {
+  left: 4%;
+  top: 5%;
+  width: auto;
+  height: 90%;
+  aspect-ratio: 784 / 987;
+  z-index: 1;
+}
+.sos-detail {
+  right: 4%;
+  bottom: 5%;
+  width: auto;
+  height: 86%;
+  aspect-ratio: 784 / 987;
+  z-index: 2;
+}
+.sos-search img, .sos-detail img {
+  object-fit: cover;
+  object-position: top center;
+  background: #f7f8fb;
+}
+.noiseful-map { left: 3%; top: 5%; width: 78%; height: 76%; z-index: 1; }
+.noiseful-reveal { right: 3%; bottom: 5%; width: 72%; height: 72%; z-index: 2; }
+.noiseful-map img, .noiseful-reveal img {
+  object-fit: cover;
+  object-position: top center;
+  background: #16151e;
+}
 .single { inset: 8% 10%; }
 .badge {
   position: absolute;
@@ -354,24 +398,6 @@ article.card {
   font: 500 10px/1.2 var(--mono);
   letter-spacing: .08em;
   text-transform: uppercase;
-}
-.stage-card.pending-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.stage-card.pending-stage::before {
-  content: "";
-  position: absolute;
-  inset: 10%;
-  border: 1px dashed #2a2a2e;
-  border-radius: 12px;
-  pointer-events: none;
-}
-.badge-center {
-  position: static;
-  padding: 7px 12px;
-  letter-spacing: .08em;
 }
 .friends { inset: 6% 6%; }
 .badge-photo {
@@ -420,7 +446,6 @@ article.card {
   background: #4a4a4a;
 }
 .kb-pill {
-  margin-left: auto;
   padding: 2px 8px;
   border: 1px solid #2E2E2E;
   border-radius: 99px;
@@ -568,13 +593,20 @@ h3 {
   .caption { padding: 22px; }
   .stage-card.vinland { gap: 6px; padding: 10px 8px; }
   .stage-card.vinland .iphone { border-radius: 18px; padding: 3px; }
-  .stage-card.vinland .iphone img { border-radius: 14px; }
+  .stage-card.vinland .iphone-safe { height: max(16px, 8%); border-radius: 14px 14px 0 0; }
+  .stage-card.vinland .iphone img { border-radius: 0 0 14px 14px; }
+  .stage-card.vinland .iphone-island { height: 5px; }
   .filters { gap: 6px; }
   .filters button { padding: 0 10px; letter-spacing: .06em; }
   .stage-card.knowball { gap: 14px; padding: 12px 10px; }
   .kb-phone { max-width: 30%; border-radius: 18px; }
+  .kb-phone .iphone-safe { height: max(16px, 8%); border-radius: 14px 14px 0 0; }
+  .kb-phone img { border-radius: 0 0 14px 14px; }
+  .kb-phone .iphone-island { height: 5px; }
   .kb-pill { font-size: 8px; padding: 2px 6px; }
   .badge-photo { font-size: 8px; padding: 4px 7px; letter-spacing: .02em; }
+  .sos-search { left: 3%; height: 88%; }
+  .sos-detail { right: 3%; height: 84%; }
   .caption { padding: 18px 18px 20px; }
   .caption .links a { overflow-wrap: anywhere; }
 }

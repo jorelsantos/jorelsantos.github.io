@@ -98,6 +98,10 @@ for (const viewport of viewports) {
       await expect(page.locator('img[src="assets/cards/miso/mape.webp"]')).toHaveCount(1);
       await expect(page.locator('img[src="assets/cards/know-ball/desktop.webp"]')).toHaveCount(1);
       await expect(page.locator('img[src="assets/cards/know-ball/mobile.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/sos-bio/screen-1.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/sos-bio/screen-2.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/noiseful/screen-1.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/noiseful/screen-2.webp"]')).toHaveCount(1);
       await expect(page.locator('img[src="assets/cards/friends/end-group-shot.webp"]')).toHaveCount(1);
 
       await expect(page.getByText("Ann Arbor cleanup service with customer intake, live tracker, ops board, and Grok webhook dispatch. Built in 48 hours.")).toBeVisible();
@@ -110,30 +114,38 @@ for (const viewport of viewports) {
       await expect(page.getByText("Nine street photographs from Metro Manila, shown in full color.")).toBeVisible();
       await expect(page.locator("#work")).not.toContainText("Example");
       expect(await page.content()).not.toContain("Example");
-      await expect(page.getByText("Capture pending", { exact: true })).toHaveCount(1);
-      await expect(page.getByText("Polish & capture pending", { exact: true })).toHaveCount(1);
-      await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) .badge')).toHaveCount(1);
-      await expect(page.locator('.grid .card:has(h3:text("Noiseful")) .badge')).toHaveCount(1);
+      await expect(page.getByText("Capture pending", { exact: true })).toHaveCount(0);
+      await expect(page.getByText("Polish & capture pending", { exact: true })).toHaveCount(0);
+      await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) .badge')).toHaveCount(0);
+      await expect(page.locator('.grid .card:has(h3:text("Noiseful")) .badge')).toHaveCount(0);
       await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) .slot')).toHaveCount(0);
       await expect(page.locator('.grid .card:has(h3:text("Noiseful")) .slot')).toHaveCount(0);
       await expect(page.getByText("VIDEO · making-of voiceover cut pending")).toBeVisible();
       await expect(page.getByText("Research discovery knowledge graph. Instructors find datasets through the papers that cite them.")).toBeVisible();
       await expect(page.getByText("Private beta. Opening design later.")).toBeVisible();
-      await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) img')).toHaveCount(0);
-      await expect(page.locator('.grid .card:has(h3:text("Noiseful")) img')).toHaveCount(0);
+      await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) img')).toHaveCount(2);
+      await expect(page.locator('.grid .card:has(h3:text("Noiseful")) img')).toHaveCount(2);
       await expect(page.locator('.grid .card:has(h3:text("Vinland")) a')).toHaveCount(0);
 
       const phones = await page.locator(".iphone").evaluateAll((frames) =>
         frames.map((frame) => {
           const box = frame.getBoundingClientRect();
           const style = getComputedStyle(frame);
+          const safe = frame.querySelector(".iphone-safe");
+          const island = frame.querySelector(".iphone-island");
           const img = frame.querySelector("img");
           const imgStyle = getComputedStyle(img);
+          const safeBox = safe.getBoundingClientRect();
+          const islandBox = island.getBoundingClientRect();
+          const imgBox = img.getBoundingClientRect();
           return {
             ratio: box.width / box.height,
             overflow: style.overflow,
             objectFit: imgStyle.objectFit,
             objectPosition: imgStyle.objectPosition,
+            imgBelowSafe: imgBox.top >= safeBox.bottom - 0.5,
+            islandInSafe: islandBox.top >= safeBox.top - 0.5 && islandBox.bottom <= safeBox.bottom + 0.5,
+            safeBeforeImg: Boolean(safe.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING),
           };
         })
       );
@@ -144,22 +156,32 @@ for (const viewport of viewports) {
         expect(phone.overflow).toBe("hidden");
         expect(phone.objectFit).toBe("cover");
         expect(phone.objectPosition.startsWith("50%") || phone.objectPosition.includes("top")).toBeTruthy();
+        expect(phone.imgBelowSafe).toBeTruthy();
+        expect(phone.islandInSafe).toBeTruthy();
+        expect(phone.safeBeforeImg).toBeTruthy();
       }
 
       const knowBall = await page.locator(".stage-card.knowball").evaluate((stage) => {
         const desktop = stage.querySelector(".kb-desktop").getBoundingClientRect();
         const phone = stage.querySelector(".kb-phone").getBoundingClientRect();
+        const chrome = stage.querySelector(".kb-chrome").getBoundingClientRect();
+        const dots = stage.querySelector(".kb-dots").getBoundingClientRect();
+        const pill = stage.querySelector(".kb-pill").getBoundingClientRect();
         const overlap = !(desktop.right <= phone.left + 1 || phone.right <= desktop.left + 1);
         return {
           overlap,
           gap: phone.left - desktop.right,
           desktopRatio: desktop.width / desktop.height,
+          pillAfterDots: pill.left >= dots.right - 1,
+          pillOnLeft: pill.left < chrome.left + chrome.width * 0.45,
         };
       });
       expect(knowBall.overlap).toBeFalsy();
       expect(knowBall.gap).toBeGreaterThan(12);
       expect(knowBall.desktopRatio).toBeGreaterThan(1.55);
       expect(knowBall.desktopRatio).toBeLessThan(1.65);
+      expect(knowBall.pillAfterDots).toBeTruthy();
+      expect(knowBall.pillOnLeft).toBeTruthy();
 
       const reel = await page.locator(".stage-card.reel").evaluate((stage) => {
         const recipe = stage.querySelector(".reel-recipe").getBoundingClientRect();
