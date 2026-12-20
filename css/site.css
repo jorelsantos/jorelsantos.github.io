@@ -245,15 +245,20 @@ article.card {
 .card.phone .screen { border-radius: 18px; }
 .spiffy-ops { left: 6%; top: 10%; width: 68%; height: 70%; }
 .spiffy-tracker { right: 6%; bottom: 8%; width: 58%; height: 58%; }
-.vinland-trends { left: 6%; top: 12%; width: 30%; height: 76%; }
-.vinland-recovery { right: 6%; top: 12%; width: 30%; height: 76%; }
-.vinland-home { left: 33%; top: 6%; width: 34%; height: 88%; z-index: 1; }
-.stage-card.reel .reel-recipe { left: 7%; top: 7%; width: 78%; height: 46%; z-index: 1; }
-.stage-card.reel .reel-totals { left: 12%; top: 28%; width: 78%; height: 46%; z-index: 2; }
-.stage-card.reel .reel-buylist { left: 17%; top: 49%; width: 76%; height: 44%; z-index: 3; }
+.vinland-trends { left: 5%; top: 12%; width: 28%; height: 76%; }
+.vinland-recovery { right: 5%; top: 12%; width: 28%; height: 76%; }
+.vinland-home { left: 35%; top: 6%; width: 30%; height: 88%; z-index: 1; }
+.stage-card.reel .screen {
+  left: 8%;
+  width: 84%;
+  height: 28%;
+}
+.stage-card.reel .reel-recipe { top: 6%; z-index: 1; }
+.stage-card.reel .reel-totals { top: 36%; z-index: 2; }
+.stage-card.reel .reel-buylist { top: 66%; z-index: 3; }
 .stage-card.reel .screen img {
   object-fit: cover;
-  object-position: center 38%;
+  object-position: top center;
   background: #000;
 }
 .miso-forecast { left: 6%; top: 9%; width: 74%; height: 72%; }

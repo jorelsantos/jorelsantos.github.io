@@ -118,6 +118,23 @@ for (const viewport of viewports) {
       expect(knowBall.overlap).toBeFalsy();
       expect(knowBall.gap).toBeGreaterThan(4);
 
+      const reel = await page.locator(".stage-card.reel").evaluate((stage) => {
+        const boxes = [".reel-recipe", ".reel-totals", ".reel-buylist"].map((sel) =>
+          stage.querySelector(sel).getBoundingClientRect()
+        );
+        const overlaps = (a, b) => !(a.bottom <= b.top + 1 || b.bottom <= a.top + 1);
+        return {
+          recipeTotals: overlaps(boxes[0], boxes[1]),
+          totalsBuylist: overlaps(boxes[1], boxes[2]),
+          gap1: boxes[1].top - boxes[0].bottom,
+          gap2: boxes[2].top - boxes[1].bottom,
+        };
+      });
+      expect(reel.recipeTotals).toBeFalsy();
+      expect(reel.totalsBuylist).toBeFalsy();
+      expect(reel.gap1).toBeGreaterThan(2);
+      expect(reel.gap2).toBeGreaterThan(2);
+
       const friendsBadge = await page.locator(".friends").evaluate((frame) => {
         const badge = frame.querySelector(".badge-photo").getBoundingClientRect();
         const box = frame.getBoundingClientRect();
