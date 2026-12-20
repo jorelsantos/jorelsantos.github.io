@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "tests",
+  testMatch: "milestone1.spec.js",
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,

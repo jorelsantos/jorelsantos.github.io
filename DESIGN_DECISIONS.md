@@ -1,0 +1,83 @@
+# Design decisions
+
+This file is the Milestone 1 record. It lists every locked decision, design token, rejected option, and the Phase 2 plan. Later work must follow this file unless Jor-El changes a lock.
+
+## Design system
+
+The site uses dark mode by default.
+
+| Token | Value | Role |
+|---|---|---|
+| Ground | `#000000` | Page ground and open sky |
+| Card surface | `#141414` | Cards, pills, and controls |
+| Hairline | `#292929` | Borders and dividers |
+| Text | `#F8F8F6` | Primary type |
+| Muted | `#8A8F98` | Secondary type |
+| Cobalt | `#2E6BFF` | Contour ink |
+| Blue | `#4A80FF` | Accent and hover |
+| Light | `#7FB0FF` | Arrows, focus, and ridges |
+| Aviation red | `#E43C3C` | Beacon glow |
+| Gold | `#F09C30` | Warm accent |
+
+Type:
+- Sans: Inter Variable
+- Mono: Geist Mono
+
+## Locked hero copy
+
+- Eyebrow: `PRODUCT & GROWTH · ANN ARBOR`
+- Headline: `I build practical AI<br> that pushes creative<br> minds forward.`
+- CTA: `View my work ↓`
+
+Keep the three headline lines. Keep desktop and mobile clearance so the headline does not overlap Willis Tower.
+
+## Locked v16 hero visuals and motion
+
+- Plate: unified semi-realistic banknote Chicago skyline in `assets/hero/v16-skyline.png`.
+- Crop: Willis Tower sits at 40 percent.
+- Sky contours: 5.5 px banknote sky contours at 8.5 px/s and 50 percent opacity.
+- Contour clip: pixel-accurate 1,920 px rooftop silhouette mask.
+- Beacons: building-synced red aviation beacons.
+- Ground: Ground A crest, a 24-line Palmisano contour hill.
+
+## Locked Selected Work structure
+
+Option 2 is locked.
+
+- One filterable grid.
+- MECE tabs: `All` · `Products` · `Experiments` · `Stories`.
+- Full-color Photography gallery band below Selected Work.
+
+## Locked project card style
+
+Variant C, Layered Multi-Screen System, is locked.
+
+- Stack 2 to 3 real screens at clean flat depth.
+- Use 1 px borders and soft shadows.
+- Place the stack on a `#141414` stage.
+- Use a single clean frame for film or photo stories.
+
+## Rejected options
+
+Do not reopen these unless Jor-El asks.
+
+- Military tracker radar and reticles
+- Ground B treeline mist and warm base lights
+- Scan beam
+- HUD pings
+- Cursor HUD
+- v7 floating-island framing
+- Invented buildings
+- "School" category label
+- Generic icon cards
+
+## Pinned future idea
+
+A subtle Michigan block M hidden in background contours. This is not built yet.
+
+## Phase 2 next steps
+
+1. Capture real clean assets for each project.
+2. Finalize the project shortlist.
+
+Until Phase 2 lands, keep existing real assets. Use structured slots for missing captures. Use the word Example for unknown text. Do not invent metrics, quotes, or personal health data. Do not rewrite Jor-El's copy.

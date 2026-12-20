@@ -1,100 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<script>document.documentElement.classList.add("js");</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
-<title>Jor-El Santos — Portfolio</title>
-<meta name="description" content="Jor-El Santos — Product, data, and applied AI projects.">
-<link rel="canonical" href="https://jorelsantos.github.io/">
-<meta property="og:title" content="Jor-El Santos — Portfolio">
-<meta property="og:description" content="Jor-El Santos — Product, data, and applied AI projects.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://jorelsantos.github.io/">
-<meta property="og:image" content="https://jorelsantos.github.io/assets/og/og.jpg">
-<meta property="og:image:alt" content="Cliffs, sea, and a stone house.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jor-El Santos — Portfolio">
-<meta name="twitter:description" content="Jor-El Santos — Product, data, and applied AI projects.">
-<meta name="twitter:image" content="https://jorelsantos.github.io/assets/og/og.jpg">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/russo-one-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="data/works.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Jor-El Santos · Product &amp; Growth · Ann Arbor</title>
+  <meta name="description" content="Jor-El Santos — Product, data, and applied AI projects.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hero/v16-skyline.png" as="image">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="js/motion.js"></script>
+  <script type="module" src="js/work.js"></script>
+  <script type="module" src="js/media.js"></script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-<nav class="hero-nav" aria-label="Primary">
-  <a href="#work">Work</a>
-  <a href="#photography">Photography</a>
-  <a href="mailto:jorsanto@umich.edu">Contact</a>
-</nav>
-<main>
-  <section class="hero" id="top">
-    <div class="hero-stage" data-hero-under>
-      <picture class="hero-still">
-        <source media="(max-width: 700px)" srcset="assets/hero/poster-phone.webp" type="image/webp">
-        <img src="assets/hero/poster.webp" alt="" width="1440" height="774" fetchpriority="high">
-      </picture>
-      <canvas class="hero-gl" aria-hidden="true"></canvas>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="hero" id="hero">
+    <div class="topbar">
+      <a class="brand" href="#hero">JOR-EL SANTOS</a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <span aria-hidden="true">/</span>
+        <a aria-disabled="true">About</a>
+        <span aria-hidden="true">/</span>
+        <a aria-disabled="true">Resume</a>
+      </nav>
     </div>
-    <div class="hero-copy">
-      <h1 class="hero-name">
-        <span class="hero-name-halo" aria-hidden="true">Jor-El Santos</span>
-        <span class="hero-name-ink">Jor-El Santos</span>
-      </h1>
-      <p class="hero-blurb">Building fun &amp; useful tools in Research, Ed-Tech, and Health.</p>
+
+    <div class="intro">
+      <p class="eyebrow">PRODUCT &amp; GROWTH · ANN ARBOR</p>
+      <h1>I build practical AI<br> that pushes creative<br> minds forward.</h1>
+      <a class="pill" href="#work">View my work <span aria-hidden="true">↓</span></a>
     </div>
-    <a class="cue" href="#work">Scroll for work</a>
-  </section>
-  <section class="panel" id="work" tabindex="-1">
-    <div class="panel-inner">
-      <p class="intro">Hi! I'm a Master's student at the UM School of Information, working in research, ed-tech, and health, with a BBA from UM Ross. I'm currently recruiting for intern roles (Fall 2026, Winter &amp; Spring 2027) and full-time roles for Summer 2027. I'm always looking to chat and connect! Email me at <a href="mailto:jorsanto@umich.edu">jorsanto@umich.edu</a> or send a message on LinkedIn. Cheers!</p>
-      <div class="work-block">
-        <h2 class="section-head">Selected Work</h2>
-        <div id="work-list" data-mount="work-list">
-          <noscript>
-            <p>The work list needs JavaScript. <a href="https://github.com/jorelsantos/jorelsantos.github.io/blob/redesign/data/works.json">Read the data file on GitHub</a>.</p>
-          </noscript>
-        </div>
+
+    <div class="horizon">
+      <div class="stage">
+        <img src="assets/hero/v16-skyline.png" width="1920" height="1080"
+             alt="The Chicago skyline at night from Palmisano Park, with Willis Tower rising over the trees.">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <canvas id="crest" aria-hidden="true"></canvas>
       </div>
     </div>
-  </section>
-  <section class="panel panel-follow" id="photography" tabindex="-1">
-    <div class="panel-inner">
-      <h2 class="section-head">Photography</h2>
-      <p class="cat-label">Metro Manila</p>
-      <div id="photo-grid" data-mount="photo-grid"></div>
+    <p class="coordinates">41.8423° N 87.6484° W · PALMISANO PARK SUMMIT · 620 FT</p>
+  </header>
+
+  <main id="work" tabindex="-1" aria-labelledby="work-title">
+    <canvas id="topography" aria-hidden="true"></canvas>
+    <div class="work-head">
+      <h2 id="work-title">Selected Work</h2>
+      <span data-count>04 PROJECTS</span>
+    </div>
+    <div class="filters" role="tablist" aria-label="Project filters">
+      <button type="button" role="tab" data-filter="all" aria-selected="true">All</button>
+      <button type="button" role="tab" data-filter="products" aria-selected="false">Products</button>
+      <button type="button" role="tab" data-filter="experiments" aria-selected="false">Experiments</button>
+      <button type="button" role="tab" data-filter="stories" aria-selected="false">Stories</button>
+    </div>
+    <div class="grid">
+      <article class="card example" data-category="example">
+        <div class="stage-card">
+          <div class="screen single"><div class="slot">Example</div></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Example</div>
+          <h3>Research Discovery Knowledge Graph</h3>
+          <p>An AI-grounded search tool that helps social-science instructors find datasets by how researchers have used them.</p>
+        </div>
+      </article>
+
+      <article class="card phone" data-category="products">
+        <div class="stage-card">
+          <div class="screen lifts"><img src="assets/demos/vinland/web/02-strength-progression.webp" width="1170" height="2532" alt="Vinland phone Strength: Deadlift top-set progression chart climbing over months plus weekly hard-set volume"></div>
+          <div class="screen recovery"><img src="assets/demos/vinland/web/03-run-truth.webp" width="1170" height="2532" alt="Vinland phone Run: recent outdoor runs with distance, pace, and heart rate"></div>
+          <div class="screen home"><img src="assets/demos/vinland/web/01-home-hybrid.webp" width="1170" height="2532" alt="Vinland phone Home: Up Next pull day, At a Glance with 3 lifts and 2 runs for 6.0 run miles this week"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Products</div>
+          <h3>Vinland</h3>
+          <p>A hybrid-athlete dashboard that unifies lifting and running in one place, logged in plain language instead of forms.</p>
+        </div>
+      </article>
+
+      <article class="card example" data-category="example">
+        <div class="stage-card">
+          <div class="screen single"><div class="slot">Example</div></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Example</div>
+          <h3>Center for Academic Innovation — Michigan Online</h3>
+          <p>Rebuilt a capability the team lost when its vendor tool sunset: self-service Salesforce auditing across 350+ objects.</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="products">
+        <div class="stage-card">
+          <div class="screen summer"><img src="assets/demos/rabbit-hole/web/katseye.webp" width="1600" height="1621" alt="Rabbit Hole result: KATSEYE's (k)dot score is 3, connected to Kendrick Lamar via Ice Spice and Taylor Swift through the songs Gnarly, Karma, and Bad Blood, each a playable Spotify preview"></div>
+          <div class="screen mape"><img src="assets/demos/rabbit-hole/web/ella-langley.webp" width="1600" height="1621" alt="Rabbit Hole result: Ella Langley's (k)dot score is 3, connected to Kendrick Lamar via Morgan Wallen and Rick Ross through the songs I Can't Love You Anymore, Miami, and I'm Ya Dogg, each a playable Spotify preview"></div>
+          <div class="screen tracker"><img src="assets/demos/rabbit-hole/web/demo-poster.webp" width="720" height="720" alt="Rabbit Hole demo: scrolling the Ella Langley to Kendrick chain with Spotify previews playing"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Products</div>
+          <h3>Rabbit Hole</h3>
+          <p>A music-discovery app that maps how artists connect through collaborations. First feature: Six Degrees of Kendrick Lamar, the shortest path from any artist to Kendrick, with a playable preview of the connecting song at every step.</p>
+        </div>
+      </article>
+    </div>
+    <p class="empty" hidden>Example</p>
+    <a class="back" href="#hero" aria-label="Back to top">↑</a>
+  </main>
+
+  <section class="photography" id="photography" aria-labelledby="photo-title">
+    <h2 id="photo-title">Photography</h2>
+    <p class="cat-label">Metro Manila</p>
+    <div class="gallery">
+      <a class="shot" href="assets/photos/web/01.jpg"><img src="assets/photos/web/01.jpg" width="2400" height="1354" loading="lazy" alt="A motorcyclist rides past a wall of colorful street-art murals in Metro Manila"></a>
+      <a class="shot" href="assets/photos/web/02.jpg"><img src="assets/photos/web/02.jpg" width="2400" height="1350" loading="lazy" alt="A jeepney and traffic at a lit-up city intersection at night, Metro Manila"></a>
+      <a class="shot" href="assets/photos/web/03.jpg"><img src="assets/photos/web/03.jpg" width="2400" height="1349" loading="lazy" alt="A motorcyclist with a sticker-covered top box waits at a sunny intersection, Metro Manila"></a>
+      <a class="shot" href="assets/photos/web/04.jpg"><img src="assets/photos/web/04.jpg" width="2400" height="1351" loading="lazy" alt="Cars and pedestrians under a mall's geometric metal canopy in dappled light, Metro Manila"></a>
+      <a class="shot" href="assets/photos/web/05.jpg"><img src="assets/photos/web/05.jpg" width="2400" height="1352" loading="lazy" alt="A lush indoor garden atrium with pergolas and greenery in a Metro Manila mall"></a>
+      <a class="shot" href="assets/photos/web/06.jpg"><img src="assets/photos/web/06.jpg" width="2400" height="1352" loading="lazy" alt="Butterfly and hot-air-balloon decorations under the glass roof of a Metro Manila mall"></a>
+      <a class="shot" href="assets/photos/web/07.jpg"><img src="assets/photos/web/07.jpg" width="2400" height="1353" loading="lazy" alt="A red sports car parked beside a Max's Restaurant sign in Metro Manila"></a>
+      <a class="shot" href="assets/photos/web/08.jpg"><img src="assets/photos/web/08.jpg" width="2400" height="1353" loading="lazy" alt="Woven bags and embroidered handicrafts stacked at a Metro Manila market stall"></a>
+      <a class="shot" href="assets/photos/web/09.jpg"><img src="assets/photos/web/09.jpg" width="2400" height="1348" loading="lazy" alt="The Metro Manila skyline of lit high-rises over a dark park at night"></a>
     </div>
   </section>
-</main>
-<footer class="site-footer">
-  <div class="panel-inner footer-row">
+
+  <footer class="site-footer">
     <span>© 2026 Jor-El Santos</span>
     <a href="mailto:jorsanto@umich.edu">jorsanto@umich.edu</a>
-    <nav class="social" aria-label="Social">
-      <a href="https://github.com/jorelsantos" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/jorelsantos/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://x.com/supermansdad" target="_blank" rel="noopener">X</a>
-    </nav>
-  </div>
-</footer>
-<header class="bar" data-bar>
-  <a class="bar-name" href="#top">Jor-El Santos</a>
-  <details class="bar-details" data-menu>
-    <summary class="bar-menu">Menu</summary>
-    <nav id="site-menu" class="menu-panel" aria-label="Menu">
-      <a href="#work">Work</a>
-      <a href="#photography">Photography</a>
-      <a href="mailto:jorsanto@umich.edu">Contact</a>
-    </nav>
-  </details>
-</header>
-<dialog class="lightbox" aria-label="Photo viewer"></dialog>
-<script type="module" src="js/hero.js"></script>
-<script type="module" src="js/bar.js"></script>
-<script type="module" src="js/list.js"></script>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+  </dialog>
 </body>
 </html>
