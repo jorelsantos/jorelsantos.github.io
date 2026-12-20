@@ -1,0 +1,91 @@
+import { test, expect } from "@playwright/test";
+
+const viewports = [
+  { name: "desktop", width: 1440, height: 900 },
+  { name: "mobile", width: 390, height: 844 },
+];
+
+for (const viewport of viewports) {
+  test.describe(viewport.name, () => {
+    test.use({ viewport: { width: viewport.width, height: viewport.height } });
+
+    test("hero, filters, cards, and photography render cleanly", async ({ page }) => {
+      const errors = [];
+      page.on("pageerror", (err) => errors.push(String(err)));
+      page.on("console", (msg) => {
+        if (msg.type() === "error") errors.push(msg.text());
+      });
+
+      await page.goto("/");
+      await page.waitForFunction(() => window.__protoReady && window.__protoReady());
+
+      await expect(page.locator(".eyebrow")).toHaveText("PRODUCT & GROWTH · ANN ARBOR");
+      await expect(page.locator("h1")).toContainText("I build practical AI");
+      await expect(page.locator("h1")).toContainText("that pushes creative");
+      await expect(page.locator("h1")).toContainText("minds forward.");
+      await expect(page.locator(".pill")).toContainText("View my work");
+
+      const skyline = page.locator(".stage img");
+      await expect(skyline).toHaveAttribute("src", "assets/hero/v16-skyline.png");
+      expect(await skyline.evaluate((img) => img.naturalWidth)).toBe(1920);
+
+      const overlap = await page.evaluate(() => {
+        const h1 = document.querySelector("h1");
+        const range = document.createRange();
+        range.selectNodeContents(h1);
+        const lines = [...range.getClientRects()].filter((rect) => rect.width > 1);
+        const img = document.querySelector(".stage img");
+        const box = img.getBoundingClientRect();
+        const scale = Math.max(box.width / 1920, box.height / 1080);
+        const cropLeft = (1920 * scale - box.width) * 0.4;
+        const cropTop = 1080 * scale - box.height;
+        const willisLeft = box.left + 735 * scale - cropLeft;
+        const towerTop = box.top + 340 * scale - cropTop;
+        const desktop = window.innerWidth > 820;
+        const headlineHitsTower = desktop && lines.some((line) => line.right > willisLeft - 8 && line.bottom > towerTop);
+        const wrapped = h1.innerText.trim().split("\n").length !== 3;
+        return { headlineHitsTower, wrapped, willisLeft, towerTop, lines: lines.map((line) => ({ right: line.right, bottom: line.bottom })) };
+      });
+      expect(overlap.wrapped).toBeFalsy();
+      expect(overlap.headlineHitsTower).toBeFalsy();
+
+      await expect(page.locator("#sky")).toHaveCount(1);
+      await expect(page.locator("#crest")).toHaveCount(1);
+      await expect(page.locator("#topography")).toHaveCount(1);
+
+      await page.locator("#work").scrollIntoViewIfNeeded();
+      await expect(page.locator(".card")).toHaveCount(4);
+
+      await page.getByRole("tab", { name: "Products" }).click();
+      await expect(page.locator('.card[data-category="products"]')).toHaveCount(2);
+      await expect(page.locator('.card[data-category="example"]').first()).toBeHidden();
+
+      await page.getByRole("tab", { name: "Experiments" }).click();
+      await expect(page.locator(".empty")).toBeVisible();
+
+      await page.getByRole("tab", { name: "Stories" }).click();
+      await expect(page.locator(".empty")).toBeVisible();
+
+      await page.getByRole("tab", { name: "All" }).click();
+      await expect(page.locator(".card:visible")).toHaveCount(4);
+
+      await page.locator("#photography").scrollIntoViewIfNeeded();
+      await expect(page.locator(".gallery img")).toHaveCount(9);
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll(".gallery img")].every((img) => img.complete && img.naturalWidth > 0)
+      );
+
+      const broken = await page.evaluate(() =>
+        [...document.images]
+          .filter((img) => img.getAttribute("src") && (!img.complete || img.naturalWidth === 0))
+          .map((img) => img.src)
+      );
+      expect(broken).toEqual([]);
+      await expect(page.locator(".cat-label")).toHaveText("Metro Manila");
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      expect(overflow).toBeFalsy();
+      expect(errors).toEqual([]);
+    });
+  });
+}
