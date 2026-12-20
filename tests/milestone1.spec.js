@@ -127,72 +127,48 @@ for (const viewport of viewports) {
       await expect(page.locator('.grid .card:has(h3:text("Noiseful")) img')).toHaveCount(2);
       await expect(page.locator('.grid .card:has(h3:text("Vinland")) a')).toHaveCount(0);
 
-      const phones = await page.locator(".iphone").evaluateAll((frames) =>
+      await expect(page.locator(".iphone-safe, .iphone-island, .iphone-home, .iphone-time, .iphone-status")).toHaveCount(0);
+      const phones = await page.locator(".device-iphone").evaluateAll((frames) =>
         frames.map((frame) => {
           const box = frame.getBoundingClientRect();
           const style = getComputedStyle(frame);
-          const safe = frame.querySelector(".iphone-safe");
-          const island = frame.querySelector(".iphone-island");
-          const time = frame.querySelector(".iphone-time");
-          const status = frame.querySelector(".iphone-status");
-          const home = frame.querySelector(".iphone-home");
           const img = frame.querySelector("img");
           const imgStyle = getComputedStyle(img);
-          const safeStyle = getComputedStyle(safe);
-          const homeStyle = getComputedStyle(home);
-          const safeBox = safe.getBoundingClientRect();
-          const islandBox = island.getBoundingClientRect();
-          const timeBox = time.getBoundingClientRect();
-          const statusBox = status.getBoundingClientRect();
           const imgBox = img.getBoundingClientRect();
-          const homeBox = home.getBoundingClientRect();
-          const innerLeft = box.left + parseFloat(style.paddingLeft) + parseFloat(style.borderLeftWidth);
-          const innerRight = box.right - parseFloat(style.paddingRight) - parseFloat(style.borderRightWidth);
+          const radiusToken = style.borderTopLeftRadius.split(" ")[0];
+          const radius = radiusToken.endsWith("%")
+            ? (parseFloat(radiusToken) / 100) * box.width
+            : parseFloat(radiusToken);
           return {
             ratio: box.width / box.height,
             overflow: style.overflow,
+            padding: style.paddingTop,
             objectFit: imgStyle.objectFit,
-            objectPosition: imgStyle.objectPosition,
-            time: time.textContent.trim(),
-            icons: status.querySelectorAll("svg").length,
-            imgBelowSafe: imgBox.top >= safeBox.bottom - 0.5,
-            islandInSafe: islandBox.top >= safeBox.top - 0.5 && islandBox.bottom <= safeBox.bottom + 0.5,
-            timeInSafe: timeBox.top >= safeBox.top - 0.5 && timeBox.bottom <= safeBox.bottom + 0.5,
-            iconsInSafe: statusBox.top >= safeBox.top - 0.5 && statusBox.bottom <= safeBox.bottom + 0.5,
-            safeBeforeImg: Boolean(safe.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING),
-            homeAfterImg: Boolean(img.compareDocumentPosition(home) & Node.DOCUMENT_POSITION_FOLLOWING),
-            homeBelowImg: homeBox.top >= imgBox.bottom - 0.5,
-            imgFillsWidth: imgBox.left <= innerLeft + 1 && imgBox.right >= innerRight - 1,
-            safeBg: safeStyle.backgroundColor,
-            homeBg: homeStyle.backgroundColor,
-            isKnowBall: frame.classList.contains("kb-phone"),
+            display: imgStyle.display,
+            chrome: frame.querySelectorAll(".iphone-safe, .iphone-island, .iphone-home, .iphone-time").length,
+            imgCount: frame.querySelectorAll("img").length,
+            naturalWidth: img.naturalWidth,
+            naturalHeight: img.naturalHeight,
+            imgFillsFrame: Math.abs(imgBox.width - box.width) <= 2 && Math.abs(imgBox.height - box.height) <= 2,
+            radiusRatio: radius / box.width,
           };
         })
       );
       expect(phones).toHaveLength(4);
       for (const phone of phones) {
-        expect(phone.ratio).toBeGreaterThan(0.45);
-        expect(phone.ratio).toBeLessThan(0.475);
+        expect(phone.ratio).toBeGreaterThan(0.455);
+        expect(phone.ratio).toBeLessThan(0.468);
         expect(phone.overflow).toBe("hidden");
+        expect(phone.padding).toBe("0px");
         expect(phone.objectFit).toBe("cover");
-        expect(phone.objectPosition.startsWith("50%") || phone.objectPosition.includes("top")).toBeTruthy();
-        expect(phone.time).toBe("9:41");
-        expect(phone.icons).toBe(3);
-        expect(phone.imgBelowSafe).toBeTruthy();
-        expect(phone.islandInSafe).toBeTruthy();
-        expect(phone.timeInSafe).toBeTruthy();
-        expect(phone.iconsInSafe).toBeTruthy();
-        expect(phone.safeBeforeImg).toBeTruthy();
-        expect(phone.homeAfterImg).toBeTruthy();
-        expect(phone.homeBelowImg).toBeTruthy();
-        expect(phone.imgFillsWidth).toBeTruthy();
-        if (phone.isKnowBall) {
-          expect(phone.safeBg).toBe("rgb(15, 23, 29)");
-          expect(phone.homeBg).toBe("rgb(12, 11, 14)");
-        } else {
-          expect(phone.safeBg).toBe("rgb(27, 27, 27)");
-          expect(phone.homeBg).toBe("rgb(27, 27, 27)");
-        }
+        expect(phone.display).toBe("block");
+        expect(phone.chrome).toBe(0);
+        expect(phone.imgCount).toBe(1);
+        expect(phone.naturalWidth).toBe(786);
+        expect(phone.naturalHeight).toBe(1704);
+        expect(phone.imgFillsFrame).toBeTruthy();
+        expect(phone.radiusRatio).toBeGreaterThan(0.12);
+        expect(phone.radiusRatio).toBeLessThan(0.15);
       }
 
       const knowBall = await page.locator(".stage-card.knowball").evaluate((stage) => {

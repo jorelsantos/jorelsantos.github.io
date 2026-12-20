@@ -242,93 +242,22 @@ article.card {
   text-align: center;
   padding: 12px;
 }
-.iphone {
+.device-iphone {
   position: relative;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
-  aspect-ratio: 9 / 19.5;
-  padding: 4px;
-  border: 1px solid #323238;
-  border-radius: 20px;
-  background: #0b0b0d;
-  box-shadow: 0 10px 22px rgba(0,0,0,.42), 0 2px 5px rgba(0,0,0,.26);
-  container-type: inline-size;
+  aspect-ratio: 393 / 852;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13.5% / 6.23%;
+  background: #111;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
 }
-.iphone-safe {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  flex: 0 0 auto;
-  align-items: center;
-  height: max(20px, 9.4%);
-  padding: 1px 7.2% 0;
-  border-radius: 16px 16px 0 0;
-  background: #1B1B1B;
-  color: #F5F5F7;
-}
-.iphone-time {
-  justify-self: start;
-  font: 600 7.6cqw/1 "Inter Variable", Inter, sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.03em;
-  color: #F5F5F7;
-}
-.iphone-island {
-  width: 28cqw;
-  height: 7.4cqw;
-  min-width: 22px;
-  min-height: 7px;
-  border-radius: 99px;
-  background: #000000;
-}
-.iphone-status {
-  display: flex;
-  justify-self: end;
-  align-items: center;
-  gap: 2.4cqw;
-  color: #F5F5F7;
-}
-.iphone-status svg {
+.device-iphone img {
   display: block;
-  fill: currentColor;
-  height: 6.4cqw;
-  width: auto;
-  min-height: 7px;
-}
-.iphone-signal { width: 9.6cqw; }
-.iphone-wifi { width: 8.6cqw; }
-.iphone-battery { width: 13.4cqw; }
-.iphone img {
-  display: block;
-  flex: 1 1 0;
-  min-height: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
-  border-radius: 0;
-  background: #1B1B1B;
 }
-.iphone-home {
-  position: relative;
-  display: flex;
-  flex: 0 0 auto;
-  align-items: flex-end;
-  justify-content: center;
-  height: max(22px, 8.4%);
-  padding-bottom: 5px;
-  border-radius: 0 0 16px 16px;
-  background: #1B1B1B;
-}
-.iphone-home-pill {
-  width: 34%;
-  height: 3px;
-  border-radius: 99px;
-  background: rgba(245,245,247,.46);
-}
-.kb-phone .iphone-safe,
-.kb-phone img { background: #0F171D; }
-.kb-phone .iphone-home { background: #0C0B0E; }
 .spiffy-ops { left: 6%; top: 10%; width: 68%; height: 70%; }
 .spiffy-tracker { right: 6%; bottom: 8%; width: 58%; height: 58%; }
 .stage-card.vinland {
@@ -338,14 +267,14 @@ article.card {
   gap: 8px;
   padding: 14px 12px;
 }
-.stage-card.vinland .iphone {
+.stage-card.vinland .device-iphone {
   position: relative;
   flex: 0 0 auto;
-  height: 84%;
+  height: 88%;
   width: auto;
 }
 .stage-card.vinland .vinland-home {
-  height: 96%;
+  height: 98%;
   z-index: 1;
 }
 .stage-card.reel .screen {
@@ -503,9 +432,9 @@ article.card {
 .kb-phone {
   flex: 0 0 auto;
   align-self: center;
-  height: 88%;
+  height: 92%;
   width: auto;
-  max-width: 28%;
+  max-width: 30%;
 }
 .caption { padding: 21px 23px 24px; }
 .tag {
@@ -626,17 +555,10 @@ h3 {
   h3 { font-size: 22px; }
   .caption { padding: 22px; }
   .stage-card.vinland { gap: 6px; padding: 10px 8px; }
-  .stage-card.vinland .iphone { border-radius: 18px; padding: 3px; }
-  .stage-card.vinland .iphone-safe { height: max(18px, 9.4%); border-radius: 14px 14px 0 0; }
-  .stage-card.vinland .iphone-home { border-radius: 0 0 14px 14px; }
-  .stage-card.vinland .iphone-island { min-height: 6px; }
   .filters { gap: 6px; }
   .filters button { padding: 0 10px; letter-spacing: .06em; }
   .stage-card.knowball { gap: 14px; padding: 12px 10px; }
-  .kb-phone { max-width: 30%; border-radius: 18px; }
-  .kb-phone .iphone-safe { height: max(18px, 9.4%); border-radius: 14px 14px 0 0; }
-  .kb-phone .iphone-home { border-radius: 0 0 14px 14px; }
-  .kb-phone .iphone-island { min-height: 6px; }
+  .kb-phone { max-width: 32%; }
   .kb-pill { font-size: 8px; padding: 2px 6px; }
   .badge-photo { font-size: 8px; padding: 4px 7px; letter-spacing: .02em; }
   .sos-search { left: 3%; height: 88%; }
