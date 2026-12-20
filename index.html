@@ -50,7 +50,7 @@
     <canvas id="topography" aria-hidden="true"></canvas>
     <div class="work-head">
       <h2 id="work-title">Selected Work</h2>
-      <span data-count>04 PROJECTS</span>
+      <span data-count>09 PROJECTS</span>
     </div>
     <div class="filters" role="tablist" aria-label="Project filters">
       <button type="button" role="tab" data-filter="all" aria-selected="true">All</button>
@@ -59,51 +59,134 @@
       <button type="button" role="tab" data-filter="stories" aria-selected="false">Stories</button>
     </div>
     <div class="grid">
-      <article class="card example" data-category="example">
+      <article class="card" data-category="products">
         <div class="stage-card">
-          <div class="screen single"><div class="slot">Example</div></div>
+          <div class="screen spiffy-ops"><img src="assets/cards/spiffy/ops.webp" width="1200" height="769" alt="Spiffy operations board with cleaner assignments for 814 Hill St"></div>
+          <div class="screen spiffy-tracker"><img src="assets/cards/spiffy/tracker.webp" width="1200" height="769" alt="Spiffy tracker showing an arriving Sunday 10:00-10:30 AM booking"></div>
         </div>
         <div class="caption">
-          <div class="tag">Example</div>
-          <h3>Research Discovery Knowledge Graph</h3>
-          <p>An AI-grounded search tool that helps social-science instructors find datasets by how researchers have used them.</p>
+          <div class="tag">Products</div>
+          <h3>Spiffy (Grokathon)</h3>
+          <p>Example</p>
+          <p class="links">
+            <a href="https://spiffy-v1.onrender.com" rel="noopener">spiffy-v1.onrender.com</a>
+            <a href="https://github.com/jorelsantos/grokathon" rel="noopener">github.com/jorelsantos/grokathon</a>
+          </p>
         </div>
       </article>
 
       <article class="card phone" data-category="products">
         <div class="stage-card">
-          <div class="screen lifts"><img src="assets/demos/vinland/web/02-strength-progression.webp" width="1170" height="2532" alt="Vinland phone Strength: Deadlift top-set progression chart climbing over months plus weekly hard-set volume"></div>
-          <div class="screen recovery"><img src="assets/demos/vinland/web/03-run-truth.webp" width="1170" height="2532" alt="Vinland phone Run: recent outdoor runs with distance, pace, and heart rate"></div>
-          <div class="screen home"><img src="assets/demos/vinland/web/01-home-hybrid.webp" width="1170" height="2532" alt="Vinland phone Home: Up Next pull day, At a Glance with 3 lifts and 2 runs for 6.0 run miles this week"></div>
+          <div class="screen vinland-trends"><img src="assets/cards/vinland/trends.webp" width="390" height="1115" alt="Vinland Coach Trends screen with synthetic sample data"></div>
+          <div class="screen vinland-recovery"><img src="assets/cards/vinland/recovery.webp" width="390" height="918" alt="Vinland Coach Recovery screen with synthetic sample data"></div>
+          <div class="screen vinland-home"><img src="assets/cards/vinland/home.webp" width="390" height="964" alt="Vinland Coach Home screen with synthetic sample data"></div>
         </div>
         <div class="caption">
           <div class="tag">Products</div>
           <h3>Vinland</h3>
           <p>A hybrid-athlete dashboard that unifies lifting and running in one place, logged in plain language instead of forms.</p>
-        </div>
-      </article>
-
-      <article class="card example" data-category="example">
-        <div class="stage-card">
-          <div class="screen single"><div class="slot">Example</div></div>
-        </div>
-        <div class="caption">
-          <div class="tag">Example</div>
-          <h3>Center for Academic Innovation — Michigan Online</h3>
-          <p>Rebuilt a capability the team lost when its vendor tool sunset: self-service Salesforce auditing across 350+ objects.</p>
+          <p class="note">Private beta. Opening design later.</p>
         </div>
       </article>
 
       <article class="card" data-category="products">
-        <div class="stage-card">
-          <div class="screen summer"><img src="assets/demos/rabbit-hole/web/katseye.webp" width="1600" height="1621" alt="Rabbit Hole result: KATSEYE's (k)dot score is 3, connected to Kendrick Lamar via Ice Spice and Taylor Swift through the songs Gnarly, Karma, and Bad Blood, each a playable Spotify preview"></div>
-          <div class="screen mape"><img src="assets/demos/rabbit-hole/web/ella-langley.webp" width="1600" height="1621" alt="Rabbit Hole result: Ella Langley's (k)dot score is 3, connected to Kendrick Lamar via Morgan Wallen and Rick Ross through the songs I Can't Love You Anymore, Miami, and I'm Ya Dogg, each a playable Spotify preview"></div>
-          <div class="screen tracker"><img src="assets/demos/rabbit-hole/web/demo-poster.webp" width="720" height="720" alt="Rabbit Hole demo: scrolling the Ella Langley to Kendrick chain with Spotify previews playing"></div>
+        <div class="stage-card reel">
+          <div class="screen reel-recipe"><img src="assets/cards/reel-2-meal/recipe.webp" width="1200" height="656" alt="Reel 2 Meal recipe card for Sheet Pan Kebabs"></div>
+          <div class="screen reel-totals"><img src="assets/cards/reel-2-meal/totals.webp" width="1200" height="656" alt="Reel 2 Meal cost and macros totals"></div>
+          <div class="screen reel-buylist"><img src="assets/cards/reel-2-meal/buylist.webp" width="1200" height="656" alt="Reel 2 Meal priced buy list"></div>
         </div>
         <div class="caption">
           <div class="tag">Products</div>
-          <h3>Rabbit Hole</h3>
-          <p>A music-discovery app that maps how artists connect through collaborations. First feature: Six Degrees of Kendrick Lamar, the shortest path from any artist to Kendrick, with a playable preview of the connecting song at every step.</p>
+          <h3>Reel 2 Meal</h3>
+          <p>Example</p>
+        </div>
+      </article>
+
+      <article class="card pending" data-category="products">
+        <div class="stage-card">
+          <span class="badge">Capture pending</span>
+          <div class="screen single"><div class="slot">Capture pending</div></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Products</div>
+          <h3>SOS:BIO</h3>
+          <p>Research discovery knowledge graph. Instructors find datasets through the papers that cite them.</p>
+        </div>
+      </article>
+
+      <article class="card experiment" data-category="experiments">
+        <div class="stage-card">
+          <div class="screen miso-forecast"><img src="assets/cards/miso/forecast.webp" width="1200" height="700" alt="MISO hourly demand forecast chart for Jul 26 to Jul 30, 2025"></div>
+          <div class="screen miso-mape"><img src="assets/cards/miso/mape.webp" width="1200" height="700" alt="MISO 2025 MAPE comparison, 2.64% MAPE vs. MISO's 2.38%"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Experiments</div>
+          <h3>MISO ML Forecast</h3>
+          <p>Example</p>
+          <p class="note">2.64% MAPE vs. MISO's 2.38%</p>
+          <p class="links">
+            <a href="https://github.com/jorelsantos/si670-miso-forecast" rel="noopener">github.com/jorelsantos/si670-miso-forecast</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card experiment" data-category="experiments">
+        <div class="stage-card knowball">
+          <div class="kb-desktop">
+            <div class="kb-chrome">
+              <span class="kb-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="kb-pill">knowball.apps.grok.bot</span>
+            </div>
+            <img src="assets/cards/know-ball/desktop.webp" width="1200" height="750" alt="Know Ball desktop round: Name the anime">
+          </div>
+          <div class="kb-phone">
+            <img src="assets/cards/know-ball/mobile.webp" width="600" height="1298" alt="Know Ball mobile round: Name the anime">
+          </div>
+        </div>
+        <div class="caption">
+          <div class="tag">Experiments</div>
+          <h3>Know Ball</h3>
+          <p>Example</p>
+          <p class="links">
+            <a href="https://knowball.apps.grok.bot" rel="noopener">knowball.apps.grok.bot</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card experiment pending" data-category="experiments">
+        <div class="stage-card">
+          <span class="badge">Polish &amp; capture pending</span>
+          <div class="screen single"><div class="slot">Polish &amp; capture pending</div></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Experiments</div>
+          <h3>Noiseful</h3>
+          <p>Music GeoGuessr on the Every Noise at Once genre map.</p>
+        </div>
+      </article>
+
+      <article class="card story" data-category="stories">
+        <div class="stage-card">
+          <div class="screen single friends">
+            <img src="assets/cards/friends/end-group-shot.webp" width="1200" height="675" alt="FRIENDS Fall Break group photo in the woods">
+            <span class="badge badge-photo">VIDEO · making-of voiceover cut pending</span>
+          </div>
+        </div>
+        <div class="caption">
+          <div class="tag">Stories</div>
+          <h3>FRIENDS Fall Break</h3>
+          <p>Example</p>
+        </div>
+      </article>
+
+      <article class="card story" data-category="stories">
+        <div class="stage-card">
+          <div class="screen single"><img src="assets/photos/web/01.jpg" width="2400" height="1354" alt="A motorcyclist rides past a wall of colorful street-art murals in Metro Manila"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Stories</div>
+          <h3>Metro Manila Photography</h3>
+          <p>Example</p>
         </div>
       </article>
     </div>

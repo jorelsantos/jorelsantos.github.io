@@ -80,4 +80,4 @@ A subtle Michigan block M hidden in background contours. This is not built yet.
 1. Capture real clean assets for each project.
 2. Finalize the project shortlist.
 
-Until Phase 2 lands, keep existing real assets. Use structured slots for missing captures. Use the word Example for unknown text. Do not invent metrics, quotes, or personal health data. Do not rewrite Jor-El's copy.
+Phase 2 cards now use the committed webp files under `assets/cards/`. SOS:BIO and Noiseful stay honest pending slots until those captures land. Use the word Example for unknown text. Do not invent metrics, quotes, or personal health data. Do not rewrite Jor-El's copy.

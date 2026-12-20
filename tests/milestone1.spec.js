@@ -5,6 +5,10 @@ const viewports = [
   { name: "mobile", width: 390, height: 844 },
 ];
 
+const products = ["Spiffy (Grokathon)", "Vinland", "Reel 2 Meal", "SOS:BIO"];
+const experiments = ["MISO ML Forecast", "Know Ball", "Noiseful"];
+const stories = ["FRIENDS Fall Break", "Metro Manila Photography"];
+
 for (const viewport of viewports) {
   test.describe(viewport.name, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } });
@@ -54,20 +58,83 @@ for (const viewport of viewports) {
       await expect(page.locator("#topography")).toHaveCount(1);
 
       await page.locator("#work").scrollIntoViewIfNeeded();
-      await expect(page.locator(".card")).toHaveCount(4);
+      await expect(page.locator(".grid .card")).toHaveCount(9);
+      await expect(page.locator("[data-count]")).toHaveText("09 PROJECTS");
 
       await page.getByRole("tab", { name: "Products" }).click();
-      await expect(page.locator('.card[data-category="products"]')).toHaveCount(2);
-      await expect(page.locator('.card[data-category="example"]').first()).toBeHidden();
+      await expect(page.locator(".grid .card:visible")).toHaveCount(4);
+      await expect(page.locator("[data-count]")).toHaveText("04 PROJECTS");
+      for (const title of products) {
+        await expect(page.locator(".grid .card:visible h3", { hasText: title })).toHaveCount(1);
+      }
 
       await page.getByRole("tab", { name: "Experiments" }).click();
-      await expect(page.locator(".empty")).toBeVisible();
+      await expect(page.locator(".grid .card:visible")).toHaveCount(3);
+      await expect(page.locator("[data-count]")).toHaveText("03 PROJECTS");
+      for (const title of experiments) {
+        await expect(page.locator(".grid .card:visible h3", { hasText: title })).toHaveCount(1);
+      }
 
       await page.getByRole("tab", { name: "Stories" }).click();
-      await expect(page.locator(".empty")).toBeVisible();
+      await expect(page.locator(".grid .card:visible")).toHaveCount(2);
+      await expect(page.locator("[data-count]")).toHaveText("02 PROJECTS");
+      for (const title of stories) {
+        await expect(page.locator(".grid .card:visible h3", { hasText: title })).toHaveCount(1);
+      }
 
       await page.getByRole("tab", { name: "All" }).click();
-      await expect(page.locator(".card:visible")).toHaveCount(4);
+      await expect(page.locator(".grid .card:visible")).toHaveCount(9);
+      await expect(page.locator("[data-count]")).toHaveText("09 PROJECTS");
+
+      await expect(page.locator('img[src="assets/cards/spiffy/ops.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/spiffy/tracker.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/vinland/trends.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/vinland/home.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/vinland/recovery.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/reel-2-meal/recipe.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/reel-2-meal/totals.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/reel-2-meal/buylist.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/miso/forecast.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/miso/mape.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/know-ball/desktop.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/know-ball/mobile.webp"]')).toHaveCount(1);
+      await expect(page.locator('img[src="assets/cards/friends/end-group-shot.webp"]')).toHaveCount(1);
+
+      await expect(page.getByText("Capture pending").first()).toBeVisible();
+      await expect(page.getByText("Polish & capture pending").first()).toBeVisible();
+      await expect(page.getByText("VIDEO · making-of voiceover cut pending")).toBeVisible();
+      await expect(page.getByText("Research discovery knowledge graph. Instructors find datasets through the papers that cite them.")).toBeVisible();
+      await expect(page.getByText("Private beta. Opening design later.")).toBeVisible();
+      await expect(page.locator('.grid .card:has(h3:text("SOS:BIO")) img')).toHaveCount(0);
+      await expect(page.locator('.grid .card:has(h3:text("Noiseful")) img')).toHaveCount(0);
+      await expect(page.locator('.grid .card:has(h3:text("Vinland")) a')).toHaveCount(0);
+
+      const knowBall = await page.locator(".stage-card.knowball").evaluate((stage) => {
+        const desktop = stage.querySelector(".kb-desktop").getBoundingClientRect();
+        const phone = stage.querySelector(".kb-phone").getBoundingClientRect();
+        const overlap = !(desktop.right <= phone.left + 1 || phone.right <= desktop.left + 1);
+        return { overlap, gap: phone.left - desktop.right };
+      });
+      expect(knowBall.overlap).toBeFalsy();
+      expect(knowBall.gap).toBeGreaterThan(4);
+
+      const friendsBadge = await page.locator(".friends").evaluate((frame) => {
+        const badge = frame.querySelector(".badge-photo").getBoundingClientRect();
+        const box = frame.getBoundingClientRect();
+        return {
+          top: badge.top - box.top,
+          left: badge.left - box.left,
+          bottom: badge.bottom - box.top,
+        };
+      });
+      expect(friendsBadge.top).toBeGreaterThanOrEqual(0);
+      expect(friendsBadge.left).toBeGreaterThanOrEqual(0);
+      expect(friendsBadge.bottom).toBeLessThan(80);
+
+      const transforms = await page.locator(".grid .card").evaluateAll((cards) =>
+        cards.map((card) => getComputedStyle(card).transform)
+      );
+      expect(transforms.every((value) => value === "none")).toBeTruthy();
 
       await page.locator("#photography").scrollIntoViewIfNeeded();
       await expect(page.locator(".gallery img")).toHaveCount(9);
