@@ -9,7 +9,10 @@
   const map = document.querySelector('#topography').getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const TAU = Math.PI * 2;
+  // Overlay paths, beacons, and the cover crop stay in the 1920 plate space.
+  // The displayed bitmap is the 3840x2160 v17 plate of the same composition.
   const IMG_W = 1920, IMG_H = 1080;
+  const PLATE_W = 3840, PLATE_H = 2160;
 
   // Ground A is locked. Ground B is a rejected option.
   const ground = 'a';
@@ -161,7 +164,7 @@
   }
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const frame = stage.getBoundingClientRect();
     // Same cover transform and 40% bottom anchor as the unmodified <img>.
     scale = Math.max(frame.width / IMG_W, frame.height / IMG_H);
@@ -391,7 +394,10 @@
     resetClock();
   };
   window.__resumeLive = () => { manual = false; resetClock(); };
-  window.__protoReady = () => document.images[0].naturalWidth === IMG_W;
+  window.__protoReady = () => {
+    const img = document.querySelector('.stage img');
+    return !!img && img.naturalWidth === PLATE_W && img.naturalHeight === PLATE_H;
+  };
   document.addEventListener('visibilitychange', resetClock);
   reduced.addEventListener('change', resetClock);
   window.addEventListener('resize', resize);

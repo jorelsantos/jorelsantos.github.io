@@ -26,8 +26,10 @@ for (const viewport of viewports) {
       await expect(page.locator(".pill")).toContainText("View my work");
 
       const skyline = page.locator(".stage img");
-      await expect(skyline).toHaveAttribute("src", "assets/hero/v16-skyline.png");
-      expect(await skyline.evaluate((img) => img.naturalWidth)).toBe(1920);
+      await expect(skyline).toHaveAttribute("src", "assets/hero/v17-skyline-4k.webp");
+      await expect(page.locator('link[rel="preload"][href="assets/hero/v17-skyline-4k.webp"]')).toHaveCount(1);
+      expect(await skyline.evaluate((img) => img.naturalWidth)).toBe(3840);
+      expect(await skyline.evaluate((img) => img.naturalHeight)).toBe(2160);
 
       const overlap = await page.evaluate(() => {
         const h1 = document.querySelector("h1");
