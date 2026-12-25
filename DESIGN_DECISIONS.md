@@ -33,7 +33,7 @@ Keep the three headline lines. Keep desktop and mobile clearance so the headline
 
 ## Locked v16 hero visuals and motion
 
-- Plate: unified semi-realistic banknote Chicago skyline in `assets/hero/v16-skyline.png`.
+- Plate: unified semi-realistic banknote Chicago skyline in `assets/hero/v17-skyline-4k.webp`.
 - Crop: Willis Tower sits at 40 percent.
 - Sky contours: 5.5 px banknote sky contours at 8.5 px/s and 50 percent opacity.
 - Contour clip: pixel-accurate 1,920 px rooftop silhouette mask.
