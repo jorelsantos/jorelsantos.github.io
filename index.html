@@ -50,7 +50,7 @@
     <canvas id="topography" aria-hidden="true"></canvas>
     <div class="work-head">
       <h2 id="work-title">Selected Work</h2>
-      <span data-count>04 PROJECTS</span>
+      <span data-count>09 PROJECTS</span>
     </div>
     <div class="filters" role="tablist" aria-label="Project filters">
       <button type="button" role="tab" data-filter="all" aria-selected="true">All</button>
@@ -59,14 +59,19 @@
       <button type="button" role="tab" data-filter="stories" aria-selected="false">Stories</button>
     </div>
     <div class="grid">
-      <article class="card example" data-category="example">
+      <article class="card" data-category="products">
         <div class="stage-card">
-          <div class="screen single"><div class="slot">Example</div></div>
+          <div class="screen spiffy-ops"><img src="assets/cards/spiffy/ops.webp" width="1200" height="769" alt="Spiffy operations board with cleaner assignments for 814 Hill St"></div>
+          <div class="screen spiffy-tracker"><img src="assets/cards/spiffy/tracker.webp" width="1200" height="769" alt="Spiffy tracker showing an arriving Sunday 10:00-10:30 AM booking"></div>
         </div>
         <div class="caption">
-          <div class="tag">Example</div>
-          <h3>Research Discovery Knowledge Graph</h3>
-          <p>An AI-grounded search tool that helps social-science instructors find datasets by how researchers have used them.</p>
+          <div class="tag">Products</div>
+          <h3>Spiffy (Grokathon)</h3>
+          <p>Ann Arbor cleanup service with customer intake, live tracker, ops board, and Grok webhook dispatch. Built in 48 hours.</p>
+          <p class="links">
+            <a href="https://spiffy-v1.onrender.com" rel="noopener">spiffy-v1.onrender.com</a>
+            <a href="https://github.com/jorelsantos/grokathon" rel="noopener">github.com/jorelsantos/grokathon</a>
+          </p>
         </div>
       </article>
 
@@ -80,34 +85,111 @@
           <div class="tag">Products</div>
           <h3>Vinland</h3>
           <p>A hybrid-athlete dashboard that unifies lifting and running in one place, logged in plain language instead of forms.</p>
-        </div>
-      </article>
-
-      <article class="card example" data-category="example">
-        <div class="stage-card">
-          <div class="screen single"><div class="slot">Example</div></div>
-        </div>
-        <div class="caption">
-          <div class="tag">Example</div>
-          <h3>Center for Academic Innovation — Michigan Online</h3>
-          <p>Rebuilt a capability the team lost when its vendor tool sunset: self-service Salesforce auditing across 350+ objects.</p>
+          <p class="note">Private beta. Opening design later.</p>
         </div>
       </article>
 
       <article class="card" data-category="products">
-        <div class="stage-card">
-          <div class="screen summer"><img src="assets/demos/rabbit-hole/web/katseye.webp" width="1600" height="1621" alt="Rabbit Hole result: KATSEYE's (k)dot score is 3, connected to Kendrick Lamar via Ice Spice and Taylor Swift through the songs Gnarly, Karma, and Bad Blood, each a playable Spotify preview"></div>
-          <div class="screen mape"><img src="assets/demos/rabbit-hole/web/ella-langley.webp" width="1600" height="1621" alt="Rabbit Hole result: Ella Langley's (k)dot score is 3, connected to Kendrick Lamar via Morgan Wallen and Rick Ross through the songs I Can't Love You Anymore, Miami, and I'm Ya Dogg, each a playable Spotify preview"></div>
-          <div class="screen tracker"><img src="assets/demos/rabbit-hole/web/demo-poster.webp" width="720" height="720" alt="Rabbit Hole demo: scrolling the Ella Langley to Kendrick chain with Spotify previews playing"></div>
+        <div class="stage-card reel">
+          <div class="screen reel-recipe"><img src="assets/cards/reel-2-meal/recipe.webp" width="1200" height="656" alt="Reel 2 Meal recipe card for Sheet Pan Kebabs"></div>
+          <div class="screen reel-totals"><img src="assets/cards/reel-2-meal/totals.webp" width="1200" height="656" alt="Reel 2 Meal cost and macros totals"></div>
+          <div class="screen reel-buylist"><img src="assets/cards/reel-2-meal/buylist.webp" width="1200" height="656" alt="Reel 2 Meal priced buy list"></div>
         </div>
         <div class="caption">
           <div class="tag">Products</div>
-          <h3>Rabbit Hole</h3>
-          <p>A music-discovery app that maps how artists connect through collaborations. First feature: Six Degrees of Kendrick Lamar, the shortest path from any artist to Kendrick, with a playable preview of the connecting song at every step.</p>
+          <h3>Reel 2 Meal</h3>
+          <p>Turns Instagram recipe reels into recipe cards, macros, protein portions, and priced store buy lists.</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="products">
+        <div class="stage-card sosbio">
+          <div class="screen sos-search"><img src="assets/cards/sos-bio/screen-1.webp" width="784" height="987" alt="SOS:BIO Data TA search landing with 12,221 studies, 98,626 publications, and 199,136+ citation links"></div>
+          <div class="screen sos-detail"><img src="assets/cards/sos-bio/screen-2.webp" width="784" height="987" alt="SOS:BIO Pre-Kindergarten NCEDL dataset detail page cited by 77+ papers"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Products</div>
+          <h3>SOS:BIO</h3>
+          <p>Research discovery knowledge graph. Instructors find datasets through the papers that cite them.</p>
+        </div>
+      </article>
+
+      <article class="card experiment" data-category="experiments">
+        <div class="stage-card">
+          <div class="screen miso-forecast"><img src="assets/cards/miso/forecast.webp" width="1200" height="700" alt="MISO hourly demand forecast chart for Jul 26 to Jul 30, 2025"></div>
+          <div class="screen miso-mape"><img src="assets/cards/miso/mape.webp" width="1200" height="700" alt="MISO 2025 MAPE comparison, 2.64% MAPE vs. MISO's 2.38%"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Experiments</div>
+          <h3>MISO ML Forecast</h3>
+          <p>Next-day electricity demand model using 7 airport weather stations. 2.64% MAPE vs. MISO's 2.38%.</p>
+          <p class="links">
+            <a href="https://github.com/jorelsantos/si670-miso-forecast" rel="noopener">github.com/jorelsantos/si670-miso-forecast</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card experiment" data-category="experiments">
+        <div class="stage-card knowball">
+          <div class="kb-desktop">
+            <div class="kb-chrome">
+              <span class="kb-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="kb-pill">knowball.apps.grok.bot</span>
+            </div>
+            <img src="assets/cards/know-ball/desktop.webp" width="1200" height="750" alt="Know Ball desktop round: Name the anime">
+          </div>
+          <div class="kb-phone">
+            <img src="assets/cards/know-ball/mobile.webp" width="786" height="1704" alt="Know Ball mobile round: Name the anime">
+          </div>
+        </div>
+        <div class="caption">
+          <div class="tag">Experiments</div>
+          <h3>Know Ball</h3>
+          <p>One frame, name the anime. A free 10-round guessing game with search-as-you-type answers.</p>
+          <p class="links">
+            <a href="https://knowball.apps.grok.bot" rel="noopener">knowball.apps.grok.bot</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card experiment" data-category="experiments">
+        <div class="stage-card noiseful">
+          <div class="screen noiseful-map"><img src="assets/cards/noiseful/screen-1.webp" width="1200" height="750" alt="Noiseful Every Noise genre map with the NOISEFUL HUD"></div>
+          <div class="screen noiseful-reveal"><img src="assets/cards/noiseful/screen-2.webp" width="1200" height="750" alt="Noiseful pin-drop reveal for Blinding Lights with a +799 score"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Experiments</div>
+          <h3>Noiseful</h3>
+          <p>Music GeoGuessr on the Every Noise at Once genre map.</p>
+        </div>
+      </article>
+
+      <article class="card story" data-category="stories">
+        <div class="stage-card">
+          <div class="screen single friends">
+            <img src="assets/cards/friends/end-group-shot.webp" width="1200" height="675" alt="FRIENDS Fall Break group photo in the woods">
+            <span class="badge badge-photo">VIDEO · making-of voiceover cut pending</span>
+          </div>
+        </div>
+        <div class="caption">
+          <div class="tag">Stories</div>
+          <h3>FRIENDS Fall Break</h3>
+          <p>Narrated making-of video and workflow write-up from a 1,648-file Fall Break edit.</p>
+        </div>
+      </article>
+
+      <article class="card story" data-category="stories">
+        <div class="stage-card">
+          <div class="screen single"><img src="assets/photos/web/01.jpg" width="2400" height="1354" alt="A motorcyclist rides past a wall of colorful street-art murals in Metro Manila"></div>
+        </div>
+        <div class="caption">
+          <div class="tag">Stories</div>
+          <h3>Metro Manila Photography</h3>
+          <p>Nine street photographs from Metro Manila, shown in full color.</p>
         </div>
       </article>
     </div>
-    <p class="empty" hidden>Example</p>
+    <p class="empty" hidden></p>
     <a class="back" href="#hero" aria-label="Back to top">↑</a>
   </main>
 
