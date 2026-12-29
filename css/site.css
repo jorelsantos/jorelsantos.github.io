@@ -158,10 +158,10 @@ main {
   outline: none;
 }
 #topography {
-  inset: 0;
-  height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
   z-index: -1;
-  mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
 }
 .work-head { align-items: baseline; margin-bottom: 22px; }
 .work-head span { font-size: 12px; letter-spacing: .12em; }
