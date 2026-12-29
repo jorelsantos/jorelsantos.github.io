@@ -44,24 +44,26 @@ test.describe("desktop input", () => {
     expect(await page.evaluate(() => window.__showDemoPointer)).toBe(false);
   });
 
-  test("Park View zooms with the wheel and reverses", async ({ page }) => {
+  test("Scrolling leaves the skyline untransformed", async ({ page }) => {
     await ready(page);
     expect(await stageScale(page)).toBe(1);
     await page.mouse.move(720, 450);
     await page.mouse.wheel(0, 280);
-    await expect.poll(() => stageScale(page)).toBeGreaterThan(1.02);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(280);
+    expect(await stageScale(page)).toBe(1);
+    expect(await page.locator(".stage").evaluate((el) => getComputedStyle(el).transform)).toBe("none");
     await page.mouse.wheel(0, -280);
-    await expect.poll(() => stageScale(page)).toBe(1);
-    expect(await headingText(page)).toEqual({ h1: HEADLINE, work: WORK_TITLE, breaks: 2 });
-  });
-
-  test("Park View zooms with the keyboard", async ({ page }) => {
-    await ready(page);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    expect(await stageScale(page)).toBe(1);
     await page.locator("body").click({ position: { x: 20, y: 20 } });
     await page.keyboard.press("PageDown");
-    await expect.poll(() => stageScale(page)).toBeGreaterThan(1.01);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    expect(await stageScale(page)).toBe(1);
+    expect(await page.locator(".stage").evaluate((el) => getComputedStyle(el).transform)).toBe("none");
     await page.keyboard.press("Home");
-    await expect.poll(() => stageScale(page)).toBe(1);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    expect(await stageScale(page)).toBe(1);
+    expect(await headingText(page)).toEqual({ h1: HEADLINE, work: WORK_TITLE, breaks: 2 });
   });
 
   test("Reading Curve lifts the nearest word on mouse move and settles", async ({ page }) => {
@@ -131,24 +133,33 @@ test.describe("desktop input", () => {
   });
 
   test("isolation query runs one effect and off matches a still page", async ({ page }) => {
-    await ready(page, "/?interaction=park-view");
-    await expect(page.locator("h1 > span")).toHaveCount(0);
-    await page.mouse.wheel(0, 280);
-    await expect.poll(() => stageScale(page)).toBeGreaterThan(1.02);
-
     await ready(page, "/?interaction=reading-curve");
+    await expect(page.locator("#work-title > span")).toHaveCount(0);
     await page.mouse.wheel(0, 280);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(280);
-    await expect.poll(() => stageScale(page)).toBe(1);
+    expect(await stageScale(page)).toBe(1);
     const word = page.locator("h1 > span", { hasText: "creative" });
     const box = await word.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await expect.poll(() => wordLift(page, "creative")).toBeGreaterThan(1);
 
+    await ready(page, "/?interaction=category-ink");
+    await expect(page.locator("h1 > span")).toHaveCount(0);
+    await page.mouse.wheel(0, 280);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(280);
+    expect(await stageScale(page)).toBe(1);
+    const products = page.getByRole("tab", { name: "Products" });
+    await products.scrollIntoViewIfNeeded();
+    await products.hover();
+    await expect.poll(() =>
+      page.locator("#work-title > span").last().evaluate((el) => el.style.color.includes("--gold"))
+    ).toBeTruthy();
+
     await ready(page, "/?interaction=off");
     await expect(page.locator("h1 > span")).toHaveCount(0);
     await page.mouse.wheel(0, 280);
-    await expect.poll(() => stageScale(page)).toBe(1);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(280);
+    expect(await stageScale(page)).toBe(1);
     await page.locator("h1").hover();
     expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).transform)).toBe("none");
   });
@@ -157,12 +168,12 @@ test.describe("desktop input", () => {
 test.describe("reduced motion", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("clears the three interactions and keeps filters usable", async ({ page }) => {
+  test("clears the two interactions and keeps filters usable", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await ready(page);
     await page.mouse.move(720, 450);
     await page.mouse.wheel(0, 280);
-    await page.waitForTimeout(120);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(280);
     expect(await stageScale(page)).toBe(1);
 
     await page.evaluate(() => scrollTo(0, 0));
@@ -203,10 +214,12 @@ test.describe("touch", () => {
     expect(await headingText(page)).toEqual({ h1: HEADLINE, work: WORK_TITLE, breaks: 2 });
   });
 
-  test("Park View follows a swipe scroll", async ({ page }) => {
+  test("a swipe scroll leaves the skyline untransformed", async ({ page }) => {
     await ready(page);
     expect(await stageScale(page)).toBe(1);
     await page.mouse.wheel(0, 240);
-    await expect.poll(() => stageScale(page)).toBeGreaterThan(1.01);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(240);
+    expect(await stageScale(page)).toBe(1);
+    expect(await page.locator(".stage").evaluate((el) => getComputedStyle(el).transform)).toBe("none");
   });
 });

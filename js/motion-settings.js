@@ -7,9 +7,6 @@ window.motionSettings = {
     const x = Math.max(0, Math.min(1, value));
     return x * x * (3 - 2 * x);
   },
-  parkView: {
-    travel: .46, zoom: .105, originX: .5, skyDrift: 27
-  },
   readingCurve: {
     radiusX: 2.45, radiusY: .77, lift: .091, turn: 3.1, cutoff: .005,
     tint: 'var(--light)', follow: .14, enter: .24, exit: .55, hold: .75
@@ -26,7 +23,6 @@ window.motionSettings = {
   demo: {
     duration: 5, workTop: .28,
     pointer: { size: 8, ring: 1, fill: 'var(--text)', stroke: 'var(--ground)', layer: 10 },
-    park: { distance: .29, limit: .3, start: .25, turn: 2.7, travel: 2, x: .79, y: .27, sway: .07 },
     reading: {
       enter: .46, exit: .54,
       stops: [[0, 0], [1.08, 2], [1.67, 3], [2.7, 6], [3.88, 7], [4.75, 8]]

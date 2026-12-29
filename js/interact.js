@@ -1,11 +1,10 @@
 (() => {
   'use strict';
 
-  const { parkView: park, readingCurve: curve, categoryInk: ink, demo, ground, ease } = window.motionSettings;
+  const { readingCurve: curve, categoryInk: ink, demo, ease } = window.motionSettings;
   const mode = new URLSearchParams(location.search).get('interaction');
   const enabled = name => mode === null || mode === name;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const stage = document.querySelector('.stage');
   const work = document.querySelector('#work');
   const heading = document.querySelector('h1');
   const title = document.querySelector('#work-title');
@@ -16,17 +15,6 @@
     `color-mix(in srgb, ${color} ${power * 100}%, ${base})`;
   let clock = 0, script, dot;
   const live = () => !script && !reduced.matches && !document.hidden;
-
-  // Measure before scaling. The photograph, roof clip and lights stay in
-  // the same coordinate system. Only the contour paths get extra drift.
-  function parkView(scroll, active) {
-    if (!enabled('park-view')) return 0;
-    const progress = active ? ease(scroll / (innerHeight * park.travel)) : 0;
-    const zoom = 1 + park.zoom * progress;
-    const transform = progress ? `scale(${zoom})` : '';
-    if (stage.style.transform !== transform) stage.style.transform = transform;
-    return park.skyDrift * progress;
-  }
 
   // Preserve the original text, spaces and hard breaks, including for selection.
   function wrapWords(parent) {
@@ -225,19 +213,10 @@
     ? Math.max(0, Math.round(work.getBoundingClientRect().top + scrollY - innerHeight * demo.workTop)) : 0;
   window.__demoInput = (name, t) => {
     script = { name, t };
-    if (name !== 'park-view' || t == null || reduced.matches || !enabled(name)) return;
-    const cfg = demo.park;
-    const distance = Math.min(innerHeight * cfg.distance, work.offsetTop * cfg.limit);
-    const progress = ease((t - cfg.start) / cfg.travel) - ease((t - cfg.turn) / cfg.travel);
-    window.scrollTo({ top: Math.round(distance * progress), behavior: 'instant' });
   };
 
   function gesture({ name, t }) {
     if (t == null || !enabled(name)) return null;
-    if (name === 'park-view') {
-      const { x, y, sway } = demo.park;
-      return { x: innerWidth * x, y: scrollY + innerHeight * (y + sway * Math.sin(t * Math.PI * 2 / demo.duration)) };
-    }
     if (name === 'reading-curve') {
       const { stops, enter, exit } = demo.reading;
       return { ...path(t, stops, centers), power: ease(t / enter) * ease((demo.duration - t) / exit) };
@@ -277,13 +256,7 @@
     return scrollY < box.bottom && scrollY + innerHeight > box.top;
   }
   window.__interaction = {
-    beforeResize() {
-      if (enabled('park-view')) stage.style.transform = '';
-    },
-    resize(scale) {
-      if (enabled('park-view')) {
-        stage.style.transformOrigin = `${park.originX * 100}% calc(100% - ${ground.ridgeInset * scale}px)`;
-      }
+    resize() {
       if (words.length) {
         lastPoint = undefined;
         const box = heading.getBoundingClientRect();
@@ -305,7 +278,7 @@
       until = 0;
       for (const state of previews) state.value = state.goal = state.start = 0;
     },
-    frame(seconds, heroVisible) {
+    frame(seconds) {
       clock = seconds;
       const active = name => !reduced.matches && (!script || (script.name === name && script.t != null));
       const p = script && !reduced.matches ? gesture(script) : null;
@@ -320,7 +293,6 @@
         readingCurve(on ? (script ? p : pointAt(clock)) : null);
       }
       if (workWord) categoryInk(p, active('category-ink') && visible(inkBox));
-      return heroVisible || reduced.matches ? parkView(scrollY, active('park-view')) : 0;
     }
   };
 })();

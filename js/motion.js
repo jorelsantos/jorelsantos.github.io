@@ -145,7 +145,6 @@
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
-    interaction.beforeResize();
     const frame = stage.getBoundingClientRect();
     // Same cover transform and 40% bottom anchor as the unmodified <img>.
     scale = Math.max(frame.width / IMG_W, frame.height / IMG_H);
@@ -163,7 +162,7 @@
     viewport = window.innerHeight;
     workTop = area.top + window.scrollY;
     workBottom = workTop + area.height;
-    interaction.resize(scale);
+    interaction.resize();
     living.resize(area, label, scale, left, viewport, dpr);
     if (!document.hidden) render();
     schedule();
@@ -234,13 +233,13 @@
   function render() {
     const scroll = window.scrollY;
     const heroVisible = scroll < workTop;
-    const skyOffset = interaction.frame(seconds, heroVisible);
+    interaction.frame(seconds);
     if (heroVisible && scroll < skyBottom) {
       sky.clearRect(0, 0, IMG_W, IMG_H);
       sky.save();
       sky.clip(openSky);
       const lift = field.lift * Math.sin(TAU * seconds / field.period);
-      drift(sky, waves, field.speed * seconds + skyOffset, lift, skyInk, skyRidgeInk,
+      drift(sky, waves, field.speed * seconds, lift, skyInk, skyRidgeInk,
         Math.max(field.minWidth, field.weight / scale));
       sky.restore();
       blink(seconds);

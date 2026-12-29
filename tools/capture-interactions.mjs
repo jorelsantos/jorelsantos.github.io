@@ -9,7 +9,6 @@ const outDir = process.argv[2] || join(root, "proof", "interactions");
 mkdirSync(outDir, { recursive: true });
 
 const STILLS = {
-  "park-view": 2.5,
   "reading-curve": 2.7,
   "category-ink": 1.1,
 };
@@ -49,11 +48,11 @@ for (const [name, time] of Object.entries(STILLS)) {
   await mobile.close();
 }
 
-const clipPage = await open({ width: 1440, height: 900 }, "park-view");
+const clipPage = await open({ width: 1440, height: 900 }, "reading-curve");
 const frames = join(root, ".audit", "interaction-frames");
 mkdirSync(frames, { recursive: true });
 let index = 0;
-for (const [name, duration] of [["park-view", 2.4], ["reading-curve", 2.4], ["category-ink", 2.4]]) {
+for (const [name, duration] of [["reading-curve", 2.4], ["category-ink", 2.4]]) {
   await clipPage.goto(`http://127.0.0.1:4173/?interaction=${name}`);
   await clipPage.waitForFunction(() => window.__protoReady && window.__protoReady());
   await clipPage.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });

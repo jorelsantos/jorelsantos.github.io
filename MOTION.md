@@ -7,22 +7,14 @@ Read this file before changing motion. Tune values in `js/motion-settings.js`. D
 - Content comes first. Keep the copy, three headline lines, tower clearance, focus rings, selection, links, and native scrolling.
 - Hide decoration from screen readers and pointer events.
 - Keep motion calm and brief. Ease both ways with `ease` (smoothstep). Support keyboard and touch. Never rely on animation for meaning.
-- Honor `prefers-reduced-motion: reduce` immediately. Clear Park View, Reading Curve, and Category Ink. Freeze the landscape at time zero. Keep controls usable.
+- Honor `prefers-reduced-motion: reduce` immediately. Clear Reading Curve and Category Ink. Freeze the landscape at time zero. Keep controls usable.
 - Share the `js/motion.js` clock at `fps` 30 with scroll updates on demand. Pause hidden tabs, skip offscreen layers, and stop below Work. Cache measurements. Avoid layout shifts.
 - Use the site palette. Ground `#000000`, cards `#141414`, borders `#292929`, text `#F8F8F6`, muted `#8A8F98`, cobalt `#2E6BFF`, blue `#4A80FF`, light blue `#7FB0FF`, and gold `#F09C30`. Reserve aviation red `#E43C3C` for beacons.
 - Do not add light sweeps, sheen, scan beams, radar, reticles, or HUD elements. The demo pointer stays off unless a capture script sets `window.__showDemoPointer`.
 
 Keys below belong to `js/motion-settings.js`. Times are seconds. Plate units use the 1920 × 1080 drawing over the 3840 × 2160 image. Reference stills and the motion clip live in `proof/interactions/`.
 
-Approved visitor interactions are Park View, Reading Curve, and Category Ink. Isolate one effect with `?interaction=park-view`, `?interaction=reading-curve`, or `?interaction=category-ink`. Use `?interaction=off` to match the page with motion interactions disabled.
-
-## Park View
-
-Wheel, keys, or swipe drive `parkView.travel` over 46% of viewport height. Ease to `zoom` +10.5% around `originX` 50% and `ground.ridgeInset` 90 units above the base. Add `skyDrift` 27 units left to sky lines alone. Reverse on scroll up. Reduced motion keeps the original scale.
-
-Scale the image, clip, and lights together. Never scale the ground or measure a zoomed stage. Scroll both ways at 1440, 1280, and 390 px. Check full crop coverage and mast alignment within 1 px.
-
-Compare `proof/interactions/chromium-desktop-1440x900-park-view.png`, `proof/interactions/chromium-mobile-390x844-park-view.png`, and `proof/interactions/chromium-desktop-1440x900-motion.mp4`.
+Approved visitor interactions are Reading Curve and Category Ink. Isolate one effect with `?interaction=reading-curve` or `?interaction=category-ink`. Use `?interaction=off` to match the page with motion interactions disabled. Scrolling leaves the skyline stage untransformed.
 
 ## Reading Curve
 
@@ -50,20 +42,20 @@ Compare `proof/rolling-hills/chromium-desktop-1440x900-work-all.png` and `proof/
 
 ## Sky contours
 
-While visible, drift left behind the rooftop clip. Use `sky.spacing` 5.5, `speed` 8.5 units per second, and `lift` ±3 over `period` 14. Preserve half-strength alpha in `fine` and `ridges`. Switch masks at `mobile` 820 px. Keys and touch affect drift only through Park View. Reduced motion holds still.
+While visible, drift left behind the rooftop clip. Use `sky.spacing` 5.5, `speed` 8.5 units per second, and `lift` ±3 over `period` 14. Preserve half-strength alpha in `fine` and `ridges`. Switch masks at `mobile` 820 px. Sky drift follows the motion clock alone. Reduced motion holds still.
 
-Scroll and resize. No ink may cross buildings or jump at the repeat. Compare `proof/interactions/chromium-desktop-1440x900-park-view.png` and `proof/interactions/chromium-desktop-1440x900-motion.mp4`.
+Scroll and resize. No ink may cross buildings or jump at the repeat. Compare `proof/interactions/chromium-desktop-1440x900-reading-curve.png` and `proof/interactions/chromium-desktop-1440x900-motion.mp4`.
 
 ## Beacons
 
 Pulse visible masts by building. In `beacons.buildings`, period and phase are 1.85 and 0.20 for Willis, 2.15 and 1.05 for Hancock, 1.95 and 1.55 for the east spire. Use `rise` 0.06, `peakEnd` 0.14, `decay` 4, and `cutoff` 0.04.
 
-Never trigger flashes by touch or key. Reduced motion freezes the lights. Verify each pair blinks together and stays pinned through zoom. Compare `proof/interactions/chromium-desktop-1440x900-reading-curve.png` and `proof/interactions/chromium-desktop-1440x900-motion.mp4`.
+Never trigger flashes by touch or key. Reduced motion freezes the lights. Verify each pair blinks together and stays pinned. Compare `proof/interactions/chromium-desktop-1440x900-reading-curve.png` and `proof/interactions/chromium-desktop-1440x900-motion.mp4`.
 
 ## Changing motion
 
 1. Get Jor-El's direction before adding effects. Keep tuning in `js/motion-settings.js`. Update this guide and the tests together.
-2. Test the default combination and `?interaction=` with `off`, `park-view`, `reading-curve`, and `category-ink`. Repeat on mobile and with reduced motion.
+2. Test the default combination and `?interaction=` with `off`, `reading-curve`, and `category-ink`. Repeat on mobile and with reduced motion.
 3. Drive real input in Playwright. Wheel, keys, swipe or tap, hover, and Tab must match visitor use. Demo hooks are for capture only.
 4. For a frozen capture, scroll to `__demoScroll(name)`. Set `__showDemoPointer` only while recording. Call `__demoInput(name, t)` then `__renderFrame(t)`. Use null input time for neutral frames and `__resumeLive()` to return control.
 5. Run `npx playwright test tests/interactions.spec.js` and `npx html-validate index.html`. Recapture stills with `node tools/capture-interactions.mjs` after serving the site on port 4173.
