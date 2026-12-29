@@ -138,6 +138,7 @@ test.describe("desktop input", () => {
 
     await ready(page, "/?interaction=reading-curve");
     await page.mouse.wheel(0, 280);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(280);
     await expect.poll(() => stageScale(page)).toBe(1);
     const word = page.locator("h1 > span", { hasText: "creative" });
     const box = await word.boundingBox();

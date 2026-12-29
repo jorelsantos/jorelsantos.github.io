@@ -134,6 +134,7 @@
         if (live() && e.pointerType !== 'touch') {
           hovered = i;
           tapped = null;
+          paintInk();
         }
       });
       button.addEventListener('pointerdown', e => {
@@ -143,18 +144,22 @@
           until = clock + ink.hold;
           hovered = focused = null;
         } else hovered = i;
+        paintInk();
       }, { passive: true });
       button.addEventListener('pointerleave', () => {
         if (hovered === i) hovered = null;
+        paintInk();
       });
       button.addEventListener('focus', () => {
         if (live() && button.matches(':focus-visible') && !(tapped === i && clock < until)) {
           focused = i;
           hovered = tapped = null;
+          paintInk();
         }
       });
       button.addEventListener('blur', () => {
         if (focused === i) focused = null;
+        paintInk();
       });
     });
   }
@@ -166,8 +171,13 @@
       state.goal = goal;
     }
     const duration = goal ? ink.enter : ink.exit;
-    state.value = mix(state.start, goal, ease((clock - state.since) / duration));
+    const elapsed = clock - state.since;
+    const step = elapsed > 0 || goal === state.start ? elapsed : 1 / 60;
+    state.value = mix(state.start, goal, ease(step / duration));
     return state.value;
+  }
+  function paintInk() {
+    if (workWord && inkBox && !reduced.matches) categoryInk(null, visible(inkBox));
   }
 
   function categoryInk(p, active) {
