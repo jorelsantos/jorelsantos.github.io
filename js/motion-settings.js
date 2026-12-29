@@ -35,7 +35,7 @@ window.motionSettings = {
   },
   ground: {
     ridgeInset: 90, tight: 3.8, gap: 13, open: 390, every: 5,
-    peak: .30, gain: 1.15, fineDrop: .055, ink: '#2E6BFF', accent: '#4A80FF', light: '#7FB0FF',
+    peak: .30, gain: .85, fineDrop: .055, ink: '#2E6BFF', accent: '#4A80FF', light: '#7FB0FF',
     fineWidth: .8, accentWidth: 1.05, scroll: .045, scrollStart: 250, scrollRamp: 490,
     fade: 560, fadeLimit: .46, fadeEnd: 48, minUnit: .64, fullWidth: 960,
     fadeStops: [[0, '#0000'], [.28, '#0003'], [.76, '#000d'], [1, '#000']],
