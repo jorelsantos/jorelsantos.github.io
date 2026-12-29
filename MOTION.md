@@ -34,7 +34,7 @@ Compare `proof/interactions/chromium-desktop-1440x900-category-ink.png`, `proof/
 
 ## Rolling Hills
 
-While visible, ripple one field from the printed crest through Work. Open `ground.tight` 3.8 plate units to `gap` 13 CSS px over `open` 390 px. Preserve `crest` (24 rows), `swell`, `modulation`, `wave`, `roll`, `fineRipple`, and `accentRipple`. Every fifth field line uses `peak × gain` 0.30 × 1.15. Subtract `fineDrop` 0.055 elsewhere.
+While visible, ripple one field from the printed crest through Work. Open `ground.tight` 3.8 plate units to `gap` 13 CSS px over `open` 390 px. Preserve `crest` (24 rows), `swell`, `modulation`, `wave`, `roll`, `fineRipple`, and `accentRipple`. Every fifth field line uses `peak × gain` 0.30 × 0.85. Subtract `fineDrop` 0.055 elsewhere.
 
 Keys, wheel, and swipes share `scroll` 0.045 parallax. Reduced motion freezes ripples and removes parallax. Check for a continuous crest, no mid-grid dimming, and black before Photography after at most `fade` 560 px.
 
