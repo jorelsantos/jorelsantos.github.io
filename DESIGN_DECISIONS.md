@@ -39,6 +39,7 @@ Keep the three headline lines. Keep desktop and mobile clearance so the headline
 - Contour clip: pixel-accurate 1,920 px rooftop silhouette mask.
 - Beacons: building-synced red aviation beacons.
 - Ground: Rolling Hills. One continuous contour field runs from the tight Palmisano crest into Selected Work. Line spacing opens from the crest spacing to 13 CSS px over the first 390 px, then holds. Field alpha is `0.30 * 1.15` on accent lines and `0.055` less on fine lines, with no mid-page drop. The field fades to black before Photography. Lines ripple in place with two-layer motion and gentle scroll parallax. `prefers-reduced-motion` shows a still frame. There is no light sweep or crest sheen.
+- Interactions: Reading Curve and Category Ink. Motion rules, tunables, isolation queries, and proof paths live in `MOTION.md`. Scrolling leaves the skyline stage untransformed.
 
 ## Locked Selected Work structure
 
@@ -72,6 +73,7 @@ Do not reopen these unless Jor-El asks.
 - Invented buildings
 - "School" category label
 - Generic icon cards
+- Park View zoom
 
 ## Pinned future idea
 

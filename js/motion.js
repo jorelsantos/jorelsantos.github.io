@@ -11,30 +11,13 @@
   const TAU = Math.PI * 2;
   // Overlay paths, beacons, and the cover crop stay in the 1920 plate space.
   // The displayed bitmap is the 3840x2160 v17 plate of the same composition.
-  const IMG_W = 1920, IMG_H = 1080;
+  const { width: IMG_W, height: IMG_H, sample } = window.motionSettings.plate;
   const PLATE_W = 3840, PLATE_H = 2160;
 
-  // From 15% to 87% of the plate (y=162..940), clear of the hill.
-  sky.canvas.style.height = '72%';
-
-  // Each building emits one pulse across all its masts, in plate coordinates.
-  const buildings = [
-    {
-      // Willis Tower
-      period: 1.85, phase: .20,
-      masts: [{ x: 754.88, y: 351.48, glint: true }, { x: 780.72, y: 345.13, glint: true }]
-    },
-    {
-      // Hancock / 875 N Michigan
-      period: 2.15, phase: 1.05,
-      masts: [{ x: 1090.23, y: 550.44, glint: true }, { x: 1102.66, y: 536.15, glint: true }]
-    },
-    {
-      // East spire
-      period: 1.95, phase: 1.55,
-      masts: [{ x: 1298.67, y: 651.70 }]
-    }
-  ];
+  const { sky: field, beacons, ground, fps, mobile } = window.motionSettings;
+  const interaction = window.__interaction;
+  sky.canvas.style.height = field.band;
+  document.querySelector('.stage img').style.objectPosition = `${field.anchor * 100}% bottom`;
 
   // First ink in each v16 column, padded two pixels up and to either side.
   const openSky = new Path2D(`
@@ -108,17 +91,21 @@
   // translate them together. Integer frequencies make the wrap seamless.
   function prepareField(width, height, spacing, swell) {
     const fine = new Path2D(), ridges = new Path2D();
-    const extra = Math.ceil((85 * swell + 100) / spacing);
+    const [first, second, third, fourth] = field.waves;
+    const amplitude = field.waves.reduce((sum, wave) => sum + wave[0], 0);
+    const extra = Math.ceil((amplitude * swell + 100) / spacing);
     for (let i = -extra; i <= height / spacing + extra; i++) {
-      const path = i % 5 ? fine : ridges;
+      const path = i % field.every ? fine : ridges;
       // Smaller phase steps keep adjacent lines apart in tight bends.
-      const phase = i * .65;
+      const phase = i * field.phase;
       for (let j = 0; j <= 640; j++) {
         const a = j * TAU / 320;
         const x = j * width / 320;
         const y = i * spacing + swell * (
-          42 * Math.sin(2 * a + phase * .068) + 23 * Math.sin(4 * a - phase * .095)
-          + 12 * Math.sin(7 * a + phase * .11) + 4 * Math.cos(12 * a - phase * .13));
+          first[0] * Math.sin(first[1] * a + phase * first[2])
+          + second[0] * Math.sin(second[1] * a + phase * second[2])
+          + third[0] * Math.sin(third[1] * a + phase * third[2])
+          + fourth[0] * Math.cos(fourth[1] * a + phase * fourth[2]));
         if (j === 0) path.moveTo(x, y);
         else path.lineTo(x, y);
       }
@@ -126,29 +113,27 @@
     return { fine, ridges, width };
   }
 
-  function drift(ctx, field, distance, offset, ink, ridgeInk, weight) {
+  function drift(ctx, paths, distance, offset, ink, ridgeInk, weight) {
     ctx.save();
-    ctx.translate(-(distance % field.width), offset);
+    ctx.translate(-(distance % paths.width), offset);
     ctx.strokeStyle = ink;
     ctx.lineWidth = weight;
-    ctx.stroke(field.fine);
+    ctx.stroke(paths.fine);
     ctx.strokeStyle = ridgeInk;
-    ctx.lineWidth = weight * 1.35;
-    ctx.stroke(field.ridges);
+    ctx.lineWidth = weight * field.ridgeWeight;
+    ctx.stroke(paths.ridges);
     ctx.restore();
   }
 
-  function skyGradient(mid, peak) {
-    const ink = sky.createLinearGradient(0, 195, 0, 885);
-    ink.addColorStop(0, '#2E6BFF00');
-    ink.addColorStop((380 - 195) / 690, mid);
-    ink.addColorStop((760 - 195) / 690, peak);
-    ink.addColorStop(1, '#2E6BFF14');
+  function skyGradient(colors) {
+    const start = field.stops[0], end = field.stops.at(-1);
+    const ink = sky.createLinearGradient(0, start, 0, end);
+    field.stops.forEach((y, i) => ink.addColorStop((y - start) / (end - start), colors[i]));
     return ink;
   }
 
-  const waves = prepareField(IMG_W, 920, 5.5, 0.85);
-  let scale, left, workTop, viewport, skyInk, skyRidgeInk;
+  const waves = prepareField(IMG_W, 920, field.spacing, field.swell);
+  let scale, left, skyBottom, workTop, workBottom, viewport, skyInk, skyRidgeInk;
   function sizeCanvas(ctx, dpr) {
     const c = ctx.canvas;
     const rect = c.getBoundingClientRect();
@@ -163,72 +148,70 @@
     const frame = stage.getBoundingClientRect();
     // Same cover transform and 40% bottom anchor as the unmodified <img>.
     scale = Math.max(frame.width / IMG_W, frame.height / IMG_H);
-    left = (IMG_W - frame.width / scale) * .4;
-    // Preserve the headline fade and beacon visibility as the band grows
-    // from 48% to 72% of the stage. Match site.css's mobile breakpoint.
-    sky.canvas.style.maskImage = matchMedia('(max-width: 820px)').matches
-      ? 'linear-gradient(transparent 8%, black 23.333%)'
-      : 'radial-gradient(ellipse 49% 72% at top left, transparent 45%, black 80%)';
+    left = (IMG_W - frame.width / scale) * field.anchor;
+    sky.canvas.style.maskImage = matchMedia(`(max-width: ${mobile}px)`).matches ? field.phoneMask : field.mask;
     const skyBand = sizeCanvas(sky, dpr);
+    skyBottom = skyBand.bottom + window.scrollY;
     sky.translate(-left * scale, frame.bottom - skyBand.top - IMG_H * scale);
     sky.scale(scale, scale);
-    skyInk = skyGradient('#2E6BFF2D', '#4A80FF3C');
-    skyRidgeInk = skyGradient('#4A80FF34', '#7FB0FF44');
+    skyInk = skyGradient(field.fine);
+    skyRidgeInk = skyGradient(field.ridges);
 
     const label = document.querySelector('.coordinates').getBoundingClientRect();
     const area = work.getBoundingClientRect();
     viewport = window.innerHeight;
     workTop = area.top + window.scrollY;
+    workBottom = workTop + area.height;
+    interaction.resize();
     living.resize(area, label, scale, left, viewport, dpr);
-    render(true);
+    if (!document.hidden) render();
+    schedule();
   }
 
-  // Sample the printed ridge once, at the same four-pixel step as the paths.
-  const ridge = Array.from({ length: IMG_W / 4 + 2 }, (_, j) => {
-    const x = j * 4;
-    return 990 - 22 * Math.exp(-(((x - 1089) / 240) ** 2))
+  // Sample the printed ridge once, at the same step as the paths.
+  const ridge = Array.from({ length: Math.ceil(IMG_W / sample) + 2 }, (_, j) => {
+    const x = j * sample;
+    return IMG_H - ground.ridgeInset - 22 * Math.exp(-(((x - 1089) / 240) ** 2))
       + 8 / (1 + Math.exp((x - 355) / 45))
       + 5 / (1 + Math.exp((1540 - x) / 55));
   });
 
   const living = window.createGround(map, crest.canvas, ridge);
 
-  // A 60ms rise and 80ms peak, then an exponential tail down to black.
   function flash(age) {
-    if (age < .06) return age / .06;
-    if (age < .14) return 1;
-    return Math.max(0, (Math.exp(-4 * (age - .14)) - .04) / .96);
+    const { rise, peakEnd, decay, cutoff } = beacons;
+    if (age < rise) return age / rise;
+    if (age < peakEnd) return 1;
+    return Math.max(0, (Math.exp(-decay * (age - peakEnd)) - cutoff) / (1 - cutoff));
   }
 
   function drawBeacon(b, pulse) {
     // Dim the baked-in red ink between pulses, keeping the masts intact.
-    const shade = sky.createRadialGradient(b.x, b.y, 1.7, b.x, b.y, 6);
-    shade.addColorStop(0, '#000');
+    const { shadeOuter, shadeInner } = beacons;
+    const shade = sky.createRadialGradient(b.x, b.y, shadeInner, b.x, b.y, shadeOuter);
+    shade.addColorStop(0, beacons.shade);
     shade.addColorStop(1, 'transparent');
-    sky.globalAlpha = .86 * (1 - pulse);
+    sky.globalAlpha = beacons.shadeAlpha * (1 - pulse);
     sky.fillStyle = shade;
-    sky.fillRect(b.x - 6, b.y - 6, 12, 12);
+    sky.fillRect(b.x - shadeOuter, b.y - shadeOuter, 2 * shadeOuter, 2 * shadeOuter);
 
     if (!pulse) return;
-    const r = 10 + 16 * pulse;
+    const r = beacons.radius + beacons.spread * pulse;
     const glow = sky.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
-    glow.addColorStop(0, '#FF3B3B');
-    glow.addColorStop(.16, '#FF3B3BC0');
-    glow.addColorStop(.45, '#E43C3C48');
-    glow.addColorStop(1, '#E43C3C00');
-    sky.globalAlpha = .95 * pulse;
+    for (const [stop, color] of beacons.glow) glow.addColorStop(stop, color);
+    sky.globalAlpha = beacons.glowAlpha * pulse;
     sky.fillStyle = glow;
     sky.fillRect(b.x - r, b.y - r, 2 * r, 2 * r);
-    sky.fillStyle = '#FFF6F2';
+    sky.fillStyle = beacons.core;
     sky.globalAlpha = pulse;
     sky.beginPath();
-    sky.arc(b.x, b.y, 1.6 + .9 * pulse, 0, TAU);
+    sky.arc(b.x, b.y, beacons.coreRadius + beacons.coreGrowth * pulse, 0, TAU);
     sky.fill();
-    if (b.glint && pulse > .75) {
-      const arm = 6 * pulse;
-      sky.globalAlpha = .35 * pulse;
-      sky.strokeStyle = '#FFF6F2';
-      sky.lineWidth = .8;
+    if (b.glint && pulse > beacons.threshold) {
+      const arm = beacons.arm * pulse;
+      sky.globalAlpha = beacons.glintAlpha * pulse;
+      sky.strokeStyle = beacons.core;
+      sky.lineWidth = beacons.glintWidth;
       sky.beginPath();
       sky.moveTo(b.x - arm, b.y);
       sky.lineTo(b.x + arm, b.y);
@@ -239,7 +222,7 @@
   }
 
   function blink(t) {
-    for (const { period, phase, masts } of buildings) {
+    for (const { period, phase, masts } of beacons.buildings) {
       const pulse = flash((t + phase) % period);
       for (const mast of masts) drawBeacon(mast, pulse);
     }
@@ -247,32 +230,44 @@
   }
 
   let seconds = 0, last = null, pending = 0, manual = false;
-  function render(all = false) {
+  function render() {
     const scroll = window.scrollY;
-    if (all || scroll < workTop) {
+    const heroVisible = scroll < workTop;
+    interaction.frame(seconds);
+    if (heroVisible && scroll < skyBottom) {
       sky.clearRect(0, 0, IMG_W, IMG_H);
       sky.save();
       sky.clip(openSky);
-      const lift = 3 * Math.sin(TAU * seconds / 14);
-      drift(sky, waves, 8.5 * seconds, lift, skyInk, skyRidgeInk, Math.max(0.75, 0.65 / scale));
+      const lift = field.lift * Math.sin(TAU * seconds / field.period);
+      drift(sky, waves, field.speed * seconds, lift, skyInk, skyRidgeInk,
+        Math.max(field.minWidth, field.weight / scale));
       sky.restore();
       blink(seconds);
     }
     living.draw(seconds, scroll - workTop, reduced.matches);
   }
 
+  // One clock for all layers. Keep scroll paints on that same frame, including
+  // repositioning the static ground band when reduced motion is on.
+  let scrolled = false;
   function schedule() {
-    if (!pending && !manual && !reduced.matches && !document.hidden) {
-      pending = requestAnimationFrame(loop);
+    if (manual || document.hidden || window.scrollY >= workBottom) {
+      last = null;
+      return;
     }
+    if (!pending && (scrolled || !reduced.matches)) pending = requestAnimationFrame(loop);
   }
   function loop(now) {
     pending = 0;
+    if (manual || document.hidden || window.scrollY >= workBottom) {
+      last = null;
+      return;
+    }
     if (last === null) last = now;
-    // A single clock drives all visible layers at up to 30 fps.
-    if (now - last >= 1000 / 30 - 1) {
-      seconds += (now - last) / 1000;
+    if (scrolled || now - last >= 1000 / fps - 1) {
+      if (!reduced.matches) seconds += (now - last) / 1000;
       last = now;
+      scrolled = false;
       render();
     }
     schedule();
@@ -281,7 +276,8 @@
     cancelAnimationFrame(pending);
     pending = 0;
     last = null;
-    if (manual || !document.hidden) render(true);
+    scrolled = false;
+    if (!document.hidden) render();
     schedule();
   }
 
@@ -294,25 +290,34 @@
     if (!reduced.matches) seconds = time;
     resetClock();
   };
-  window.__resumeLive = () => { manual = false; resetClock(); };
+  window.__resumeLive = () => {
+    manual = false;
+    interaction.resume();
+    resetClock();
+  };
   window.__protoReady = () => {
     const img = document.querySelector('.stage img');
     return !!img && img.naturalWidth === PLATE_W && img.naturalHeight === PLATE_H;
   };
   document.addEventListener('visibilitychange', resetClock);
-  reduced.addEventListener('change', resetClock);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      seconds = 0;
+      interaction.resume();
+    }
+    resetClock();
+  });
   window.addEventListener('resize', resize);
-  let scrollDraw = 0;
   window.addEventListener('scroll', () => {
-    if (scrollDraw) return;
-    scrollDraw = requestAnimationFrame(() => {
-      scrollDraw = 0;
-      living.draw(seconds, window.scrollY - workTop, reduced.matches);
-    });
+    if (manual || document.hidden) return;
+    scrolled = true;
+    schedule();
   }, { passive: true });
   const observer = new ResizeObserver(resize);
   observer.observe(hero);
   observer.observe(work);
+  observer.observe(stage);
+  observer.observe(document.querySelector('h1'));
+  document.fonts.ready.then(resize);
   resize();
-  schedule();
 })();

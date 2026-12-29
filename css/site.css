@@ -88,7 +88,7 @@ nav span { color: var(--muted); opacity: .65; font-size: .9em; }
 nav a[href]:hover { color: var(--light); }
 
 .intro { position: absolute; top: 18%; max-width: min(42rem, 72vw); }
-.eyebrow, .coordinates, .work-head span, .tag, .empty {
+.eyebrow, .coordinates, .work-head > span, .tag, .empty {
   font-family: var(--mono);
   font-weight: 500;
   color: var(--muted);
@@ -164,7 +164,7 @@ main {
   z-index: -1;
 }
 .work-head { align-items: baseline; margin-bottom: 22px; }
-.work-head span { font-size: 12px; letter-spacing: .12em; }
+.work-head > span { font-size: 12px; letter-spacing: .12em; }
 
 .filters {
   display: flex;
@@ -538,7 +538,7 @@ h3 {
   .coordinates { font-size: min(2.3vw, 11px); letter-spacing: .055em; bottom: 15px; }
   main, .photography { padding-block: 72px 108px; }
   .grid, .gallery { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .work-head span { font-size: 10px; letter-spacing: .06em; }
+  .work-head > span { font-size: 10px; letter-spacing: .06em; }
   h2 { font-size: min(8.4vw, 46px); }
   h3 { font-size: 22px; }
   .caption { padding: 22px; }

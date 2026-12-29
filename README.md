@@ -2,7 +2,9 @@
 
 Personal portfolio site. Plain HTML, CSS, and ES modules. No build step.
 
-The `redesign` branch holds the locked Milestone 1 foundation. See `DESIGN_DECISIONS.md`.
+The `redesign` branch holds the locked Milestone 1 foundation. See `DESIGN_DECISIONS.md` and `MOTION.md`.
+
+Approved visitor interactions are Reading Curve and Category Ink.
 
 Live GitHub Pages still deploys from `main` until a later cutover.
 

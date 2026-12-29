@@ -14,5 +14,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps
-      - run: xvfb-run -a npx playwright test tests/milestone1.spec.js
+      - run: xvfb-run -a npx playwright test tests/milestone1.spec.js tests/interactions.spec.js
       - run: npx html-validate index.html
