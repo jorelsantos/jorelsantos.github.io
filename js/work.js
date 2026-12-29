@@ -3,6 +3,12 @@ const cards = document.querySelectorAll(".grid .card");
 const empty = document.querySelector(".empty");
 const count = document.querySelector("[data-count]");
 
+function setTabStop(target) {
+  tabs.forEach((tab) => {
+    tab.tabIndex = tab === target ? 0 : -1;
+  });
+}
+
 function applyFilter(filter) {
   let visible = 0;
   cards.forEach((card) => {
@@ -19,10 +25,19 @@ function applyFilter(filter) {
   tabs.forEach((tab) => {
     const on = tab.getAttribute("data-filter") === filter;
     tab.setAttribute("aria-selected", on ? "true" : "false");
+    tab.tabIndex = on ? 0 : -1;
   });
 }
 
-tabs.forEach((tab) => {
+tabs.forEach((tab, index) => {
+  tab.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const next = tabs[(index + step + tabs.length) % tabs.length];
+    setTabStop(next);
+    next.focus();
+  });
   tab.addEventListener("click", () => {
     applyFilter(tab.getAttribute("data-filter") || "all");
   });

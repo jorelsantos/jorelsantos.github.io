@@ -27,7 +27,7 @@ for (const viewport of viewports) {
       await expect(page.locator("h1")).toContainText("I build practical AI");
       await expect(page.locator("h1")).toContainText("that pushes creative");
       await expect(page.locator("h1")).toContainText("minds forward.");
-      await expect(page.locator(".pill")).toContainText("View my work");
+      await expect(page.locator(".intro .pill")).toContainText("View my work");
 
       const skyline = page.locator(".stage img");
       await expect(skyline).toHaveAttribute("src", "assets/hero/v17-skyline-4k.webp");
@@ -106,7 +106,7 @@ for (const viewport of viewports) {
       await expect(page.locator('img[src="assets/cards/noiseful/screen-2.webp"]')).toHaveCount(1);
       await expect(page.locator('img[src="assets/cards/friends/end-group-shot.webp"]')).toHaveCount(1);
 
-      await expect(page.getByText("Ann Arbor cleanup service with customer intake, live tracker, ops board, and Grok webhook dispatch. Built in 48 hours.")).toBeVisible();
+      await expect(page.getByText("Built in 48 hours at Grokathon: an Ann Arbor cleanup service with customer intake, a live tracker, an ops board, and Grok-powered dispatch. I designed the user flows for both customers and the business.")).toBeVisible();
       await expect(page.getByText("A hybrid-athlete dashboard that unifies lifting and running in one place, logged in plain language instead of forms.")).toBeVisible();
       await expect(page.getByText("Next-day electricity demand model using 7 airport weather stations. 2.64% MAPE vs. MISO's 2.38%.")).toBeVisible();
       await expect(page.getByText("Music GeoGuessr on the Every Noise at Once genre map.")).toBeVisible();
@@ -264,6 +264,7 @@ for (const viewport of viewports) {
 
       await page.locator("#photography").scrollIntoViewIfNeeded();
       await expect(page.locator(".gallery img")).toHaveCount(9);
+      await expect(page.locator(".gallery img").first()).toHaveAttribute("src", "assets/photos/web/02.jpg");
       await page.waitForFunction(() =>
         [...document.querySelectorAll(".gallery img")].every((img) => img.complete && img.naturalWidth > 0)
       );
