@@ -26,9 +26,9 @@ Compare `proof/interactions/chromium-desktop-1440x900-reading-curve.png`, `proof
 
 ## Category Ink
 
-Hover, Tab to, or tap a filter. Apply `categoryInk.colors` to Work and the filter. All uses text white, Products gold, Experiments blue, and Stories light blue. Use `wash` 13% on the button and `lines` for three contours within 17 px below Work. Crossfade with `enter` 0.23, `exit` 0.35, and tap `hold` 1.25. Reduced motion skips previews.
+Hover, Tab to, arrow to, or tap a filter. Apply `categoryInk.colors` to Work and the filter wash. All uses text white, Products gold, Experiments blue, and Stories light blue. The highlighted Experiments label uses `#7FB0FF` at 7.22:1. Use `wash` 13% on the button and `lines` for three contours within 17 px below Work. Crossfade with `enter` 0.23, `exit` 0.35, and tap `hold` 1.25. Reduced motion skips previews.
 
-Never filter on preview. Verify hover and focus leave the count unchanged. Click, tap, or press Enter and check that only matching cards remain.
+Never filter on preview. Arrow keys move focus between tabs and leave the selected filter unchanged. Verify hover and focus leave the count unchanged. Click, tap, or press Enter or Space and check that only matching cards remain.
 
 Compare `proof/interactions/chromium-desktop-1440x900-category-ink.png`, `proof/interactions/chromium-mobile-390x844-category-ink.png`, and `proof/interactions/chromium-desktop-1440x900-motion.mp4`.
 
@@ -58,4 +58,4 @@ Never trigger flashes by touch or key. Reduced motion freezes the lights. Verify
 2. Test the default combination and `?interaction=` with `off`, `reading-curve`, and `category-ink`. Repeat on mobile and with reduced motion.
 3. Drive real input in Playwright. Wheel, keys, swipe or tap, hover, and Tab must match visitor use. Demo hooks are for capture only.
 4. For a frozen capture, scroll to `__demoScroll(name)`. Set `__showDemoPointer` only while recording. Call `__demoInput(name, t)` then `__renderFrame(t)`. Use null input time for neutral frames and `__resumeLive()` to return control.
-5. Run `npx playwright test tests/interactions.spec.js` and `npx html-validate index.html`. Recapture stills with `node tools/capture-interactions.mjs` after serving the site on port 4173.
+5. Run `npx playwright test tests/interactions.spec.js tests/design-review.spec.js` and `npx html-validate index.html`. Recapture stills with `node tools/capture-interactions.mjs` after serving the site on port 4173.

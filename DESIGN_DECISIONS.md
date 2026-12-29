@@ -49,6 +49,19 @@ Option 2 is locked.
 - MECE tabs: `All` · `Products` · `Experiments` · `Stories`.
 - Full-color Photography gallery band below Selected Work.
 
+## Design review, 2026-12-29
+
+Jor-El approved these fixes on top of the locked Milestone 1 layout.
+
+- Nav is `Work`, `About`, and `Email`. Resume stays hidden until he provides one. There are no disabled nav items.
+- About sits between Photography and the footer. It uses his live-site bio, with linked email and LinkedIn. The footer email stays.
+- Spiffy copy is `Built in 48 hours at Grokathon: an Ann Arbor cleanup service with customer intake, a live tracker, an ops board, and Grok-powered dispatch. I designed the user flows for both customers and the business.`
+- Every project screenshot opens in the image viewer by click, tap, or keyboard. Layered card layouts stay unchanged. The viewer has a visible Close button and returns focus to the opener.
+- The project count sits beside the filters and uses `aria-live`. Left and Right arrows move focus between filter tabs. Enter or Space selects. Category Ink previews stay separate from selection.
+- Project links are short underlined labels: Live demo, GitHub, and Play. URLs stay the same. Phone tap height is about 44 px.
+- The Metro Manila card links to Photography. Gallery order is 02, 01, then 03 to 09.
+- The back-to-top arrow sits in the footer. The gap above Photography is shorter, and the ground stays fully black before that band.
+
 ## Locked project card style
 
 Variant C, Layered Multi-Screen System, is locked.

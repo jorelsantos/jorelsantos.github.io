@@ -93,7 +93,9 @@ test.describe("desktop input", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
-    await expect(page.locator(".pill")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".intro .pill")).toBeFocused();
     await expect.poll(() => wordLift(page, "forward.")).toBeGreaterThan(0.5);
     await page.keyboard.press("Tab");
     await expect.poll(() => wordLift(page, "forward.")).toBe(0);
@@ -113,7 +115,13 @@ test.describe("desktop input", () => {
     await page.mouse.move(12, 90);
     await page.getByRole("tab", { name: "All" }).click();
     await page.mouse.move(12, 90);
-    await page.keyboard.press("Tab");
+    await page.locator("body").click({ position: { x: 8, y: 8 } });
+    for (let i = 0; i < 24; i++) {
+      if (await page.getByRole("tab", { name: "All" }).evaluate((el) => el === document.activeElement)) break;
+      await page.keyboard.press("Tab");
+    }
+    await expect(page.getByRole("tab", { name: "All" })).toBeFocused();
+    await page.keyboard.press("ArrowRight");
     await expect(products).toBeFocused();
     await expect.poll(() =>
       page.locator("#work-title > span").last().evaluate((el) => el.style.color.includes("--gold"))

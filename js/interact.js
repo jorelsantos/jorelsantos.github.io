@@ -180,7 +180,8 @@
         : previewPower(state, Number(i === index));
       const button = tabs[i];
       const base = button.matches('[aria-selected="true"]') ? 'var(--text)' : 'var(--muted)';
-      button.style.color = power ? tint(state.color, power, base) : '';
+      const label = button.dataset.filter === 'experiments' ? 'var(--light)' : state.color;
+      button.style.color = power ? tint(label, power, base) : '';
       button.style.backgroundColor = power ? tint(state.color, ink.wash * power, 'var(--card)') : '';
       if (!power) return;
       sum += power;
