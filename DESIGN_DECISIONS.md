@@ -38,7 +38,7 @@ Keep the three headline lines. Keep desktop and mobile clearance so the headline
 - Sky contours: 5.5 px banknote sky contours at 8.5 px/s and 50 percent opacity.
 - Contour clip: pixel-accurate 1,920 px rooftop silhouette mask.
 - Beacons: building-synced red aviation beacons.
-- Ground: Ground A crest, a 24-line Palmisano contour hill.
+- Ground: Rolling Hills. One continuous contour field runs from the tight Palmisano crest into Selected Work. Line spacing opens from the crest spacing to 13 CSS px over the first 390 px, then holds. Field alpha is `0.30 * 1.15` on accent lines and `0.055` less on fine lines, with no mid-page drop. The field fades to black before Photography. Lines ripple in place with two-layer motion and gentle scroll parallax. `prefers-reduced-motion` shows a still frame. There is no light sweep or crest sheen.
 
 ## Locked Selected Work structure
 
@@ -63,6 +63,8 @@ Do not reopen these unless Jor-El asks.
 
 - Military tracker radar and reticles
 - Ground B treeline mist and warm base lights
+- Ground A crest drawn apart from the Selected Work field
+- Rolling Hills mockup options Current, Switchbacks, Islands, Long Swell, Ravines, and Eddies
 - Scan beam
 - HUD pings
 - Cursor HUD

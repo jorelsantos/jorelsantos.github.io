@@ -14,11 +14,6 @@
   const IMG_W = 1920, IMG_H = 1080;
   const PLATE_W = 3840, PLATE_H = 2160;
 
-  // Ground A is locked. Ground B is a rejected option.
-  const ground = 'a';
-  // Include the park lights and the full feathered edge of the mist.
-  crest.canvas.style.height = '18%';
-
   // From 15% to 87% of the plate (y=162..940), clear of the hill.
   sky.canvas.style.height = '72%';
 
@@ -153,7 +148,7 @@
   }
 
   const waves = prepareField(IMG_W, 920, 5.5, 0.85);
-  let scale, left, right, mapField, workTop, workHeight, viewport, skyInk, skyRidgeInk;
+  let scale, left, workTop, viewport, skyInk, skyRidgeInk;
   function sizeCanvas(ctx, dpr) {
     const c = ctx.canvas;
     const rect = c.getBoundingClientRect();
@@ -169,33 +164,22 @@
     // Same cover transform and 40% bottom anchor as the unmodified <img>.
     scale = Math.max(frame.width / IMG_W, frame.height / IMG_H);
     left = (IMG_W - frame.width / scale) * .4;
-    right = left + frame.width / scale;
     // Preserve the headline fade and beacon visibility as the band grows
     // from 48% to 72% of the stage. Match site.css's mobile breakpoint.
     sky.canvas.style.maskImage = matchMedia('(max-width: 820px)').matches
       ? 'linear-gradient(transparent 8%, black 23.333%)'
       : 'radial-gradient(ellipse 49% 72% at top left, transparent 45%, black 80%)';
-    for (const ctx of [sky, crest]) {
-      const band = sizeCanvas(ctx, dpr);
-      ctx.translate(-left * scale, frame.bottom - band.top - IMG_H * scale);
-      ctx.scale(scale, scale);
-    }
+    const skyBand = sizeCanvas(sky, dpr);
+    sky.translate(-left * scale, frame.bottom - skyBand.top - IMG_H * scale);
+    sky.scale(scale, scale);
     skyInk = skyGradient('#2E6BFF2D', '#4A80FF3C');
     skyRidgeInk = skyGradient('#4A80FF34', '#7FB0FF44');
 
-    // Feather the animated lines directly behind the coordinate label.
     const label = document.querySelector('.coordinates').getBoundingClientRect();
-    const band = crest.canvas.getBoundingClientRect();
-    const cx = label.left - band.left + label.width / 2;
-    const cy = label.top - band.top + label.height / 2;
-    crest.canvas.style.maskImage = `radial-gradient(ellipse ${label.width * .85}px
-      ${label.height * 2.4}px at ${cx}px ${cy}px, #0003 65%, black)`;
-
-    const area = sizeCanvas(map, dpr);
+    const area = work.getBoundingClientRect();
     viewport = window.innerHeight;
     workTop = area.top + window.scrollY;
-    workHeight = area.height;
-    mapField = prepareField(Math.max(920, area.width), area.height, 9, 1.7);
+    living.resize(area, label, scale, left, viewport, dpr);
     render(true);
   }
 
@@ -207,85 +191,7 @@
       + 5 / (1 + Math.exp((1540 - x) / 55));
   });
 
-  const lamps = [
-    [63, 935, 1.3], [183, 927, 1.1], [274, 943, 1.6], [411, 932, 1.2],
-    [515, 918, 1.5], [552, 925, 1], [706, 940, 1.4], [864, 913, 1.2],
-    [965, 926, 1.7], [1108, 915, 1.3], [1239, 935, 1.1], [1301, 930, 1.5],
-    [1465, 943, 1.8], [1584, 917, 1.2], [1772, 927, 1.4], [1869, 938, 1.1]
-  ];
-
-  function nightAir(t) {
-    crest.save();
-    const mist = crest.createLinearGradient(0, 908, 0, 985);
-    mist.addColorStop(0, '#2E6BFF00');
-    mist.addColorStop(.54, '#2E6BFF');
-    mist.addColorStop(1, '#2E6BFF00');
-    crest.globalAlpha = .10 + .012 * Math.sin(t * .46);
-    crest.fillStyle = mist;
-    crest.fillRect(left, 908, right - left, 77);
-    for (let i = 0; i <= 5; i++) {
-      const x = i * 384 + 75 * Math.sin(t * .21 + i);
-      const y = 946 + 7 * Math.sin(t * .32 + i * 2);
-      crest.save();
-      crest.translate(x, y);
-      crest.scale(355, 32);
-      const haze = crest.createRadialGradient(0, 0, 0, 0, 0, 1);
-      haze.addColorStop(0, '#4A80FF');
-      haze.addColorStop(1, '#4A80FF00');
-      crest.fillStyle = haze;
-      crest.globalAlpha = .055 + .02 * Math.sin(t * .57 + i * 2);
-      crest.fillRect(-1, -1, 2, 2);
-      crest.restore();
-    }
-    lamps.forEach(([x, y, r], i) => {
-      if (x < left - 10 || x > right + 10) return;
-      const shimmer = .64 + .22 * Math.sin(t * (1.3 + i * .047) + 2.4 * i)
-        + .09 * Math.sin(t * 3.1 + i);
-      const halo = crest.createRadialGradient(x, y, 0, x, y, 5 * r);
-      halo.addColorStop(0, '#F09C3099');
-      halo.addColorStop(1, '#F09C3000');
-      crest.globalAlpha = shimmer;
-      crest.fillStyle = halo;
-      crest.fillRect(x - 10, y - 10, 20, 20);
-      crest.fillStyle = i % 3 ? '#F7E2C4' : '#F09C30';
-      crest.beginPath();
-      crest.arc(x, y, r, 0, TAU);
-      crest.fill();
-    });
-    crest.restore();
-  }
-
-  function terrain(t) {
-    crest.clearRect(0, 0, IMG_W, IMG_H);
-    if (ground === 'b') nightAir(t);
-    const wave = (t * 60 + 1180) % (IMG_W + 800) - 400;
-    const sheen = crest.createLinearGradient(wave - 400, 0, wave + 400, 0);
-    sheen.addColorStop(0, '#4A80FF00');
-    sheen.addColorStop(.5, '#8FC2FF');
-    sheen.addColorStop(1, '#4A80FF00');
-    const start = Math.max(0, Math.floor(left / 4) * 4);
-    for (let i = 0; i < 24; i++) {
-      crest.beginPath();
-      for (let x = start; x <= right + 4; x += 4) {
-        const y = ridge[x / 4] + i * 3.8
-          + (2.2 + i * .19) * Math.sin(x * .021 - t * .55 + i * .19)
-          + 1.65 * Math.sin(x * .043 + t * .38 + i * .32)
-          + .85 * Math.cos(x * .072 - t * .23);
-        if (x === start) crest.moveTo(x, y);
-        else crest.lineTo(x, y);
-      }
-      crest.lineWidth = i % 4 ? .85 : 1.35;
-      crest.globalAlpha = .78 * (1 - i / 24) ** 1.25;
-      crest.strokeStyle = i % 4 ? '#4A80FF' : '#7FB0FF';
-      crest.stroke();
-      if (i < 8) {
-        crest.strokeStyle = sheen;
-        crest.globalAlpha = .52 * (1 - i / 8);
-        crest.stroke();
-      }
-    }
-    crest.globalAlpha = 1;
-  }
+  const living = window.createGround(map, crest.canvas, ridge);
 
   // A 60ms rise and 80ms peak, then an exponential tail down to black.
   function flash(age) {
@@ -351,13 +257,8 @@
       drift(sky, waves, 8.5 * seconds, lift, skyInk, skyRidgeInk, Math.max(0.75, 0.65 / scale));
       sky.restore();
       blink(seconds);
-      terrain(seconds);
     }
-    if (all || scroll + viewport > workTop) {
-      const offset = reduced.matches ? 0 : Math.min(80, Math.max(-80, (scroll - workTop) * .07));
-      map.clearRect(0, 0, mapField.width, workHeight);
-      drift(map, mapField, 7.5 * seconds, offset, '#2E6BFF29', '#4A80FF34', .75);
-    }
+    living.draw(seconds, scroll - workTop, reduced.matches);
   }
 
   function schedule() {
@@ -386,7 +287,7 @@
 
   // The capture driver supplies exact times, independent of PNG encoding speed.
   window.__setGround = () => {
-    terrain(seconds);
+    living.draw(seconds, window.scrollY - workTop, reduced.matches);
   };
   window.__renderFrame = time => {
     manual = true;
@@ -401,6 +302,14 @@
   document.addEventListener('visibilitychange', resetClock);
   reduced.addEventListener('change', resetClock);
   window.addEventListener('resize', resize);
+  let scrollDraw = 0;
+  window.addEventListener('scroll', () => {
+    if (scrollDraw) return;
+    scrollDraw = requestAnimationFrame(() => {
+      scrollDraw = 0;
+      living.draw(seconds, window.scrollY - workTop, reduced.matches);
+    });
+  }, { passive: true });
   const observer = new ResizeObserver(resize);
   observer.observe(hero);
   observer.observe(work);
