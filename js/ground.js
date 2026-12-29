@@ -1,13 +1,9 @@
 (() => {
   'use strict';
 
-  // Distances are CSS pixels. Brightness B is baked in: no mid-page drop.
-  const design = { gap: 13, open: 390, every: 5, peak: .30, scroll: .045, fade: 560 };
+  const { ground: design, plate, ease } = window.motionSettings;
+  const { crest: summitStyle, swell, modulation, roll } = design;
   const { sin, cos, min, max } = Math;
-  function ease(x) {
-    x = min(1, max(0, x));
-    return x * x * (3 - 2 * x);
-  }
 
   window.createGround = (ctx, crest, ridge) => {
     const canvas = ctx.canvas;
@@ -28,7 +24,7 @@
       viewport = view;
       scale = plateScale;
       left = plateLeft;
-      unit = min(1, max(.64, width / 960));
+      unit = min(1, max(design.minUnit, width / design.fullWidth));
       step = 6 * unit;
       firstY = -Math.ceil(134 * scale);
       band = min(Math.floor(height - firstY), viewport + margin * 2);
@@ -41,75 +37,76 @@
 
       labelX = label.left - area.left + label.width / 2;
       labelY = label.top - area.top + label.height / 2;
-      labelW = label.width * .85;
-      labelH = label.height * 2.4;
+      labelW = label.width * design.label.width;
+      labelH = label.height * design.label.height;
       labelMask = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      labelMask.addColorStop(.65, '#000c');
-      labelMask.addColorStop(1, '#0000');
-      crestInk = ctx.createLinearGradient(0, -65 * scale, 0, 0);
-      crestInk.addColorStop(0, '#4A80FF');
-      crestInk.addColorStop(1, '#2E6BFF');
-      crestAccent = ctx.createLinearGradient(0, -65 * scale, 0, 0);
-      crestAccent.addColorStop(0, '#7FB0FF');
-      crestAccent.addColorStop(1, '#4A80FF');
+      for (const [stop, color] of design.label.stops) labelMask.addColorStop(stop, color);
+      crestInk = ctx.createLinearGradient(0, -summitStyle.gradient * scale, 0, 0);
+      crestInk.addColorStop(0, design.accent);
+      crestInk.addColorStop(1, design.ink);
+      crestAccent = ctx.createLinearGradient(0, -summitStyle.gradient * scale, 0, 0);
+      crestAccent.addColorStop(0, design.light);
+      crestAccent.addColorStop(1, design.accent);
 
-      fadeStart = height - min(design.fade, height * .46);
-      endMask = ctx.createLinearGradient(0, fadeStart, 0, height - 48);
-      endMask.addColorStop(0, '#0000');
-      endMask.addColorStop(.28, '#0003');
-      endMask.addColorStop(.76, '#000d');
-      endMask.addColorStop(1, '#000');
+      fadeStart = height - min(design.fade, height * design.fadeLimit);
+      endMask = ctx.createLinearGradient(0, fadeStart, 0, height - design.fadeEnd);
+      for (const [stop, color] of design.fadeStops) endMask.addColorStop(stop, color);
 
       rows = [];
-      const tight = 3.8 * scale;
-      for (let y = -90 * scale; y < height + 250;) {
+      const tight = design.tight * scale;
+      for (let y = -design.ridgeInset * scale; y < height + 250;) {
         rows.push(y);
         y += tight + (design.gap - tight) * ease(y / design.open);
       }
     }
 
+    function wave([amplitude, xRate, yRate, speed], u, v) {
+      return amplitude * sin(xRate * u + yRate * v + speed * time);
+    }
+
     function relief(x, y, index) {
-      const u = x / unit, v = y / unit, t = time;
-      const ripple = index ? .65 * sin(.017*u + .011*v - .21*t)
-        : 1.05 * sin(.023*u - .013*v + .57*t);
-      return 25 * sin(.013*u + .006*v + .54*sin(.33*t + .005*u))
-        + 13 * sin(.022*u - .009*v - .31*t) + 5 * cos(.039*u + .013*v + .42*t) + ripple;
+      const u = x / unit, v = y / unit;
+      const ripple = wave(index ? design.accentRipple : design.fineRipple, u, v);
+      const bend = modulation[0] * sin(modulation[1] * time + modulation[2] * u);
+      return swell[0] * sin(swell[1] * u + swell[2] * v + bend)
+        + wave(design.wave, u, v) + roll[0] * cos(roll[1] * u + roll[2] * v + roll[3] * time) + ripple;
     }
 
     function point(path, x, y, index, start) {
-      const amount = ease((y + 14) / 215 / unit);
+      const amount = ease((y + design.reliefStart) / design.reliefRamp / unit);
       const dy = relief(x, y, index) * unit;
-      const z = y + amount * dy + shift * ease(y / 490);
+      const z = y + amount * dy + shift * ease(y / design.scrollRamp);
       if (start) path.moveTo(x, z);
       else path.lineTo(x, z);
     }
 
     function stroke(path, index) {
-      ctx.globalAlpha = design.peak * 1.15 - (index ? 0 : .055);
-      ctx.lineWidth = index ? 1.05 : .8;
-      ctx.strokeStyle = index ? '#4A80FF' : '#2E6BFF';
+      ctx.globalAlpha = design.peak * design.gain - (index ? 0 : design.fineDrop);
+      ctx.lineWidth = index ? design.accentWidth : design.fineWidth;
+      ctx.strokeStyle = index ? design.accent : design.ink;
       ctx.stroke(path);
     }
 
     function contour(i, y, path) {
-      const summit = i < 24;
-      const index = summit ? i % 4 === 0 : i % design.every === 0;
-      const mix = ease(y / (175 * unit));
-      const phase = summit ? i : 23 + 6 * (1 - Math.exp((23 - i) / 6));
-      const dx = summit ? 4 * scale : step;
+      const { rows, every, blend, tail, first, second, third, growth } = summitStyle;
+      const summit = i < rows;
+      const index = summit ? i % every === 0 : i % design.every === 0;
+      const mix = ease(y / (blend * unit));
+      const phase = summit ? i : rows - 1 + tail * (1 - Math.exp((rows - 1 - i) / tail));
+      const dx = summit ? plate.sample * scale : step;
       const extra = 16;
-      const start = summit ? (Math.floor(left / 4) * 4 - left) * scale : -extra;
+      const start = summit ? (Math.floor(left / plate.sample) * plate.sample - left) * scale : -extra;
       if (summit) ctx.beginPath();
       for (let sample = start; ;) {
         let x = sample, z = y;
         if (mix < 1) {
           const px = left + x / scale;
-          const k = min(ridge.length - 2, max(0, Math.floor(px / 4)));
-          const base = ridge[k] + (ridge[k+1] - ridge[k]) * min(1, max(0, px / 4 - k));
-          z += scale * (1 - mix) * (base - 990
-            + (2.2 + phase * .19) * sin(px * .021 - time * .55 + phase * .19)
-            + 1.65 * sin(px * .043 + time * .38 + phase * .32)
-            + .85 * cos(px * .072 - time * .23));
+          const k = min(ridge.length - 2, max(0, Math.floor(px / plate.sample)));
+          const base = ridge[k] + (ridge[k+1] - ridge[k]) * min(1, max(0, px / plate.sample - k));
+          z += scale * (1 - mix) * (base - (plate.height - design.ridgeInset)
+            + (first[0] + phase * growth) * sin(px * first[1] + time * first[2] + phase * first[3])
+            + second[0] * sin(px * second[1] + time * second[2] + phase * second[3])
+            + third[0] * cos(px * third[1] + time * third[2]));
         }
         if (summit) {
           if (sample === start) ctx.moveTo(x, z);
@@ -117,14 +114,15 @@
         } else {
           point(path, x, z, index, sample === start);
         }
-        if (sample >= width + (summit ? 4 * scale : extra)) break;
+        if (sample >= width + (summit ? plate.sample * scale : extra)) break;
         sample += dx;
       }
       if (summit) {
-        const fall = (1 - i / 24) ** 1.65;
-        const floor = design.peak * 1.15 - (index ? 0 : .055);
-        ctx.globalAlpha = floor + (.78 - floor) * fall;
-        ctx.lineWidth = (index ? 1.35 : .85) * scale * (1-i/24) + (index ? 1.05 : .8) * i/24;
+        const fall = (1 - i / rows) ** summitStyle.fall;
+        const floor = design.peak * design.gain - (index ? 0 : design.fineDrop);
+        ctx.globalAlpha = floor + (summitStyle.alpha - floor) * fall;
+        ctx.lineWidth = (index ? summitStyle.accentWidth : summitStyle.fineWidth) * scale * (1 - i / rows)
+          + (index ? design.accentWidth : design.fineWidth) * i / rows;
         ctx.strokeStyle = index ? crestAccent : crestInk;
         ctx.stroke();
       }
@@ -138,7 +136,7 @@
         canvas.style.transform = 'translateY(' + origin + 'px)';
       }
       time = still ? 0 : seconds;
-      shift = still ? 0 : (scroll + 250) * design.scroll;
+      shift = still ? 0 : (scroll + design.scrollStart) * design.scroll;
       ctx.clearRect(0, 0, width, band);
       ctx.save();
       ctx.translate(0, -top);
@@ -146,7 +144,7 @@
       const index = new Path2D();
       for (let i = 0; i < rows.length; i++) {
         const y = rows[i];
-        const projected = y + shift * ease(y / 490);
+        const projected = y + shift * ease(y / design.scrollRamp);
         if (projected < top - 145) continue;
         if (projected > top + band + 145) break;
         contour(i, y, i % design.every === 0 ? index : fine);
