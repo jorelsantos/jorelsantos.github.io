@@ -296,4 +296,12 @@
       if (workWord) categoryInk(p, active('category-ink') && visible(inkBox));
     }
   };
+
+  window.addEventListener('keydown', event => {
+    if (event.key !== 'Home' || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target;
+    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"], dialog[open]')) return;
+    event.preventDefault();
+    window.scrollTo(0, 0);
+  });
 })();
