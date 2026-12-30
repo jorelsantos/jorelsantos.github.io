@@ -1,7 +1,6 @@
 const tabs = document.querySelectorAll(".filters [data-filter]");
-const cards = document.querySelectorAll(".grid .card");
-const empty = document.querySelector(".empty");
-const count = document.querySelector("[data-count]");
+const cards = document.querySelectorAll(".work-lists .card");
+const collections = document.querySelectorAll(".work-lists > section");
 
 function setTabStop(target) {
   tabs.forEach((tab) => {
@@ -10,18 +9,13 @@ function setTabStop(target) {
 }
 
 function applyFilter(filter) {
-  let visible = 0;
   cards.forEach((card) => {
     const category = card.getAttribute("data-category");
-    const show = filter === "all" || category === filter;
-    card.hidden = !show;
-    if (show) visible += 1;
+    card.hidden = !(filter === "all" || category === filter);
   });
-  if (empty) empty.hidden = visible !== 0;
-  if (count) {
-    const label = visible === 1 ? "PROJECT" : "PROJECTS";
-    count.textContent = String(visible).padStart(2, "0") + " " + label;
-  }
+  collections.forEach((section) => {
+    section.hidden = section.querySelectorAll(".card:not([hidden])").length === 0;
+  });
   tabs.forEach((tab) => {
     const on = tab.getAttribute("data-filter") === filter;
     tab.setAttribute("aria-selected", on ? "true" : "false");
@@ -44,3 +38,17 @@ tabs.forEach((tab, index) => {
 });
 
 applyFilter("all");
+
+document.querySelectorAll(".read[aria-controls]").forEach((button) => {
+  const dialog = document.getElementById(button.getAttribute("aria-controls"));
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const close = dialog.querySelector("button");
+  button.addEventListener("click", () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  close?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    button.focus({ preventScroll: true });
+  });
+});

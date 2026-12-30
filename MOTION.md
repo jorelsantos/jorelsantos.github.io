@@ -28,7 +28,7 @@ Compare `proof/interactions/chromium-desktop-1440x900-reading-curve.png`, `proof
 
 Hover, Tab to, arrow to, or tap a filter. Apply `categoryInk.colors` to Work and the filter wash. All uses text white, Products gold, Experiments blue, and Stories light blue. The highlighted Experiments label uses `#7FB0FF` at 7.22:1. Use `wash` 13% on the button and `lines` for three contours within 17 px below Work. Crossfade with `enter` 0.23, `exit` 0.35, and tap `hold` 1.25. Reduced motion skips previews.
 
-Never filter on preview. Arrow keys move focus between tabs and leave the selected filter unchanged. Verify hover and focus leave the count unchanged. Click, tap, or press Enter or Space and check that only matching cards remain.
+Never filter on preview. Arrow keys move focus between tabs and leave the selected filter unchanged. Verify hover and focus do not change which cards are visible. Click, tap, or press Enter or Space and check that only matching cards remain in Featured and Additional Work.
 
 Compare `proof/interactions/chromium-desktop-1440x900-category-ink.png`, `proof/interactions/chromium-mobile-390x844-category-ink.png`, and `proof/interactions/chromium-desktop-1440x900-motion.mp4`.
 

@@ -109,8 +109,7 @@ test.describe("desktop input", () => {
     await expect.poll(() =>
       page.locator("#work-title > span").last().evaluate((el) => el.style.color.includes("--gold"))
     ).toBeTruthy();
-    await expect(page.locator("[data-count]")).toHaveText("09 PROJECTS");
-    await expect(page.locator(".grid .card:visible")).toHaveCount(9);
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(7);
 
     await page.mouse.move(12, 90);
     await page.getByRole("tab", { name: "All" }).click();
@@ -126,17 +125,19 @@ test.describe("desktop input", () => {
     await expect.poll(() =>
       page.locator("#work-title > span").last().evaluate((el) => el.style.color.includes("--gold"))
     ).toBeTruthy();
-    await expect(page.locator("[data-count]")).toHaveText("09 PROJECTS");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(7);
 
     await products.click();
-    await expect(page.locator(".grid .card:visible")).toHaveCount(4);
-    await expect(page.locator("[data-count]")).toHaveText("04 PROJECTS");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
+    await expect(page.locator(".featured .card:visible h3")).toHaveText(["SOS:BIO (Data TA)"]);
+    await expect(page.locator(".additional .card:visible h3")).toHaveText(["Spiffy", "Vinland"]);
 
     await page.getByRole("tab", { name: "All" }).click();
     await page.getByRole("tab", { name: "Experiments" }).focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator(".grid .card:visible")).toHaveCount(3);
-    await expect(page.locator("[data-count]")).toHaveText("03 PROJECTS");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
+    await expect(page.locator(".featured .card:visible h3")).toHaveText(["MISO ML Forecast"]);
+    await expect(page.locator(".additional .card:visible h3")).toHaveText(["Know Ball", "Noiseful"]);
     expect(await headingText(page)).toEqual({ h1: HEADLINE, work: WORK_TITLE, breaks: 2 });
   });
 
@@ -199,7 +200,7 @@ test.describe("reduced motion", () => {
     await page.waitForTimeout(120);
     expect(await page.locator("#work-title > span").last().evaluate((el) => el.style.color)).toBe("");
     await page.getByRole("tab", { name: "Products" }).click();
-    await expect(page.locator(".grid .card:visible")).toHaveCount(4);
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
     expect(await headingText(page)).toEqual({ h1: HEADLINE, work: WORK_TITLE, breaks: 2 });
   });
 });
@@ -217,8 +218,9 @@ test.describe("touch", () => {
     await page.locator(".filters").scrollIntoViewIfNeeded();
     const products = page.getByRole("tab", { name: "Products" });
     await products.tap();
-    await expect(page.locator(".grid .card:visible")).toHaveCount(4);
-    await expect(page.locator("[data-count]")).toHaveText("04 PROJECTS");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
+    await expect(page.locator(".featured .card:visible h3")).toHaveText(["SOS:BIO (Data TA)"]);
+    await expect(page.locator(".additional .card:visible h3")).toHaveText(["Spiffy", "Vinland"]);
     expect(await headingText(page)).toEqual({ h1: HEADLINE, work: WORK_TITLE, breaks: 2 });
   });
 
