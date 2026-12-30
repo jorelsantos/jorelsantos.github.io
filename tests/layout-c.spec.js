@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-const FEATURED = ["SOS:BIO (Data TA)", "MISO ML Forecast", "FRIENDS Fall Break"];
+const FEATURED = ["Data TA", "MISO ML Forecast", "FRIENDS Fall Break"];
 const ADDITIONAL = ["Spiffy", "Vinland", "Know Ball", "Noiseful"];
 const DESCRIPTIONS = {
   Spiffy:
@@ -92,9 +92,31 @@ test.describe("layout C project list", () => {
     await expect(page.locator("#additional-title")).toBeHidden();
 
     await page.getByRole("tab", { name: "Products" }).click();
-    await expect(page.locator(".featured .card:visible h3")).toHaveText(["SOS:BIO (Data TA)"]);
+    await expect(page.locator(".featured .card:visible h3")).toHaveText(["Data TA"]);
     await expect(page.locator(".additional")).toBeVisible();
     await expect(page.locator(".additional .card:visible h3")).toHaveText(["Spiffy", "Vinland"]);
+  });
+
+  test("Featured card and dialog read Data TA", async ({ page }) => {
+    await ready(page);
+    const card = page.locator(".featured .card").first();
+    await expect(card.locator("h3")).toHaveText("Data TA");
+    await expect(page.getByText("SOS:BIO", { exact: false })).toHaveCount(0);
+    const opener = page.getByRole("button", { name: "View project for Data TA" });
+    await opener.scrollIntoViewIfNeeded();
+    await opener.click();
+    const dialog = page.locator("#project-sosbio");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: "Data TA" })).toBeVisible();
+    await expect(dialog).toContainText("Research discovery knowledge graph. Instructors find datasets through the papers that cite them.");
+    await expect(page.locator('img[src="assets/cards/sos-bio/screen-1.webp"]')).toHaveAttribute(
+      "alt",
+      "Data TA search landing with 12,221 studies, 98,626 publications, and 199,136+ citation links"
+    );
+    await expect(page.locator('img[src="assets/cards/sos-bio/screen-2.webp"]')).toHaveAttribute(
+      "alt",
+      "Data TA Pre-Kindergarten NCEDL dataset detail page cited by 77+ papers"
+    );
   });
 
   test("Photography and About still render", async ({ page }) => {
