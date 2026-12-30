@@ -52,7 +52,7 @@ test.describe("desktop design review", () => {
 
   test("Spiffy text matches the approved sentence", async ({ page }) => {
     await ready(page);
-    await expect(page.locator('.grid .card:has(h3:text("Spiffy (Grokathon)")) .caption > p').first()).toHaveText(SPIFFY);
+    await expect(page.locator('.additional .card:has(h3:text("Spiffy")) .summary')).toHaveText(SPIFFY);
     await expect(page.getByRole("link", { name: "Live demo of Spiffy" })).toHaveAttribute("href", "https://spiffy-v1.onrender.com");
     await expect(page.getByRole("link", { name: "GitHub for Spiffy" })).toHaveAttribute("href", "https://github.com/jorelsantos/grokathon");
     await expect(page.getByRole("link", { name: "Play Know Ball" })).toHaveAttribute("href", "https://knowball.apps.grok.bot");
@@ -65,7 +65,7 @@ test.describe("desktop design review", () => {
   test("project screenshots open the viewer and Close restores focus", async ({ page }) => {
     await ready(page);
     const screens = page.locator("button.screen");
-    await expect(screens).toHaveCount(await page.locator(".grid .screen").count());
+    await expect(screens).toHaveCount(await page.locator(".work-lists .screen").count());
 
     const opener = page.locator("button.spiffy-ops");
     await opener.scrollIntoViewIfNeeded();
@@ -105,21 +105,21 @@ test.describe("desktop design review", () => {
     await expect(products).toBeFocused();
     await expect(all).toHaveAttribute("aria-selected", "true");
     await expect(products).toHaveAttribute("aria-selected", "false");
-    await expect(page.locator("[data-count]")).toHaveText("09 PROJECTS");
-    await expect(page.locator(".grid .card:visible")).toHaveCount(9);
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(7);
 
     await page.keyboard.press("Enter");
     await expect(products).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("[data-count]")).toHaveText("04 PROJECTS");
-    await expect(page.locator("[data-count]")).toHaveAttribute("aria-live", "polite");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
 
     await page.keyboard.press("ArrowRight");
     await expect(experiments).toBeFocused();
     await expect(products).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("[data-count]")).toHaveText("04 PROJECTS");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
     await page.keyboard.press(" ");
     await expect(experiments).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("[data-count]")).toHaveText("03 PROJECTS");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
+    await expect(page.locator(".featured .card:visible h3")).toHaveText(["MISO ML Forecast"]);
+    await expect(page.locator(".additional .card:visible h3")).toHaveText(["Know Ball", "Noiseful"]);
   });
 
   test("highlighted Experiments label uses light blue", async ({ page }) => {
@@ -128,7 +128,7 @@ test.describe("desktop design review", () => {
     await experiments.scrollIntoViewIfNeeded();
     await experiments.hover();
     await expect.poll(() => experiments.evaluate((el) => el.style.color.includes("--light") || el.style.color.includes("7FB0FF") || el.style.color.includes("127, 176, 255"))).toBeTruthy();
-    await expect(page.locator("[data-count]")).toHaveText("09 PROJECTS");
+    await expect(page.locator(".work-lists .card:visible")).toHaveCount(7);
   });
 
   test("gallery starts with 02.jpg and has nine photos", async ({ page }) => {
@@ -146,7 +146,7 @@ test.describe("desktop design review", () => {
       "assets/photos/web/08.jpg",
       "assets/photos/web/09.jpg",
     ]);
-    await expect(page.locator('.grid .card:has(h3:text("Metro Manila Photography")) a')).toHaveAttribute("href", "#photography");
+    await expect(page.locator("#work").getByText("Metro Manila Photography")).toHaveCount(0);
   });
 
   test("ground is black before Photography", async ({ page }) => {
@@ -176,7 +176,7 @@ test.describe("phone design review", () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     expect(overflow).toBeFalsy();
     await page.locator("#work").scrollIntoViewIfNeeded();
-    const heights = await page.locator(".caption .links a").evaluateAll((links) =>
+    const heights = await page.locator(".work-lists .links a").evaluateAll((links) =>
       links.map((link) => link.getBoundingClientRect().height)
     );
     expect(heights.length).toBeGreaterThan(0);

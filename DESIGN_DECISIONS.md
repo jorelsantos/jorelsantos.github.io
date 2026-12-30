@@ -43,10 +43,14 @@ Keep the three headline lines. Keep desktop and mobile clearance so the headline
 
 ## Locked Selected Work structure
 
-Option 2 is locked.
+Jor-El approved layout C, Project list, on 2026-12-30. It is the default Selected Work layout. No `?layout` query is required.
 
-- One filterable grid.
-- MECE tabs: `All` · `Products` · `Experiments` · `Stories`.
+- `Featured` shows three compact cards on desktop, with no descriptions: `SOS:BIO (Data TA)`, `MISO ML Forecast`, `FRIENDS Fall Break`.
+- `Additional Work` shows full-width stacked rows with descriptions, in this order: `Spiffy`, `Vinland`, `Know Ball`, `Noiseful`. No dates.
+- Filter tabs stay: `All` · `Products` · `Experiments` · `Stories`. They hide and show cards in both groups. If a group has no matching projects, its title hides too.
+- There is no project count beside the tabs, and no count next to `Featured` or `Additional Work`.
+- Each project has a `View project` button. It opens a dialog with the project title, description, and any status note. Close and Escape dismiss the dialog. Focus returns to the button.
+- Reel 2 Meal and the Metro Manila project card are not in Selected Work. Photography, its gallery, and About stay as they were.
 - Full-color Photography gallery band below Selected Work.
 
 ## Design review, 2026-12-29
@@ -57,7 +61,7 @@ Jor-El approved these fixes on top of the locked Milestone 1 layout.
 - About sits between Photography and the footer. It uses his live-site bio, with linked email and LinkedIn. The footer email stays.
 - Spiffy copy is `Built in 48 hours at Grokathon: an Ann Arbor cleanup service with customer intake, a live tracker, an ops board, and Grok-powered dispatch. I designed the user flows for both customers and the business.`
 - Every project screenshot opens in the image viewer by click, tap, or keyboard. Layered card layouts stay unchanged. The viewer has a visible Close button and returns focus to the opener.
-- The project count sits beside the filters and uses `aria-live`. Left and Right arrows move focus between filter tabs. Enter or Space selects. Category Ink previews stay separate from selection.
+- Left and Right arrows move focus between filter tabs. Enter or Space selects. Category Ink previews stay separate from selection. The later layout C change removed the project count.
 - Project links are short underlined labels: Live demo, GitHub, and Play. URLs stay the same. Phone tap height is about 44 px.
 - The Metro Manila card links to Photography. Gallery order is 02, 01, then 03 to 09.
 - The back-to-top arrow sits in the footer. The gap above Photography is shorter, and the ground stays fully black before that band.
