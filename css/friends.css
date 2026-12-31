@@ -1,0 +1,87 @@
+body.friends-open > :not(.friends-story) { display: none; }
+
+.friends-story {
+  --inset: clamp(20px, 4.44vw, 80px);
+  --measure: 31em;
+  display: block;
+  width: min(100%, 1520px);
+  margin-inline: auto;
+  padding: 0 var(--inset) 96px;
+  color: var(--text);
+}
+.friends-story .tag::before { background: var(--light); }
+.friends-story .story-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--ground);
+}
+.friends-story .pill {
+  margin: 0;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--text);
+  font: 510 14px/1.2 var(--sans);
+  cursor: pointer;
+}
+.friends-story .pill span { line-height: 1; }
+.friends-story :focus-visible { outline: 2px solid var(--light); outline-offset: 4px; }
+.friends-story .story-content {
+  max-width: 1056px;
+  margin-inline: auto;
+}
+#friends-title {
+  margin: 0 0 0 -.045em;
+  white-space: normal;
+  font-weight: 545;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  font-size: clamp(40px, 6vw, 86px);
+  text-align: center;
+  margin-block: clamp(32px, 3.3vw, 56px) clamp(28px, 2.8vw, 44px);
+}
+.friends-story video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--ground);
+  border-radius: 16px;
+  scroll-margin-top: 110px;
+}
+.friends-story figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font: 450 13px/1.6 var(--mono);
+  text-wrap: balance;
+  text-align: center;
+}
+.friends-story .essay {
+  max-width: var(--measure);
+  margin-inline: auto;
+  margin-top: 48px;
+  font: 400 19px/1.68 var(--sans);
+  letter-spacing: -.008em;
+  color: color-mix(in srgb, var(--text) 90%, var(--muted));
+}
+.friends-story .essay p + p { margin-top: 1.35em; }
+
+@media (max-width: 680px) {
+  .friends-story { padding-inline: 0; padding-bottom: 48px; }
+  .friends-story .story-bar { padding-block: 12px; padding-inline: var(--inset); }
+  .friends-story .story-column, .friends-story figcaption { padding-inline: var(--inset); }
+  .friends-story .pill { font-size: 13px; padding-inline: 13px; gap: 8px; }
+  .friends-story .tag { font-size: 10px; }
+  .friends-story figcaption { font-size: 11.5px; margin-top: 12px; }
+  #friends-title { margin-inline: 0; font-size: 10vw; }
+  .friends-story video { border-radius: 0; outline-offset: -3px; }
+  .friends-story .essay { margin-top: 32px; font-size: 18px; line-height: 1.65; }
+  .friends-story .essay p + p { margin-top: 1.15em; }
+}

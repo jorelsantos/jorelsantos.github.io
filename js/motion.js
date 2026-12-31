@@ -146,6 +146,11 @@
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const frame = stage.getBoundingClientRect();
+    // A full-page story hides the portfolio. Resume on its next observed resize.
+    if (!frame.width) {
+      workBottom = 0;
+      return;
+    }
     // Same cover transform and 40% bottom anchor as the unmodified <img>.
     scale = Math.max(frame.width / IMG_W, frame.height / IMG_H);
     left = (IMG_W - frame.width / scale) * field.anchor;

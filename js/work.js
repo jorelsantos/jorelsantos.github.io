@@ -1,3 +1,5 @@
+import { prepareStory } from "./friends.js";
+
 const tabs = document.querySelectorAll(".filters [data-filter]");
 const cards = document.querySelectorAll(".work-lists .card");
 const collections = document.querySelectorAll(".work-lists > section");
@@ -52,3 +54,9 @@ document.querySelectorAll(".read[aria-controls]").forEach((button) => {
     button.focus({ preventScroll: true });
   });
 });
+
+const friendsButton = document.querySelector('[aria-label="View project for FRIENDS Fall Break"]');
+if (friendsButton) {
+  const open = prepareStory(friendsButton);
+  friendsButton.addEventListener("click", () => open());
+}

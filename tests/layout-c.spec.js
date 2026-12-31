@@ -73,14 +73,6 @@ test.describe("layout C project list", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
-
-    const friends = page.getByRole("button", { name: "View project for FRIENDS Fall Break" });
-    await friends.click();
-    await expect(page.locator("#project-friends")).toContainText("VIDEO · making-of voiceover cut pending");
-    await expect(page.locator("#project-friends")).toContainText(
-      "Narrated making-of video and workflow write-up from a 1,648-file Fall Break edit."
-    );
-    await page.keyboard.press("Escape");
   });
 
   test("filters hide and show cards in both groups and hide an empty group title", async ({ page }) => {
