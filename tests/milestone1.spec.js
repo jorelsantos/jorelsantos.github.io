@@ -115,7 +115,7 @@ for (const viewport of viewports) {
       await expect(page.locator('.additional .card:has(h3:text("Noiseful")) .badge')).toHaveCount(0);
       await expect(page.locator('.featured .card:has(h3:text("SOS:BIO (Data TA)")) .slot')).toHaveCount(0);
       await expect(page.locator('.additional .card:has(h3:text("Noiseful")) .slot')).toHaveCount(0);
-      await expect(page.locator("#project-friends")).toContainText("VIDEO · making-of voiceover cut pending");
+      await expect(page.locator("#project-friends")).toHaveCount(0);
       await expect(page.locator("#project-sosbio")).toContainText("Research discovery knowledge graph. Instructors find datasets through the papers that cite them.");
       await expect(page.locator("#project-vinland")).toContainText("Private beta. Opening design later.");
       await expect(page.locator('.featured .card:has(h3:text("SOS:BIO (Data TA)")) img')).toHaveCount(2);
