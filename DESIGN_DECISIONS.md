@@ -49,7 +49,8 @@ Jor-El approved layout C, Project list, on 2026-12-30. It is the default Selecte
 - `Additional Work` shows full-width stacked rows with descriptions, in this order: `Spiffy`, `Vinland`, `Know Ball`, `Noiseful`. No dates.
 - Filter tabs stay: `All` · `Products` · `Experiments` · `Stories`. They hide and show cards in both groups. If a group has no matching projects, its title hides too.
 - There is no project count beside the tabs, and no count next to `Featured` or `Additional Work`.
-- Each project has a `View project` button. It opens a dialog with the project title, description, and any status note. Close and Escape dismiss the dialog. Focus returns to the button.
+- Each project except FRIENDS Fall Break has a `View project` button. It opens a dialog with the project title, description, and any status note. Close and Escape dismiss the dialog. Focus returns to the button.
+- FRIENDS Fall Break `View project` opens the full-page write-up. Jor-El approved variation B on 2026-12-31. No `?writeup` query is required. The shareable URL is `#friends-fall-break`. That hash fits this static GitHub Pages site: one `index.html`, existing hash navigation, no rewrite rule, and a direct open still shows the write-up. Back and the browser back button return to Selected Work at the FRIENDS card. The video uses the committed 720p file, poster, native controls, `preload="none"`, and `playsinline`. There is no autoplay.
 - Reel 2 Meal and the Metro Manila project card are not in Selected Work. Photography, its gallery, and About stay as they were.
 - Full-color Photography gallery band below Selected Work.
 
