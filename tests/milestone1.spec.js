@@ -5,7 +5,7 @@ const viewports = [
   { name: "mobile", width: 390, height: 844 },
 ];
 
-const featured = ["SOS:BIO (Data TA)", "MISO ML Forecast", "FRIENDS Fall Break"];
+const featured = ["Data TA", "MISO ML Forecast", "FRIENDS Fall Break"];
 const additional = ["Spiffy", "Vinland", "Know Ball", "Noiseful"];
 
 for (const viewport of viewports) {
@@ -68,7 +68,7 @@ for (const viewport of viewports) {
 
       await page.getByRole("tab", { name: "Products" }).click();
       await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
-      await expect(page.locator(".featured .card:visible h3")).toHaveText(["SOS:BIO (Data TA)"]);
+      await expect(page.locator(".featured .card:visible h3")).toHaveText(["Data TA"]);
       await expect(page.locator(".additional .card:visible h3")).toHaveText(["Spiffy", "Vinland"]);
 
       await page.getByRole("tab", { name: "Experiments" }).click();
@@ -111,14 +111,14 @@ for (const viewport of viewports) {
       expect(await page.content()).not.toContain("Example");
       await expect(page.getByText("Capture pending", { exact: true })).toHaveCount(0);
       await expect(page.getByText("Polish & capture pending", { exact: true })).toHaveCount(0);
-      await expect(page.locator('.featured .card:has(h3:text("SOS:BIO (Data TA)")) .badge')).toHaveCount(0);
+      await expect(page.locator('.featured .card:has(h3:text("Data TA")) .badge')).toHaveCount(0);
       await expect(page.locator('.additional .card:has(h3:text("Noiseful")) .badge')).toHaveCount(0);
-      await expect(page.locator('.featured .card:has(h3:text("SOS:BIO (Data TA)")) .slot')).toHaveCount(0);
+      await expect(page.locator('.featured .card:has(h3:text("Data TA")) .slot')).toHaveCount(0);
       await expect(page.locator('.additional .card:has(h3:text("Noiseful")) .slot')).toHaveCount(0);
       await expect(page.locator("#project-friends")).toHaveCount(0);
       await expect(page.locator("#project-sosbio")).toContainText("Research discovery knowledge graph. Instructors find datasets through the papers that cite them.");
       await expect(page.locator("#project-vinland")).toContainText("Private beta. Opening design later.");
-      await expect(page.locator('.featured .card:has(h3:text("SOS:BIO (Data TA)")) img')).toHaveCount(2);
+      await expect(page.locator('.featured .card:has(h3:text("Data TA")) img')).toHaveCount(2);
       await expect(page.locator('.additional .card:has(h3:text("Noiseful")) img')).toHaveCount(2);
       await expect(page.locator('.additional .card:has(h3:text("Vinland")) a')).toHaveCount(0);
 

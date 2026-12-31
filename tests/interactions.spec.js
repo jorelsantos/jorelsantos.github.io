@@ -129,7 +129,7 @@ test.describe("desktop input", () => {
 
     await products.click();
     await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
-    await expect(page.locator(".featured .card:visible h3")).toHaveText(["SOS:BIO (Data TA)"]);
+    await expect(page.locator(".featured .card:visible h3")).toHaveText(["Data TA"]);
     await expect(page.locator(".additional .card:visible h3")).toHaveText(["Spiffy", "Vinland"]);
 
     await page.getByRole("tab", { name: "All" }).click();
@@ -219,7 +219,7 @@ test.describe("touch", () => {
     const products = page.getByRole("tab", { name: "Products" });
     await products.tap();
     await expect(page.locator(".work-lists .card:visible")).toHaveCount(3);
-    await expect(page.locator(".featured .card:visible h3")).toHaveText(["SOS:BIO (Data TA)"]);
+    await expect(page.locator(".featured .card:visible h3")).toHaveText(["Data TA"]);
     await expect(page.locator(".additional .card:visible h3")).toHaveText(["Spiffy", "Vinland"]);
     expect(await headingText(page)).toEqual({ h1: HEADLINE, work: WORK_TITLE, breaks: 2 });
   });

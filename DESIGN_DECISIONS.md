@@ -45,7 +45,8 @@ Keep the three headline lines. Keep desktop and mobile clearance so the headline
 
 Jor-El approved layout C, Project list, on 2026-12-30. It is the default Selected Work layout. No `?layout` query is required.
 
-- `Featured` shows three compact cards on desktop, with no descriptions: `SOS:BIO (Data TA)`, `MISO ML Forecast`, `FRIENDS Fall Break`.
+- `Featured` shows three compact cards on desktop, with no descriptions: `Data TA`, `MISO ML Forecast`, `FRIENDS Fall Break`.
+- On 2026-12-30 the Featured project formerly titled `SOS:BIO (Data TA)` was renamed to `Data TA`. SOS:BIO is the research group, not the project name. Internal ids, CSS class names, and asset paths stay unchanged.
 - `Additional Work` shows full-width stacked rows with descriptions, in this order: `Spiffy`, `Vinland`, `Know Ball`, `Noiseful`. No dates.
 - Filter tabs stay: `All` · `Products` · `Experiments` · `Stories`. They hide and show cards in both groups. If a group has no matching projects, its title hides too.
 - There is no project count beside the tabs, and no count next to `Featured` or `Additional Work`.
@@ -102,4 +103,4 @@ A subtle Michigan block M hidden in background contours. This is not built yet.
 1. Capture real clean assets for each project.
 2. Finalize the project shortlist.
 
-Phase 2 cards now use the committed webp files under `assets/cards/`. SOS:BIO and Noiseful stay honest pending slots until those captures land. Use the word Example for unknown text. Do not invent metrics, quotes, or personal health data. Do not rewrite Jor-El's copy.
+Phase 2 cards now use the committed webp files under `assets/cards/`. Data TA and Noiseful stay honest pending slots until those captures land. Use the word Example for unknown text. Do not invent metrics, quotes, or personal health data. Do not rewrite Jor-El's copy.
